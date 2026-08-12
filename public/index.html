@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotoba Hayai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="text-slate-800">
+    <div class="max-w-4xl mx-auto p-5 md:p-10">
+        <header class="mb-8 md:mb-12 text-center mt-6">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-indigo-600 mb-3 tracking-tight"><i class="fa-solid fa-language mr-2"></i>Kotoba Hayai</h1>
+            <p class="text-gray-500 text-sm md:text-lg">Kuasai kosakata dengan konsistensi</p>
+        </header>
+
+        <div id="days-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+            <!-- Cards Rendered via JS -->
+        </div>
+    </div>
+    <footer class="text-center text-gray-400 text-sm mt-12 mb-6">
+        &copy; 2026 Kotoba Hayai. by - Hera
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('days-container');
+            const completedDays = JSON.parse(localStorage.getItem('completedDays')) || [];
+
+            try {
+                const res = await fetch('/api/metadata');
+                const data = await res.json();
+                
+                if(data.totalDays === 0) {
+                    container.innerHTML = '<p class="col-span-full text-center text-gray-400">Belum ada data di JSON global.</p>';
+                    return;
+                }
+
+                for (let i = 1; i <= data.totalDays; i++) {
+                    const isCompleted = completedDays.includes(`day${i}`);
+                    const card = document.createElement('a');
+                    card.href = `/study?day=${i}`;
+                    card.className = `block bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border-2 p-5 md:p-6 cursor-pointer transform hover:-translate-y-1 ${isCompleted ? 'border-green-400' : 'border-gray-100 hover:border-indigo-300'}`;
+                    
+                    card.innerHTML = `
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h2 class="text-xl md:text-2xl font-bold ${isCompleted ? 'text-green-600' : 'text-indigo-700'}">Day ${i}</h2>
+                                <p class="text-xs md:text-sm text-gray-500 mt-1">Sesi Belajar</p>
+                            </div>
+                            ${isCompleted 
+                                ? '<div class="bg-green-100 text-green-600 rounded-full h-12 w-12 flex items-center justify-center shadow-inner"><i class="fa-solid fa-check-double text-xl"></i></div>' 
+                                : '<div class="bg-indigo-50 text-indigo-400 rounded-full h-12 w-12 flex items-center justify-center shadow-inner"><i class="fa-solid fa-book-open text-lg"></i></div>'}
+                        </div>
+                    `;
+                    container.appendChild(card);
+                }
+            } catch (err) {
+                console.error("Gagal memuat metadata:", err);
+            }
+        });
+    </script>
+</body>
+</html>
