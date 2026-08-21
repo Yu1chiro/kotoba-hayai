@@ -33,6 +33,44 @@
         .swipe-right { animation: swipeRight 0.4s forwards; }
         @keyframes swipeLeft { to { transform: translateX(-150vw) rotate(-30deg); opacity: 0; } }
         @keyframes swipeRight { to { transform: translateX(150vw) rotate(30deg); opacity: 0; } }
+
+        /* --- TAMBAHAN BARU: Efek Tebasan Cahaya (Slash) --- */
+        .slash-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .slash-effect::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -150%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-30deg);
+            animation: slashAnim 0.5s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes slashAnim {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        /* --- TAMBAHAN BARU: Efek Floating EXP --- */
+        .floating-exp {
+            position: fixed;
+            color: #eab308; /* Kuning Tailwind */
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+            pointer-events: none;
+            animation: floatUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            z-index: 100;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-60px) scale(1.3); }
+        }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col user-select-none">
@@ -195,7 +233,7 @@
         async function startGame() {
             if(activeWords.length === 0) return showToast('Kosakata kosong!', 'error');
             startTime = new Date();
-            showToast('Memproses Server Logic...', 'info');
+            showToast('Happy Learning!', 'info');
             
             const res = await fetch('/api/generate-games', {
                 method: 'POST',
@@ -242,7 +280,7 @@
         let isHandlingSwipe = false;
 
         function startFlashcards() {
-            document.getElementById('header-title').innerText = "Tahap 1";
+            document.getElementById('header-title').innerText = "Flashcards";
             fcIndex = 0;
             renderFlashcard();
             initSwipeLogic();
@@ -275,19 +313,18 @@
             const word = activeWords[fcIndex];
             const cardUI = document.getElementById('flashcard-ui');
             
-            // Logic Simpan LocalStorage (WAJIB ADA UNTUK TIMER REVIEW)
             let srsData = JSON.parse(localStorage.getItem('srsData')) || {};
             const now = Date.now();
             
             if (direction === 'left') {
                 cardUI.classList.add('swipe-left');
                 recordWeakness(word);
-                srsData[word.jp] = now + (10 * 60 * 1000); // Lupa = Ulang 10 Menit
+                srsData[word.jp] = now + (10 * 60 * 1000); 
                 showToast('Lupa', 'error');
             } else {
                 cardUI.classList.add('swipe-right');
                 addExp(1);
-                srsData[word.jp] = now + (24 * 60 * 60 * 1000); // Hafal = Besok
+                srsData[word.jp] = now + (24 * 60 * 60 * 1000); 
                 showToast('Hafal!', 'success');
             }
             localStorage.setItem('srsData', JSON.stringify(srsData));
@@ -295,7 +332,6 @@
             setTimeout(() => { fcIndex++; renderFlashcard(); }, 400);
         }
 
-        // Logic Native Touch / Mouse Drag untuk swiping layar
         function initSwipeLogic() {
             const card = document.getElementById('flashcard-ui');
             let startX = 0;
@@ -308,16 +344,13 @@
             };
 
             const checkDirection = () => {
-                const threshold = 50; // Minimal jarak geser
-                if (endX < startX - threshold) handleSwipe('left'); // Kiri -> Lupa
-                if (endX > startX + threshold) handleSwipe('right'); // Kanan -> Hafal
+                const threshold = 50;
+                if (endX < startX - threshold) handleSwipe('left');
+                if (endX > startX + threshold) handleSwipe('right');
             };
 
-            // Touch events (Mobile)
             card.addEventListener('touchstart', handleTouchStart);
             card.addEventListener('touchend', handleTouchEnd);
-            
-            // Mouse events (Desktop testing)
             card.addEventListener('mousedown', handleTouchStart);
             card.addEventListener('mouseup', handleTouchEnd);
         }
@@ -327,36 +360,79 @@
         let matchesFound = 0;
 
         function startMatching() {
-            document.getElementById('header-title').innerText = "Tahap 2";
+            document.getElementById('header-title').innerText = "Matching Cards";
             matchesFound = 0;
             const containerJp = document.getElementById('match-jp');
             const containerId = document.getElementById('match-id');
             containerJp.innerHTML = ''; containerId.innerHTML = '';
 
+            // PERBAIKAN: Menambahkan hover state, efek shadow, dan mem-passing 'event' untuk membaca posisi klik
             gameData.matching.jp.forEach(item => {
-                containerJp.innerHTML += `<button id="btn-jp-${item.id}" onclick="selectMatch('${item.id}', 'jp')" class="match-btn jp w-full p-4 bg-white border-2 border-gray-200 rounded-2xl font-bold text-lg md:text-xl shadow-sm transition-all hover:border-indigo-400 focus:outline-none text-slate-700">${item.text}</button>`;
+                containerJp.innerHTML += `<button id="btn-jp-${item.id}" onclick="selectMatch('${item.id}', 'jp', event)" class="match-btn jp relative w-full p-4 md:p-5 bg-white border-2 border-slate-200 rounded-2xl font-bold text-lg md:text-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 hover:border-indigo-400 focus:outline-none text-slate-700">${item.text}</button>`;
             });
             gameData.matching.id.forEach(item => {
-                containerId.innerHTML += `<button id="btn-id-${item.id}" onclick="selectMatch('${item.id}', 'id')" class="match-btn id w-full p-4 bg-white border-2 border-gray-200 rounded-2xl font-semibold text-sm md:text-base shadow-sm transition-all hover:border-indigo-400 focus:outline-none text-slate-700">${item.text}</button>`;
+                containerId.innerHTML += `<button id="btn-id-${item.id}" onclick="selectMatch('${item.id}', 'id', event)" class="match-btn id relative w-full p-4 md:p-5 bg-white border-2 border-slate-200 rounded-2xl font-semibold text-sm md:text-base shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 hover:border-indigo-400 focus:outline-none text-slate-700">${item.text}</button>`;
             });
         }
 
-        function selectMatch(id, type) {
+        // FUNGSI BARU: Memunculkan teks EXP melayang
+        function showFloatingExp(x, y) {
+            const expEl = document.createElement('div');
+            expEl.className = 'floating-exp';
+            expEl.innerHTML = '+1 <i class="fa-solid fa-star text-sm"></i>';
+            expEl.style.left = `${x - 20}px`; // Disesuaikan sedikit agar tepat di ujung kursor
+            expEl.style.top = `${y - 20}px`;
+            document.body.appendChild(expEl);
+            
+            setTimeout(() => {
+                expEl.remove();
+            }, 1000); // Hapus elemen setelah animasi selesai
+        }
+
+        function selectMatch(id, type, event) {
             const btn = document.getElementById(`btn-${type}-${id}`);
+            
+            // Reset active style pada kartu lain di kolom yang sama
             document.querySelectorAll(`.match-btn.${type}`).forEach(b => {
-                if(!b.classList.contains('opacity-0')) b.classList.remove('border-indigo-500', 'bg-indigo-50', 'ring-4', 'ring-indigo-100');
+                if(!b.classList.contains('pointer-events-none')) {
+                    b.classList.remove('border-indigo-500', 'bg-indigo-50', 'ring-4', 'ring-indigo-100');
+                }
             });
+            
+            // Set kartu saat ini menjadi aktif
             btn.classList.add('border-indigo-500', 'bg-indigo-50', 'ring-4', 'ring-indigo-100');
             matchSelections[type] = id;
 
             if (matchSelections.jp && matchSelections.id) {
                 if (matchSelections.jp === matchSelections.id) {
+                    // BENAR!
+                    const btnJp = document.getElementById(`btn-jp-${matchSelections.jp}`);
+                    const btnId = document.getElementById(`btn-id-${matchSelections.id}`);
+                    
+                    // 1. Tambahkan efek slash cahaya dan ubah hijau
+                    btnJp.classList.add('slash-effect', 'border-green-400', 'bg-green-50', 'text-green-700');
+                    btnId.classList.add('slash-effect', 'border-green-400', 'bg-green-50', 'text-green-700');
+                    btnJp.classList.remove('border-indigo-500', 'bg-indigo-50', 'ring-4', 'ring-indigo-100');
+                    btnId.classList.remove('border-indigo-500', 'bg-indigo-50', 'ring-4', 'ring-indigo-100');
+
+                    // 2. Tampilkan efek melayang (+1 XP) menggunakan koordinat klik kursor
+                    if(event) {
+                        showFloatingExp(event.clientX, event.clientY);
+                    }
                     addExp(1);
-                    document.getElementById(`btn-jp-${matchSelections.jp}`).classList.add('opacity-0', 'pointer-events-none');
-                    document.getElementById(`btn-id-${matchSelections.id}`).classList.add('opacity-0', 'pointer-events-none');
+                    
+                    // 3. Jeda sejenak untuk animasi slash, lalu ubah jadi "Slot Kosong" (Mengatasi Space Bug)
+                    setTimeout(() => {
+                        [btnJp, btnId].forEach(b => {
+                            b.className = `match-btn w-full p-4 md:p-5 rounded-2xl transition-all duration-500 scale-95 pointer-events-none border-2 border-dashed border-slate-300 bg-transparent opacity-40 flex items-center justify-center`;
+                            b.innerHTML = '<i class="fa-solid fa-check text-slate-300 text-2xl"></i>';
+                        });
+                    }, 500); // 500ms adalah panjang durasi animasi slashAnim
+
                     matchesFound++;
-                    if(matchesFound === activeWords.length) setTimeout(() => { switchSection('sec-matching', 'sec-recall'); startRecall(); }, 600);
+                    if(matchesFound === activeWords.length) setTimeout(() => { switchSection('sec-matching', 'sec-recall'); startRecall(); }, 1200);
                 } else {
+                    // SALAH!
                     recordWeakness(activeWords.find(w => w.jp === matchSelections.jp));
                     document.getElementById(`btn-jp-${matchSelections.jp}`).classList.remove('border-indigo-500', 'bg-indigo-50', 'ring-4', 'ring-indigo-100');
                     document.getElementById(`btn-id-${matchSelections.id}`).classList.remove('border-indigo-500', 'bg-indigo-50', 'ring-4', 'ring-indigo-100');
@@ -367,25 +443,64 @@
 
         /* --- 3. ACTIVE RECALL --- */
         let recallIndex = 0;
+        let isCheckingRecall = false;
+
         function startRecall() {
-            document.getElementById('header-title').innerText = "Tahap 3";
-            recallIndex = 0; renderRecall();
+            document.getElementById('header-title').innerText = "Active Recall";
+            recallIndex = 0; 
+            isCheckingRecall = false; 
+            renderRecall();
         }
+        
         function renderRecall() {
-            if (recallIndex >= gameData.recall.length) { switchSection('sec-recall', 'sec-quiz'); startQuiz(); return; }
+            if (recallIndex >= gameData.recall.length) { 
+                switchSection('sec-recall', 'sec-quiz'); 
+                startQuiz(); 
+                return; 
+            }
             const q = gameData.recall[recallIndex];
             document.getElementById('recall-q').innerText = q.question;
             document.getElementById('recall-hint').innerText = q.hint;
             const input = document.getElementById('recall-input');
-            input.value = ''; input.focus();
+            input.value = ''; 
+            input.focus();
+            
+            isCheckingRecall = false; 
         }
+
         function checkRecall() {
-            const input = document.getElementById('recall-input').value.trim().toLowerCase();
+            if (isCheckingRecall) return; 
+
+            const inputElement = document.getElementById('recall-input');
+            const input = inputElement.value.trim().toLowerCase();
+            
+            if (input === '') {
+                showToast('Jawaban tidak boleh kosong!', 'error');
+                inputElement.focus();
+                return;
+            }
+
+            isCheckingRecall = true;
+
             const q = gameData.recall[recallIndex];
-            if (input === q.answer.toLowerCase()) { addExp(1); showToast('Tepat!', 'success'); } 
-            else { showToast(`Salah! Seharusnya: ${q.answer}`, 'error'); recordWeakness(q.originalWord); }
-            recallIndex++; setTimeout(renderRecall, 1000);
+            if (input === q.answer.toLowerCase()) { 
+                addExp(1); 
+                showToast('Tepat!', 'success'); 
+            } else { 
+                showToast(`Salah! Seharusnya: ${q.answer}`, 'error'); 
+                recordWeakness(q.originalWord); 
+            }
+            
+            recallIndex++; 
+            setTimeout(renderRecall, 1000);
         }
+
+        document.getElementById('recall-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault(); 
+                checkRecall();
+            }
+        });
 
         /* --- 4. QUIZ --- */
         let quizIndex = 0;
