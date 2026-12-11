@@ -1,0 +1,4467 @@
+[
+  {
+    "jp": "あんな～",
+    "romaji": "anna~",
+    "arti": "seperti itu ~"
+  },
+  {
+    "jp": "いつでも",
+    "romaji": "itsudemo",
+    "arti": "kapan saja"
+  },
+  {
+    "jp": "運動会",
+    "romaji": "undoukai",
+    "arti": "pesta olahraga; hari olahraga sekolah"
+  },
+  {
+    "jp": "置き場",
+    "romaji": "okiba",
+    "arti": "tempat penyimpanan; tempat meletakkan"
+  },
+  {
+    "jp": "遅れます",
+    "romaji": "okuremasu",
+    "arti": "terlambat (dari waktu yang ditentukan)"
+  },
+  {
+    "jp": "お湯",
+    "romaji": "oyu",
+    "arti": "air panas"
+  },
+  {
+    "jp": "～会社",
+    "romaji": "~gaisha",
+    "arti": "perusahaan ..."
+  },
+  {
+    "jp": "ガス",
+    "romaji": "gasu",
+    "arti": "gas"
+  },
+  {
+    "jp": "片づきます",
+    "romaji": "katazukimasu",
+    "arti": "selesai dirapikan; beres (barang)"
+  },
+  {
+    "jp": "缶",
+    "romaji": "kan",
+    "arti": "kaleng"
+  },
+  {
+    "jp": "気分がいい",
+    "romaji": "kibungaii",
+    "arti": "perasaan enak; suasana hati baik"
+  },
+  {
+    "jp": "気分が悪い",
+    "romaji": "kibungawarui",
+    "arti": "perasaan tidak enak; suasana hati buruk"
+  },
+  {
+    "jp": "月・水・金",
+    "romaji": "getsu-sui-kin",
+    "arti": "Senin, Rabu, Jumat"
+  },
+  {
+    "jp": "困ったなあ。",
+    "romaji": "komattanaa",
+    "arti": "aduh, repot nih; wah, susah"
+  },
+  {
+    "jp": "ごみ",
+    "romaji": "gomi",
+    "arti": "sampah"
+  },
+  {
+    "jp": "今度",
+    "romaji": "kondo",
+    "arti": "kali ini; lain kali; berikutnya"
+  },
+  {
+    "jp": "こんな～",
+    "romaji": "konna~",
+    "arti": "seperti ini ~"
+  },
+  {
+    "jp": "探します",
+    "romaji": "sagashimasu",
+    "arti": "mencari"
+  },
+  {
+    "jp": "参加します",
+    "romaji": "sankashimasu",
+    "arti": "ikut serta (pesta)"
+  },
+  {
+    "jp": "柔道",
+    "romaji": "juudou",
+    "arti": "judo"
+  },
+  {
+    "jp": "新聞社",
+    "romaji": "shinbunsha",
+    "arti": "perusahaan surat kabar"
+  },
+  {
+    "jp": "ずいぶん",
+    "romaji": "zuibun",
+    "arti": "sangat; cukup"
+  },
+  {
+    "jp": "そんな～",
+    "romaji": "sonna~",
+    "arti": "seperti itu; semacam itu"
+  },
+  {
+    "jp": "出します",
+    "romaji": "dashimasu",
+    "arti": "membuang (sampah)"
+  },
+  {
+    "jp": "だれでも",
+    "romaji": "daredemo",
+    "arti": "siapa saja; siapa pun"
+  },
+  {
+    "jp": "直接",
+    "romaji": "chokusetsu",
+    "arti": "langsung"
+  },
+  {
+    "jp": "都合がいい",
+    "romaji": "tsugougaii",
+    "arti": "waktunya cocok/tidak berhalangan"
+  },
+  {
+    "jp": "都合が悪い",
+    "romaji": "tsugougawarui",
+    "arti": "waktunya tidak cocok/berhalangan"
+  },
+  {
+    "jp": "どこでも",
+    "romaji": "dokodemo",
+    "arti": "di mana saja"
+  },
+  {
+    "jp": "何でも",
+    "romaji": "nandemo",
+    "arti": "apa saja/apa pun"
+  },
+  {
+    "jp": "場所",
+    "romaji": "basho",
+    "arti": "tempat"
+  },
+  {
+    "jp": "瓶",
+    "romaji": "bin",
+    "arti": "botol"
+  },
+  {
+    "jp": "～弁",
+    "romaji": "~ben",
+    "arti": "dialek ～"
+  },
+  {
+    "jp": "ボランティア",
+    "romaji": "borantia",
+    "arti": "sukarelawan; relawan"
+  },
+  {
+    "jp": "間に合います",
+    "romaji": "maniaimasu",
+    "arti": "tepat waktu; keburu"
+  },
+  {
+    "jp": "見ます、診ます",
+    "romaji": "mimasu",
+    "arti": "melihat; memeriksa (pasien)"
+  },
+  {
+    "jp": "申し込みます",
+    "romaji": "moushikomimasu",
+    "arti": "mendaftar; mengajukan permohonan"
+  },
+  {
+    "jp": "燃えます",
+    "romaji": "moemasu",
+    "arti": "terbakar (sampah)"
+  },
+  {
+    "jp": "やります",
+    "romaji": "yarimasu",
+    "arti": "memberi (kepada hewan, tanaman, atau yang lebih rendah)"
+  },
+  {
+    "jp": "湯",
+    "romaji": "yu",
+    "arti": "air panas"
+  },
+  {
+    "jp": "横",
+    "romaji": "yoko",
+    "arti": "samping"
+  },
+  {
+    "jp": "連絡します",
+    "romaji": "renrakushimasu",
+    "arti": "menghubungi"
+  },
+  {
+    "jp": "家",
+    "romaji": "ie",
+    "arti": "rumah"
+  },
+  {
+    "jp": "いつか",
+    "romaji": "itsuka",
+    "arti": "suatu hari nanti; kapan-kapan"
+  },
+  {
+    "jp": "飼います",
+    "romaji": "kaimasu",
+    "arti": "memelihara (hewan)"
+  },
+  {
+    "jp": "聞こえます",
+    "romaji": "kikoemasu",
+    "arti": "terdengar (suara)"
+  },
+  {
+    "jp": "～教室",
+    "romaji": "~kyoushitsu",
+    "arti": "ruang kelas ..."
+  },
+  {
+    "jp": "クリーニング",
+    "romaji": "kuriiningu",
+    "arti": "laundry; cuci kering"
+  },
+  {
+    "jp": "景色",
+    "romaji": "keshiki",
+    "arti": "pemandangan"
+  },
+  {
+    "jp": "～後",
+    "romaji": "~go",
+    "arti": "setelah ~; ~ kemudian"
+  },
+  {
+    "jp": "声",
+    "romaji": "koe",
+    "arti": "suara"
+  },
+  {
+    "jp": "～しか",
+    "romaji": "~shika",
+    "arti": "hanya ~ (dengan bentuk negatif)"
+  },
+  {
+    "jp": "自動販売機",
+    "romaji": "jidouhanbaiki",
+    "arti": "mesin penjual otomatis"
+  },
+  {
+    "jp": "すばらしい",
+    "romaji": "subarashii",
+    "arti": "luar biasa; hebat"
+  },
+  {
+    "jp": "台所",
+    "romaji": "daidokoro",
+    "arti": "dapur"
+  },
+  {
+    "jp": "建てます",
+    "romaji": "tatemasu",
+    "arti": "membangun"
+  },
+  {
+    "jp": "通信販売",
+    "romaji": "tsuushinhanbai",
+    "arti": "penjualan melalui pos/internet"
+  },
+  {
+    "jp": "できます",
+    "romaji": "dekimasu",
+    "arti": "dibangun/selesai dibuat (bandara)"
+  },
+  {
+    "jp": "道具",
+    "romaji": "dougu",
+    "arti": "alat/perkakas"
+  },
+  {
+    "jp": "鳥",
+    "romaji": "tori",
+    "arti": "burung"
+  },
+  {
+    "jp": "取ります",
+    "romaji": "torimasu",
+    "arti": "mengambil (cuti/libur)"
+  },
+  {
+    "jp": "波",
+    "romaji": "nami",
+    "arti": "ombak/gelombang"
+  },
+  {
+    "jp": "日曜大工",
+    "romaji": "nichiyoudaiku",
+    "arti": "pertukangan DIY di hari Minggu"
+  },
+  {
+    "jp": "パーティールーム",
+    "romaji": "paatiiruumu",
+    "arti": "ruang pesta"
+  },
+  {
+    "jp": "走ります",
+    "romaji": "hashirimasu",
+    "arti": "berlari (di jalan)"
+  },
+  {
+    "jp": "はっきり",
+    "romaji": "hakkiri",
+    "arti": "dengan jelas"
+  },
+  {
+    "jp": "花火",
+    "romaji": "hanabi",
+    "arti": "kembang api"
+  },
+  {
+    "jp": "開きます",
+    "romaji": "hirakimasu",
+    "arti": "membuka (ruang kelas)"
+  },
+  {
+    "jp": "昼間",
+    "romaji": "hiruma",
+    "arti": "siang hari"
+  },
+  {
+    "jp": "ペット",
+    "romaji": "petto",
+    "arti": "hewan peliharaan"
+  },
+  {
+    "jp": "ほかの",
+    "romaji": "hokano",
+    "arti": "yang lain; lain"
+  },
+  {
+    "jp": "ほとんど",
+    "romaji": "hotondo",
+    "arti": "hampir semua; hampir"
+  },
+  {
+    "jp": "本棚",
+    "romaji": "hondana",
+    "arti": "rak buku"
+  },
+  {
+    "jp": "マンション",
+    "romaji": "manshon",
+    "arti": "apartemen"
+  },
+  {
+    "jp": "見えます",
+    "romaji": "miemasu",
+    "arti": "terlihat (gunung)"
+  },
+  {
+    "jp": "昔",
+    "romaji": "mukashi",
+    "arti": "dahulu; zaman dulu"
+  },
+  {
+    "jp": "夢",
+    "romaji": "yume",
+    "arti": "mimpi"
+  },
+  {
+    "jp": "味",
+    "romaji": "aji",
+    "arti": "rasa"
+  },
+  {
+    "jp": "色",
+    "romaji": "iro",
+    "arti": "warna"
+  },
+  {
+    "jp": "売れます",
+    "romaji": "uremasu",
+    "arti": "laku terjual (roti)"
+  },
+  {
+    "jp": "偉い",
+    "romaji": "erai",
+    "arti": "hebat; mengagumkan"
+  },
+  {
+    "jp": "選びます",
+    "romaji": "erabimasu",
+    "arti": "memilih"
+  },
+  {
+    "jp": "おしゃべりします",
+    "romaji": "oshaberishimasu",
+    "arti": "mengobrol"
+  },
+  {
+    "jp": "踊ります",
+    "romaji": "odorimasu",
+    "arti": "menari"
+  },
+  {
+    "jp": "お願いがあるんですが。",
+    "romaji": "onegaigaarundesuga",
+    "arti": "saya ada permohonan"
+  },
+  {
+    "jp": "会話",
+    "romaji": "kaiwa",
+    "arti": "percakapan"
+  },
+  {
+    "jp": "歌手",
+    "romaji": "kashu",
+    "arti": "penyanyi"
+  },
+  {
+    "jp": "形",
+    "romaji": "katachi",
+    "arti": "bentuk"
+  },
+  {
+    "jp": "かみます",
+    "romaji": "kamimasu",
+    "arti": "menggigit; mengunyah"
+  },
+  {
+    "jp": "ガム",
+    "romaji": "gamu",
+    "arti": "permen karet"
+  },
+  {
+    "jp": "通います",
+    "romaji": "kayoimasu",
+    "arti": "pergi rutin; kuliah di universitas"
+  },
+  {
+    "jp": "管理人",
+    "romaji": "kanrinin",
+    "arti": "pengelola; penjaga gedung"
+  },
+  {
+    "jp": "給料",
+    "romaji": "kyuuryou",
+    "arti": "gaji"
+  },
+  {
+    "jp": "経験",
+    "romaji": "keiken",
+    "arti": "pengalaman"
+  },
+  {
+    "jp": "品物",
+    "romaji": "shinamono",
+    "arti": "barang"
+  },
+  {
+    "jp": "しばらく",
+    "romaji": "shibaraku",
+    "arti": "sebentar; untuk sementara"
+  },
+  {
+    "jp": "自分",
+    "romaji": "jibun",
+    "arti": "diri sendiri"
+  },
+  {
+    "jp": "習慣",
+    "romaji": "shuukan",
+    "arti": "kebiasaan"
+  },
+  {
+    "jp": "小説",
+    "romaji": "shousetsu",
+    "arti": "novel"
+  },
+  {
+    "jp": "小説家",
+    "romaji": "shousetsuka",
+    "arti": "novelis; penulis novel"
+  },
+  {
+    "jp": "将来",
+    "romaji": "shourai",
+    "arti": "masa depan"
+  },
+  {
+    "jp": "それで",
+    "romaji": "sorede",
+    "arti": "jadi; karena itu; lalu"
+  },
+  {
+    "jp": "それに",
+    "romaji": "soreni",
+    "arti": "selain itu; lagi pula"
+  },
+  {
+    "jp": "たいてい",
+    "romaji": "taitei",
+    "arti": "biasanya; umumnya"
+  },
+  {
+    "jp": "違います",
+    "romaji": "chigaimasu",
+    "arti": "berbeda; salah"
+  },
+  {
+    "jp": "力",
+    "romaji": "chikara",
+    "arti": "kekuatan; tenaga"
+  },
+  {
+    "jp": "ちょうどいい",
+    "romaji": "choudoii",
+    "arti": "pas; tepat ukurannya"
+  },
+  {
+    "jp": "ちょっとお願いがあるんですが。",
+    "romaji": "chotto onegaigaarundesuga",
+    "arti": "maaf, ada permintaan yang ingin saya sampaikan"
+  },
+  {
+    "jp": "ドラマ",
+    "romaji": "dorama",
+    "arti": "drama"
+  },
+  {
+    "jp": "人気",
+    "romaji": "ninki",
+    "arti": "popularitas"
+  },
+  {
+    "jp": "値段",
+    "romaji": "nedan",
+    "arti": "harga"
+  },
+  {
+    "jp": "熱心",
+    "romaji": "nesshin",
+    "arti": "tekun/antusias"
+  },
+  {
+    "jp": "番組",
+    "romaji": "bangumi",
+    "arti": "program (televisi/radio)"
+  },
+  {
+    "jp": "ボーナス",
+    "romaji": "bounasu",
+    "arti": "bonus"
+  },
+  {
+    "jp": "ホームステイ",
+    "romaji": "houmusutei",
+    "arti": "tinggal bersama keluarga setempat; homestay"
+  },
+  {
+    "jp": "まじめ",
+    "romaji": "majime",
+    "arti": "serius; rajin"
+  },
+  {
+    "jp": "息子",
+    "romaji": "musuko",
+    "arti": "anak laki-laki (sendiri)"
+  },
+  {
+    "jp": "息子さん",
+    "romaji": "musukosan",
+    "arti": "anak laki-laki (orang lain)"
+  },
+  {
+    "jp": "娘",
+    "romaji": "musume",
+    "arti": "anak perempuan (sendiri)"
+  },
+  {
+    "jp": "娘さん",
+    "romaji": "musumesan",
+    "arti": "anak perempuan (orang lain)"
+  },
+  {
+    "jp": "メモします",
+    "romaji": "memoshimasu",
+    "arti": "mencatat; membuat memo"
+  },
+  {
+    "jp": "優しい",
+    "romaji": "yasashii",
+    "arti": "baik hati; lembut"
+  },
+  {
+    "jp": "ああ、よかった。",
+    "romaji": "aa, yokatta",
+    "arti": "syukurlah; untunglah"
+  },
+  {
+    "jp": "開きます",
+    "romaji": "akimasu",
+    "arti": "terbuka (pintu)"
+  },
+  {
+    "jp": "網棚",
+    "romaji": "amidana",
+    "arti": "rak bagasi (di kereta)"
+  },
+  {
+    "jp": "今の電車",
+    "romaji": "imano densha",
+    "arti": "kereta yang barusan; kereta tadi"
+  },
+  {
+    "jp": "駅員",
+    "romaji": "ekiin",
+    "arti": "petugas stasiun"
+  },
+  {
+    "jp": "枝",
+    "romaji": "eda",
+    "arti": "ranting; cabang pohon"
+  },
+  {
+    "jp": "お先にどうぞ。",
+    "romaji": "osakini douzo",
+    "arti": "silakan duluan"
+  },
+  {
+    "jp": "お皿",
+    "romaji": "osara",
+    "arti": "piring"
+  },
+  {
+    "jp": "おちゃわん",
+    "romaji": "ochawan",
+    "arti": "mangkuk nasi"
+  },
+  {
+    "jp": "落とします",
+    "romaji": "otoshimasu",
+    "arti": "menjatuhkan"
+  },
+  {
+    "jp": "覚えていません。",
+    "romaji": "oboeteimasen",
+    "arti": "saya tidak ingat"
+  },
+  {
+    "jp": "折れます",
+    "romaji": "oremasu",
+    "arti": "patah (pohon/kayu)"
+  },
+  {
+    "jp": "掛かります",
+    "romaji": "kakarimasu",
+    "arti": "terkunci"
+  },
+  {
+    "jp": "ガラス",
+    "romaji": "garasu",
+    "arti": "kaca"
+  },
+  {
+    "jp": "～側",
+    "romaji": "~gawa",
+    "arti": "sisi ..."
+  },
+  {
+    "jp": "消えます",
+    "romaji": "kiemasu",
+    "arti": "padam (lampu/listrik)"
+  },
+  {
+    "jp": "コップ",
+    "romaji": "koppu",
+    "arti": "gelas"
+  },
+  {
+    "jp": "このくらい",
+    "romaji": "konokurai",
+    "arti": "sebesar ini; kira-kira segini"
+  },
+  {
+    "jp": "この辺",
+    "romaji": "konohen",
+    "arti": "daerah sekitar sini"
+  },
+  {
+    "jp": "込みます",
+    "romaji": "komimasu",
+    "arti": "ramai; padat (jalan)"
+  },
+  {
+    "jp": "壊れます",
+    "romaji": "kowaremasu",
+    "arti": "rusak (kursi)"
+  },
+  {
+    "jp": "財布",
+    "romaji": "saifu",
+    "arti": "dompet"
+  },
+  {
+    "jp": "皿",
+    "romaji": "sara",
+    "arti": "piring"
+  },
+  {
+    "jp": "閉まります",
+    "romaji": "shimarimasu",
+    "arti": "tertutup (pintu)"
+  },
+  {
+    "jp": "すきます",
+    "romaji": "sukimasu",
+    "arti": "sepi; lengang (jalan)"
+  },
+  {
+    "jp": "確か",
+    "romaji": "tashika",
+    "arti": "kalau tidak salah; seingat saya"
+  },
+  {
+    "jp": "ちゃわん",
+    "romaji": "chawan",
+    "arti": "mangkuk nasi; cangkir teh"
+  },
+  {
+    "jp": "つきます",
+    "romaji": "tsukimasu",
+    "arti": "menyala (listrik/lampu)"
+  },
+  {
+    "jp": "付きます",
+    "romaji": "tsukimasu",
+    "arti": "ada/terpasang (saku)"
+  },
+  {
+    "jp": "止まります",
+    "romaji": "tomarimasu",
+    "arti": "berhenti (lift)"
+  },
+  {
+    "jp": "外れます",
+    "romaji": "hazuremasu",
+    "arti": "terlepas (kancing)"
+  },
+  {
+    "jp": "袋",
+    "romaji": "fukuro",
+    "arti": "kantong; tas"
+  },
+  {
+    "jp": "～辺",
+    "romaji": "~hen",
+    "arti": "sekitar ～; daerah sekitar ～"
+  },
+  {
+    "jp": "ポケット",
+    "romaji": "poketto",
+    "arti": "saku; kantong"
+  },
+  {
+    "jp": "まちがえます",
+    "romaji": "machigaemasu",
+    "arti": "salah; keliru"
+  },
+  {
+    "jp": "破れます",
+    "romaji": "yaburemasu",
+    "arti": "robek (kertas)"
+  },
+  {
+    "jp": "よかった。",
+    "romaji": "yokatta",
+    "arti": "syukurlah"
+  },
+  {
+    "jp": "汚れます",
+    "romaji": "yogoremasu",
+    "arti": "menjadi kotor (pakaian)"
+  },
+  {
+    "jp": "忘れ物",
+    "romaji": "wasuremono",
+    "arti": "barang yang tertinggal"
+  },
+  {
+    "jp": "割れます",
+    "romaji": "waremasu",
+    "arti": "pecah (gelas)"
+  },
+  {
+    "jp": "案内書",
+    "romaji": "annaisho",
+    "arti": "buku panduan; brosur panduan"
+  },
+  {
+    "jp": "池",
+    "romaji": "ike",
+    "arti": "kolam"
+  },
+  {
+    "jp": "植えます",
+    "romaji": "uemasu",
+    "arti": "menanam"
+  },
+  {
+    "jp": "お子さん",
+    "romaji": "okosan",
+    "arti": "anak (milik orang lain, sopan)"
+  },
+  {
+    "jp": "お知らせ",
+    "romaji": "oshirase",
+    "arti": "pengumuman; pemberitahuan"
+  },
+  {
+    "jp": "鏡",
+    "romaji": "kagami",
+    "arti": "cermin"
+  },
+  {
+    "jp": "掛けます",
+    "romaji": "kakemasu",
+    "arti": "menggantung"
+  },
+  {
+    "jp": "飾ります",
+    "romaji": "kazarimasu",
+    "arti": "menghias"
+  },
+  {
+    "jp": "片づけます",
+    "romaji": "katazukemasu",
+    "arti": "merapikan"
+  },
+  {
+    "jp": "花瓶",
+    "romaji": "kabin",
+    "arti": "vas bunga"
+  },
+  {
+    "jp": "壁",
+    "romaji": "kabe",
+    "arti": "dinding"
+  },
+  {
+    "jp": "カレンダー",
+    "romaji": "karendaa",
+    "arti": "kalender"
+  },
+  {
+    "jp": "希望",
+    "romaji": "kibou",
+    "arti": "harapan"
+  },
+  {
+    "jp": "決めます",
+    "romaji": "kimemasu",
+    "arti": "memutuskan; menentukan"
+  },
+  {
+    "jp": "玄関",
+    "romaji": "genkan",
+    "arti": "pintu masuk; serambi"
+  },
+  {
+    "jp": "講義",
+    "romaji": "kougi",
+    "arti": "kuliah; ceramah"
+  },
+  {
+    "jp": "交番",
+    "romaji": "kouban",
+    "arti": "pos polisi"
+  },
+  {
+    "jp": "ご苦労さま。",
+    "romaji": "gokurousama",
+    "arti": "terima kasih atas kerja kerasnya"
+  },
+  {
+    "jp": "ごみ箱",
+    "romaji": "gomibako",
+    "arti": "tempat sampah"
+  },
+  {
+    "jp": "しまいます",
+    "romaji": "shimaimasu",
+    "arti": "menyimpan; menyelesaikan"
+  },
+  {
+    "jp": "授業",
+    "romaji": "jugyou",
+    "arti": "pelajaran; perkuliahan"
+  },
+  {
+    "jp": "知らせます",
+    "romaji": "shirasemasu",
+    "arti": "memberitahu; mengabari"
+  },
+  {
+    "jp": "隅",
+    "romaji": "sumi",
+    "arti": "sudut; pojok"
+  },
+  {
+    "jp": "相談します",
+    "romaji": "soudanshimasu",
+    "arti": "berkonsultasi; meminta nasihat"
+  },
+  {
+    "jp": "そのままにします",
+    "romaji": "sonomamanishimasu",
+    "arti": "membiarkan apa adanya"
+  },
+  {
+    "jp": "それはいいですね。",
+    "romaji": "sore wa ii desu ne",
+    "arti": "wah, bagus ya"
+  },
+  {
+    "jp": "何かご希望がありますか。",
+    "romaji": "nanikagokibougaarimasuka",
+    "arti": "ada keinginan/permintaan khusus?"
+  },
+  {
+    "jp": "並べます",
+    "romaji": "narabemasu",
+    "arti": "menyusun/menjejerkan"
+  },
+  {
+    "jp": "人形",
+    "romaji": "ningyou",
+    "arti": "boneka"
+  },
+  {
+    "jp": "はります",
+    "romaji": "harimasu",
+    "arti": "menempelkan"
+  },
+  {
+    "jp": "引き出し",
+    "romaji": "hikidashi",
+    "arti": "laci"
+  },
+  {
+    "jp": "復習します",
+    "romaji": "fukushuushimasu",
+    "arti": "mengulang pelajaran"
+  },
+  {
+    "jp": "ポスター",
+    "romaji": "posutaa",
+    "arti": "poster"
+  },
+  {
+    "jp": "～ほど",
+    "romaji": "~hodo",
+    "arti": "sekitar; kira-kira sebesar"
+  },
+  {
+    "jp": "まだ",
+    "romaji": "mada",
+    "arti": "masih; belum"
+  },
+  {
+    "jp": "まとめます",
+    "romaji": "matomemasu",
+    "arti": "merangkum; menyusun"
+  },
+  {
+    "jp": "周り",
+    "romaji": "mawari",
+    "arti": "sekeliling; sekitar"
+  },
+  {
+    "jp": "真ん中",
+    "romaji": "mannaka",
+    "arti": "tengah-tengah; pusat"
+  },
+  {
+    "jp": "ミーティング",
+    "romaji": "miitingu",
+    "arti": "rapat; pertemuan"
+  },
+  {
+    "jp": "ミュージカル",
+    "romaji": "myuujikaru",
+    "arti": "musikal"
+  },
+  {
+    "jp": "戻します",
+    "romaji": "modoshimasu",
+    "arti": "mengembalikan ke tempat semula"
+  },
+  {
+    "jp": "元の所",
+    "romaji": "motonotokoro",
+    "arti": "tempat semula"
+  },
+  {
+    "jp": "予習します",
+    "romaji": "yoshuushimasu",
+    "arti": "mempelajari materi sebelum pelajaran; belajar persiapan"
+  },
+  {
+    "jp": "予定",
+    "romaji": "yotei",
+    "arti": "rencana; jadwal"
+  },
+  {
+    "jp": "予定表",
+    "romaji": "yoteihyou",
+    "arti": "tabel jadwal"
+  },
+  {
+    "jp": "廊下",
+    "romaji": "rouka",
+    "arti": "koridor; lorong"
+  },
+  {
+    "jp": "インターネット",
+    "romaji": "intaanetto",
+    "arti": "internet"
+  },
+  {
+    "jp": "受けます",
+    "romaji": "ukemasu",
+    "arti": "mengikuti (ujian)"
+  },
+  {
+    "jp": "お客",
+    "romaji": "okyaku",
+    "arti": "tamu; pelanggan"
+  },
+  {
+    "jp": "お客さん",
+    "romaji": "okyakusan",
+    "arti": "tamu; pelanggan"
+  },
+  {
+    "jp": "お葬式",
+    "romaji": "osoushiki",
+    "arti": "pemakaman"
+  },
+  {
+    "jp": "温泉",
+    "romaji": "onsen",
+    "arti": "pemandian air panas"
+  },
+  {
+    "jp": "休憩します",
+    "romaji": "kyuukeishimasu",
+    "arti": "beristirahat"
+  },
+  {
+    "jp": "教会",
+    "romaji": "kyoukai",
+    "arti": "gereja"
+  },
+  {
+    "jp": "結婚式",
+    "romaji": "kekkonshiki",
+    "arti": "upacara pernikahan"
+  },
+  {
+    "jp": "作文",
+    "romaji": "sakubun",
+    "arti": "karangan; komposisi"
+  },
+  {
+    "jp": "式",
+    "romaji": "shiki",
+    "arti": "upacara"
+  },
+  {
+    "jp": "支店",
+    "romaji": "shiten",
+    "arti": "cabang (kantor/toko)"
+  },
+  {
+    "jp": "出席します",
+    "romaji": "shussekishimasu",
+    "arti": "menghadiri"
+  },
+  {
+    "jp": "ずっと",
+    "romaji": "zutto",
+    "arti": "terus-menerus; sepanjang waktu"
+  },
+  {
+    "jp": "葬式",
+    "romaji": "soushiki",
+    "arti": "upacara pemakaman"
+  },
+  {
+    "jp": "卒業します",
+    "romaji": "sotsugyoushimasu",
+    "arti": "lulus"
+  },
+  {
+    "jp": "大学院",
+    "romaji": "daigakuin",
+    "arti": "sekolah pascasarjana; program S2"
+  },
+  {
+    "jp": "だれか",
+    "romaji": "dareka",
+    "arti": "seseorang"
+  },
+  {
+    "jp": "月に",
+    "romaji": "tsukini",
+    "arti": "per bulan"
+  },
+  {
+    "jp": "続けます",
+    "romaji": "tsuzukemasu",
+    "arti": "melanjutkan"
+  },
+  {
+    "jp": "展覧会",
+    "romaji": "tenrankai",
+    "arti": "pameran"
+  },
+  {
+    "jp": "動物園",
+    "romaji": "doubutsuen",
+    "arti": "kebun binatang"
+  },
+  {
+    "jp": "入学します",
+    "romaji": "nyuugakushimasu",
+    "arti": "masuk (universitas)"
+  },
+  {
+    "jp": "残ります",
+    "romaji": "nokorimasu",
+    "arti": "tersisa/tertinggal"
+  },
+  {
+    "jp": "～の方",
+    "romaji": "~nohou",
+    "arti": "arah ~; pihak ~"
+  },
+  {
+    "jp": "始まります",
+    "romaji": "hajimarimasu",
+    "arti": "dimulai (upacara)"
+  },
+  {
+    "jp": "普通の",
+    "romaji": "futsuuno",
+    "arti": "biasa; umumnya"
+  },
+  {
+    "jp": "本社",
+    "romaji": "honsha",
+    "arti": "kantor pusat"
+  },
+  {
+    "jp": "見つけます",
+    "romaji": "mitsukemasu",
+    "arti": "menemukan"
+  },
+  {
+    "jp": "連休",
+    "romaji": "renkyuu",
+    "arti": "libur berturut-turut; libur panjang"
+  },
+  {
+    "jp": "あんなに",
+    "romaji": "annani",
+    "arti": "sebegitu; sampai segitunya"
+  },
+  {
+    "jp": "胃",
+    "romaji": "i",
+    "arti": "lambung"
+  },
+  {
+    "jp": "インフルエンザ",
+    "romaji": "infuruenza",
+    "arti": "influenza; flu"
+  },
+  {
+    "jp": "うるさい",
+    "romaji": "urusai",
+    "arti": "berisik; cerewet"
+  },
+  {
+    "jp": "運動します",
+    "romaji": "undoushimasu",
+    "arti": "berolahraga"
+  },
+  {
+    "jp": "エンジン",
+    "romaji": "enjin",
+    "arti": "mesin"
+  },
+  {
+    "jp": "おかしい",
+    "romaji": "okashii",
+    "arti": "aneh; lucu"
+  },
+  {
+    "jp": "遅く",
+    "romaji": "osoku",
+    "arti": "terlambat; larut"
+  },
+  {
+    "jp": "風",
+    "romaji": "kaze",
+    "arti": "angin"
+  },
+  {
+    "jp": "北",
+    "romaji": "kita",
+    "arti": "utara"
+  },
+  {
+    "jp": "曇ります",
+    "romaji": "kumorimasu",
+    "arti": "menjadi mendung"
+  },
+  {
+    "jp": "けが",
+    "romaji": "kega",
+    "arti": "luka; cedera"
+  },
+  {
+    "jp": "元気",
+    "romaji": "genki",
+    "arti": "kesehatan; semangat"
+  },
+  {
+    "jp": "合格します",
+    "romaji": "goukakushimasu",
+    "arti": "lulus (ujian)"
+  },
+  {
+    "jp": "こんなに",
+    "romaji": "konnani",
+    "arti": "sebegitu; sampai segini"
+  },
+  {
+    "jp": "今夜",
+    "romaji": "kon'ya",
+    "arti": "malam ini"
+  },
+  {
+    "jp": "失敗します",
+    "romaji": "shippaishimasu",
+    "arti": "gagal (ujian)"
+  },
+  {
+    "jp": "十分",
+    "romaji": "juubun",
+    "arti": "cukup"
+  },
+  {
+    "jp": "心配",
+    "romaji": "shinpai",
+    "arti": "khawatir; cemas"
+  },
+  {
+    "jp": "水道",
+    "romaji": "suidou",
+    "arti": "saluran air; air ledeng"
+  },
+  {
+    "jp": "ストレス",
+    "romaji": "sutoresu",
+    "arti": "stres"
+  },
+  {
+    "jp": "成功します",
+    "romaji": "seikoushimasu",
+    "arti": "berhasil; sukses"
+  },
+  {
+    "jp": "せき",
+    "romaji": "seki",
+    "arti": "batuk"
+  },
+  {
+    "jp": "空",
+    "romaji": "sora",
+    "arti": "langit"
+  },
+  {
+    "jp": "それはいけませんね。",
+    "romaji": "sore wa ikemasen ne",
+    "arti": "wah, itu tidak baik ya; sayang sekali ya"
+  },
+  {
+    "jp": "そんなに",
+    "romaji": "sonnani",
+    "arti": "sebegitu; tidak terlalu"
+  },
+  {
+    "jp": "太陽",
+    "romaji": "taiyou",
+    "arti": "matahari"
+  },
+  {
+    "jp": "チーム",
+    "romaji": "chiimu",
+    "arti": "tim"
+  },
+  {
+    "jp": "月",
+    "romaji": "tsuki",
+    "arti": "bulan"
+  },
+  {
+    "jp": "続きます",
+    "romaji": "tsuzukimasu",
+    "arti": "berlanjut/terus (demam)"
+  },
+  {
+    "jp": "直ります",
+    "romaji": "naorimasu",
+    "arti": "diperbaiki/kembali normal (kerusakan)"
+  },
+  {
+    "jp": "治ります",
+    "romaji": "naorimasu",
+    "arti": "sembuh (penyakit)"
+  },
+  {
+    "jp": "西",
+    "romaji": "nishi",
+    "arti": "barat"
+  },
+  {
+    "jp": "働きすぎ",
+    "romaji": "hatarakisugi",
+    "arti": "bekerja berlebihan"
+  },
+  {
+    "jp": "晴れます",
+    "romaji": "haremasu",
+    "arti": "menjadi cerah (cuaca)"
+  },
+  {
+    "jp": "東",
+    "romaji": "higashi",
+    "arti": "timur"
+  },
+  {
+    "jp": "ひきます",
+    "romaji": "hikimasu",
+    "arti": "terkena (flu)"
+  },
+  {
+    "jp": "冷やします",
+    "romaji": "hiyashimasu",
+    "arti": "mendinginkan"
+  },
+  {
+    "jp": "吹きます",
+    "romaji": "fukimasu",
+    "arti": "bertiup (angin)"
+  },
+  {
+    "jp": "星",
+    "romaji": "hoshi",
+    "arti": "bintang"
+  },
+  {
+    "jp": "まえ",
+    "romaji": "mae",
+    "arti": "sebelumnya"
+  },
+  {
+    "jp": "南",
+    "romaji": "minami",
+    "arti": "selatan"
+  },
+  {
+    "jp": "無理をします",
+    "romaji": "muriwoshimasu",
+    "arti": "memaksakan diri; bekerja berlebihan"
+  },
+  {
+    "jp": "もしかしたら",
+    "romaji": "moshikashitara",
+    "arti": "mungkin; barangkali"
+  },
+  {
+    "jp": "戻ります",
+    "romaji": "modorimasu",
+    "arti": "kembali"
+  },
+  {
+    "jp": "やけど",
+    "romaji": "yakedo",
+    "arti": "luka bakar"
+  },
+  {
+    "jp": "やみます",
+    "romaji": "yamimasu",
+    "arti": "berhenti (hujan)"
+  },
+  {
+    "jp": "夕方",
+    "romaji": "yuugata",
+    "arti": "sore; petang"
+  },
+  {
+    "jp": "ゆっくりします",
+    "romaji": "yukkurishimasu",
+    "arti": "bersantai; beristirahat dengan tenang"
+  },
+  {
+    "jp": "あきらめます",
+    "romaji": "akiramemasu",
+    "arti": "menyerah; mengurungkan niat"
+  },
+  {
+    "jp": "上げます",
+    "romaji": "agemasu",
+    "arti": "menaikkan; mengangkat"
+  },
+  {
+    "jp": "あと～",
+    "romaji": "ato~",
+    "arti": "lagi ~; sisa ~"
+  },
+  {
+    "jp": "～以内",
+    "romaji": "~inai",
+    "arti": "dalam batas ~; kurang dari ~"
+  },
+  {
+    "jp": "入口",
+    "romaji": "iriguchi",
+    "arti": "pintu masuk"
+  },
+  {
+    "jp": "営業中",
+    "romaji": "eigyouchuu",
+    "arti": "sedang buka; dalam jam operasional"
+  },
+  {
+    "jp": "～機",
+    "romaji": "~ki",
+    "arti": "mesin ... (akhiran)"
+  },
+  {
+    "jp": "規則",
+    "romaji": "kisoku",
+    "arti": "aturan"
+  },
+  {
+    "jp": "警察",
+    "romaji": "keisatsu",
+    "arti": "polisi; kepolisian"
+  },
+  {
+    "jp": "下げます",
+    "romaji": "sagemasu",
+    "arti": "menurunkan"
+  },
+  {
+    "jp": "騒ぎます",
+    "romaji": "sawagimasu",
+    "arti": "ribut; membuat keributan"
+  },
+  {
+    "jp": "使用禁止",
+    "romaji": "shoukinshi",
+    "arti": "dilarang digunakan"
+  },
+  {
+    "jp": "使用中",
+    "romaji": "shouchuu",
+    "arti": "sedang digunakan"
+  },
+  {
+    "jp": "席",
+    "romaji": "seki",
+    "arti": "tempat duduk; kursi"
+  },
+  {
+    "jp": "洗濯機",
+    "romaji": "sentakuki",
+    "arti": "mesin cuci"
+  },
+  {
+    "jp": "そりゃあ",
+    "romaji": "soryaa",
+    "arti": "ya tentu; tentu saja"
+  },
+  {
+    "jp": "立入禁止",
+    "romaji": "tachiirikinshi",
+    "arti": "dilarang masuk"
+  },
+  {
+    "jp": "だめ",
+    "romaji": "dame",
+    "arti": "tidak boleh; tidak baik; sia-sia"
+  },
+  {
+    "jp": "～中",
+    "romaji": "~chuu",
+    "arti": "sedang ~; selama ~"
+  },
+  {
+    "jp": "注意します",
+    "romaji": "chuuishimasu",
+    "arti": "berhati-hati terhadap mobil"
+  },
+  {
+    "jp": "駐車違反",
+    "romaji": "chuushaihan",
+    "arti": "pelanggaran parkir"
+  },
+  {
+    "jp": "伝えます",
+    "romaji": "tsutaemasu",
+    "arti": "menyampaikan"
+  },
+  {
+    "jp": "出口",
+    "romaji": "deguchi",
+    "arti": "pintu keluar"
+  },
+  {
+    "jp": "どういう～",
+    "romaji": "douiu~",
+    "arti": "~ yang seperti apa"
+  },
+  {
+    "jp": "投げます",
+    "romaji": "nagemasu",
+    "arti": "melempar"
+  },
+  {
+    "jp": "逃げます",
+    "romaji": "nigemasu",
+    "arti": "melarikan diri/kabur"
+  },
+  {
+    "jp": "外します",
+    "romaji": "hazushimasu",
+    "arti": "meninggalkan (tempat duduk)"
+  },
+  {
+    "jp": "罰金",
+    "romaji": "bakkin",
+    "arti": "denda"
+  },
+  {
+    "jp": "非常口",
+    "romaji": "hijouguchi",
+    "arti": "pintu darurat"
+  },
+  {
+    "jp": "ファイト",
+    "romaji": "faito",
+    "arti": "semangat!; ayo berjuang!"
+  },
+  {
+    "jp": "ボール",
+    "romaji": "bouru",
+    "arti": "bola"
+  },
+  {
+    "jp": "本日休業",
+    "romaji": "honjitsukyuugyou",
+    "arti": "tutup hari ini"
+  },
+  {
+    "jp": "マーク",
+    "romaji": "maaku",
+    "arti": "tanda; lambang"
+  },
+  {
+    "jp": "守ります",
+    "romaji": "mamorimasu",
+    "arti": "menjaga; mematuhi"
+  },
+  {
+    "jp": "無料",
+    "romaji": "muryou",
+    "arti": "gratis"
+  },
+  {
+    "jp": "もう",
+    "romaji": "mou",
+    "arti": "sudah"
+  },
+  {
+    "jp": "青",
+    "romaji": "ao",
+    "arti": "biru (warna)"
+  },
+  {
+    "jp": "赤",
+    "romaji": "aka",
+    "arti": "merah (warna)"
+  },
+  {
+    "jp": "お茶をたてます",
+    "romaji": "ocha o tatemasu",
+    "arti": "membuat dan menyajikan teh (upacara teh)"
+  },
+  {
+    "jp": "祈ります",
+    "romaji": "orimasu",
+    "arti": "berdoa"
+  },
+  {
+    "jp": "～か～",
+    "romaji": "~ka~",
+    "arti": "atau"
+  },
+  {
+    "jp": "家具",
+    "romaji": "kagu",
+    "arti": "furnitur"
+  },
+  {
+    "jp": "キー",
+    "romaji": "kii",
+    "arti": "kunci"
+  },
+  {
+    "jp": "黄色",
+    "romaji": "kiiro",
+    "arti": "kuning"
+  },
+  {
+    "jp": "気がつきます",
+    "romaji": "kigatsukimasu",
+    "arti": "menyadari (barang tertinggal)"
+  },
+  {
+    "jp": "組み立てます",
+    "romaji": "kumitatemasu",
+    "arti": "merakit"
+  },
+  {
+    "jp": "黒",
+    "romaji": "kuro",
+    "arti": "hitam"
+  },
+  {
+    "jp": "これでいいですか。",
+    "romaji": "koredeiidesuka",
+    "arti": "apakah begini sudah baik/cukup?"
+  },
+  {
+    "jp": "紺",
+    "romaji": "kon",
+    "arti": "biru tua; navy"
+  },
+  {
+    "jp": "先に",
+    "romaji": "sakini",
+    "arti": "lebih dulu; sebelumnya"
+  },
+  {
+    "jp": "さっき",
+    "romaji": "sakki",
+    "arti": "tadi; baru saja"
+  },
+  {
+    "jp": "茶道",
+    "romaji": "sadou",
+    "arti": "upacara minum teh"
+  },
+  {
+    "jp": "シートベルト",
+    "romaji": "shiitoberuto",
+    "arti": "sabuk pengaman"
+  },
+  {
+    "jp": "質問します",
+    "romaji": "shitsumonshimasu",
+    "arti": "bertanya"
+  },
+  {
+    "jp": "します",
+    "romaji": "shimasu",
+    "arti": "memakai dasi"
+  },
+  {
+    "jp": "しょうゆ",
+    "romaji": "shouyu",
+    "arti": "kecap asin"
+  },
+  {
+    "jp": "白",
+    "romaji": "shiro",
+    "arti": "warna putih"
+  },
+  {
+    "jp": "図",
+    "romaji": "zu",
+    "arti": "gambar; diagram"
+  },
+  {
+    "jp": "スポーツクラブ",
+    "romaji": "supoutsukurabu",
+    "arti": "klub olahraga"
+  },
+  {
+    "jp": "説明書",
+    "romaji": "setsumeisho",
+    "arti": "buku petunjuk; manual"
+  },
+  {
+    "jp": "線",
+    "romaji": "sen",
+    "arti": "garis"
+  },
+  {
+    "jp": "ソース",
+    "romaji": "sousu",
+    "arti": "saus"
+  },
+  {
+    "jp": "茶色",
+    "romaji": "chairo",
+    "arti": "warna cokelat"
+  },
+  {
+    "jp": "つけます",
+    "romaji": "tsukemasu",
+    "arti": "mencelupkan (ke kecap asin)"
+  },
+  {
+    "jp": "苦い",
+    "romaji": "nigai",
+    "arti": "pahit"
+  },
+  {
+    "jp": "載せます",
+    "romaji": "nosemasu",
+    "arti": "memuat/menaruh di atas"
+  },
+  {
+    "jp": "太い",
+    "romaji": "futoi",
+    "arti": "tebal; gemuk"
+  },
+  {
+    "jp": "細い",
+    "romaji": "hosoi",
+    "arti": "ramping; tipis"
+  },
+  {
+    "jp": "盆踊り",
+    "romaji": "bon'odori",
+    "arti": "tari Bon"
+  },
+  {
+    "jp": "磨きます",
+    "romaji": "migakimasu",
+    "arti": "menggosok (gigi)"
+  },
+  {
+    "jp": "見つかります",
+    "romaji": "mitsukarimasu",
+    "arti": "ditemukan"
+  },
+  {
+    "jp": "矢印",
+    "romaji": "yajirushi",
+    "arti": "tanda panah"
+  },
+  {
+    "jp": "ゆうべ",
+    "romaji": "yuube",
+    "arti": "tadi malam; semalam"
+  },
+  {
+    "jp": "屋上",
+    "romaji": "okujou",
+    "arti": "atap gedung; rooftop"
+  },
+  {
+    "jp": "カーテン",
+    "romaji": "kaaten",
+    "arti": "tirai"
+  },
+  {
+    "jp": "海外",
+    "romaji": "kaigai",
+    "arti": "luar negeri"
+  },
+  {
+    "jp": "かかります",
+    "romaji": "kakarimasu",
+    "arti": "ada telepon masuk"
+  },
+  {
+    "jp": "方",
+    "romaji": "kata",
+    "arti": "orang (sopan)"
+  },
+  {
+    "jp": "変わります",
+    "romaji": "kawarimasu",
+    "arti": "berubah (warna)"
+  },
+  {
+    "jp": "機会",
+    "romaji": "kikai",
+    "arti": "kesempatan"
+  },
+  {
+    "jp": "許可",
+    "romaji": "kyoka",
+    "arti": "izin"
+  },
+  {
+    "jp": "曲",
+    "romaji": "kyoku",
+    "arti": "lagu; karya musik"
+  },
+  {
+    "jp": "近所",
+    "romaji": "kinjo",
+    "arti": "lingkungan sekitar; dekat rumah"
+  },
+  {
+    "jp": "詳しい",
+    "romaji": "kuwashii",
+    "arti": "detail; lengkap; paham mendalam"
+  },
+  {
+    "jp": "困ります",
+    "romaji": "komarimasu",
+    "arti": "merasa kesulitan; repot"
+  },
+  {
+    "jp": "これで終わります。",
+    "romaji": "koredeowarimasu",
+    "arti": "dengan ini selesai; selesai sampai di sini"
+  },
+  {
+    "jp": "咲きます",
+    "romaji": "sakimasu",
+    "arti": "mekar (bunga)"
+  },
+  {
+    "jp": "島",
+    "romaji": "shima",
+    "arti": "pulau"
+  },
+  {
+    "jp": "スキー場",
+    "romaji": "sukiijou",
+    "arti": "arena ski; tempat ski"
+  },
+  {
+    "jp": "設備",
+    "romaji": "setsubi",
+    "arti": "fasilitas; peralatan"
+  },
+  {
+    "jp": "操作",
+    "romaji": "sousa",
+    "arti": "pengoperasian; operasi"
+  },
+  {
+    "jp": "それなら",
+    "romaji": "sorenara",
+    "arti": "kalau begitu"
+  },
+  {
+    "jp": "正しい",
+    "romaji": "tadashii",
+    "arti": "benar; tepat"
+  },
+  {
+    "jp": "楽しみ",
+    "romaji": "tanoshimi",
+    "arti": "kesenangan; hal yang dinantikan"
+  },
+  {
+    "jp": "付けます",
+    "romaji": "tsukemasu",
+    "arti": "memberi tanda lingkaran"
+  },
+  {
+    "jp": "葉",
+    "romaji": "ha",
+    "arti": "daun"
+  },
+  {
+    "jp": "ハイキング",
+    "romaji": "haikingu",
+    "arti": "mendaki; hiking"
+  },
+  {
+    "jp": "初めに",
+    "romaji": "hajimeni",
+    "arti": "pada awalnya; pertama-tama"
+  },
+  {
+    "jp": "ひも",
+    "romaji": "himo",
+    "arti": "tali"
+  },
+  {
+    "jp": "拾います",
+    "romaji": "hiroimasu",
+    "arti": "memungut"
+  },
+  {
+    "jp": "ふた",
+    "romaji": "futa",
+    "arti": "tutup"
+  },
+  {
+    "jp": "方法",
+    "romaji": "houhou",
+    "arti": "cara; metode"
+  },
+  {
+    "jp": "丸",
+    "romaji": "maru",
+    "arti": "lingkaran"
+  },
+  {
+    "jp": "港",
+    "romaji": "minato",
+    "arti": "pelabuhan"
+  },
+  {
+    "jp": "向こう",
+    "romaji": "mukou",
+    "arti": "seberang; sebelah sana"
+  },
+  {
+    "jp": "村",
+    "romaji": "mura",
+    "arti": "desa"
+  },
+  {
+    "jp": "珍しい",
+    "romaji": "mezurashii",
+    "arti": "langka; jarang"
+  },
+  {
+    "jp": "もっと",
+    "romaji": "motto",
+    "arti": "lebih"
+  },
+  {
+    "jp": "夜行バス",
+    "romaji": "yakoubasu",
+    "arti": "bus malam"
+  },
+  {
+    "jp": "山登り",
+    "romaji": "yamanobori",
+    "arti": "mendaki gunung"
+  },
+  {
+    "jp": "楽",
+    "romaji": "raku",
+    "arti": "nyaman; mudah; santai"
+  },
+  {
+    "jp": "旅行社",
+    "romaji": "ryokousha",
+    "arti": "biro perjalanan"
+  },
+  {
+    "jp": "打ちます",
+    "romaji": "uchimasu",
+    "arti": "mengetik (dengan komputer/word processor)"
+  },
+  {
+    "jp": "お客様",
+    "romaji": "okyakusama",
+    "arti": "pelanggan; tamu (sopan)"
+  },
+  {
+    "jp": "硬い",
+    "romaji": "katai",
+    "arti": "keras"
+  },
+  {
+    "jp": "必ず",
+    "romaji": "kanarazu",
+    "arti": "pasti; harus"
+  },
+  {
+    "jp": "かなり",
+    "romaji": "kanari",
+    "arti": "cukup; lumayan; sangat"
+  },
+  {
+    "jp": "気持ち",
+    "romaji": "kimochi",
+    "arti": "perasaan"
+  },
+  {
+    "jp": "携帯～",
+    "romaji": "keitai~",
+    "arti": "ponsel; portabel"
+  },
+  {
+    "jp": "健康",
+    "romaji": "kenkou",
+    "arti": "kesehatan"
+  },
+  {
+    "jp": "剣道",
+    "romaji": "kendou",
+    "arti": "kendo"
+  },
+  {
+    "jp": "工場",
+    "romaji": "koujou",
+    "arti": "pabrik"
+  },
+  {
+    "jp": "このごろ",
+    "romaji": "konogoro",
+    "arti": "akhir-akhir ini"
+  },
+  {
+    "jp": "していらっしゃいます",
+    "romaji": "shiteirasshaimasu",
+    "arti": "sedang melakukan (bentuk hormat, pola ～ていらっしゃいます)"
+  },
+  {
+    "jp": "上手に",
+    "romaji": "jouzuni",
+    "arti": "dengan mahir; dengan baik"
+  },
+  {
+    "jp": "水泳",
+    "romaji": "suiei",
+    "arti": "renang"
+  },
+  {
+    "jp": "過ぎます",
+    "romaji": "sugimasu",
+    "arti": "melewati; lewat"
+  },
+  {
+    "jp": "～ずつ",
+    "romaji": "~zutsu",
+    "arti": "masing-masing; setiap"
+  },
+  {
+    "jp": "絶対に",
+    "romaji": "zettaini",
+    "arti": "pasti; mutlak; benar-benar"
+  },
+  {
+    "jp": "そのほうが～",
+    "romaji": "sonohouga~",
+    "arti": "lebih baik ... (daripada ...)"
+  },
+  {
+    "jp": "タンゴ",
+    "romaji": "tango",
+    "arti": "tango (tarian)"
+  },
+  {
+    "jp": "チャレンジします",
+    "romaji": "charenjishimasu",
+    "arti": "mencoba tantangan; menantang"
+  },
+  {
+    "jp": "貯金します",
+    "romaji": "chokinshimasu",
+    "arti": "menabung"
+  },
+  {
+    "jp": "できるだけ",
+    "romaji": "dekirudake",
+    "arti": "sebisa mungkin"
+  },
+  {
+    "jp": "出ます",
+    "romaji": "demasu",
+    "arti": "ikut/tampil (dalam pertandingan)"
+  },
+  {
+    "jp": "電子～",
+    "romaji": "denshi~",
+    "arti": "elektronik ~"
+  },
+  {
+    "jp": "～とか、～とか",
+    "romaji": "~toka,~toka",
+    "arti": "seperti ~ dan ~; ~ dan sebagainya"
+  },
+  {
+    "jp": "特別",
+    "romaji": "tokubetsu",
+    "arti": "khusus/istimewa"
+  },
+  {
+    "jp": "届きます",
+    "romaji": "todokimasu",
+    "arti": "tiba/terkirim (paket)"
+  },
+  {
+    "jp": "慣れます",
+    "romaji": "naremasu",
+    "arti": "terbiasa (dengan kebiasaan)"
+  },
+  {
+    "jp": "太ります",
+    "romaji": "futorimasu",
+    "arti": "menjadi gemuk"
+  },
+  {
+    "jp": "毎週",
+    "romaji": "maishuu",
+    "arti": "setiap minggu"
+  },
+  {
+    "jp": "毎月",
+    "romaji": "maitsuki",
+    "arti": "setiap bulan"
+  },
+  {
+    "jp": "毎年",
+    "romaji": "maitoshi",
+    "arti": "setiap tahun"
+  },
+  {
+    "jp": "毎年",
+    "romaji": "mainen",
+    "arti": "setiap tahun"
+  },
+  {
+    "jp": "やせます",
+    "romaji": "yasemasu",
+    "arti": "menjadi kurus"
+  },
+  {
+    "jp": "やっと",
+    "romaji": "yatto",
+    "arti": "akhirnya"
+  },
+  {
+    "jp": "軟らかい",
+    "romaji": "yawarakai",
+    "arti": "lunak; empuk"
+  },
+  {
+    "jp": "アクセス",
+    "romaji": "akusesu",
+    "arti": "akses"
+  },
+  {
+    "jp": "埋め立てます",
+    "romaji": "umetatemasu",
+    "arti": "menimbun; mereklamasi (laut/tanah)"
+  },
+  {
+    "jp": "起こします",
+    "romaji": "okoshimasu",
+    "arti": "membangunkan"
+  },
+  {
+    "jp": "行います",
+    "romaji": "okonaimasu",
+    "arti": "mengadakan; melaksanakan"
+  },
+  {
+    "jp": "科学者",
+    "romaji": "kagakusha",
+    "arti": "ilmuwan"
+  },
+  {
+    "jp": "技術",
+    "romaji": "gijutsu",
+    "arti": "teknologi; teknik"
+  },
+  {
+    "jp": "警官",
+    "romaji": "keikan",
+    "arti": "polisi"
+  },
+  {
+    "jp": "建築家",
+    "romaji": "kenchikuka",
+    "arti": "arsitek"
+  },
+  {
+    "jp": "原料",
+    "romaji": "genryou",
+    "arti": "bahan baku"
+  },
+  {
+    "jp": "米",
+    "romaji": "kome",
+    "arti": "beras"
+  },
+  {
+    "jp": "壊します",
+    "romaji": "kowashimasu",
+    "arti": "merusak"
+  },
+  {
+    "jp": "誘います",
+    "romaji": "sasoimasu",
+    "arti": "mengajak; mengundang"
+  },
+  {
+    "jp": "しかります",
+    "romaji": "shikarimasu",
+    "arti": "memarahi; menegur"
+  },
+  {
+    "jp": "～中",
+    "romaji": "~juu",
+    "arti": "sepanjang ~; selama ~"
+  },
+  {
+    "jp": "招待します",
+    "romaji": "shoutaishimasu",
+    "arti": "mengundang"
+  },
+  {
+    "jp": "世界中",
+    "romaji": "sekaijuu",
+    "arti": "seluruh dunia; di seluruh dunia"
+  },
+  {
+    "jp": "石油",
+    "romaji": "sekiyu",
+    "arti": "minyak bumi"
+  },
+  {
+    "jp": "設計します",
+    "romaji": "sekkeishimasu",
+    "arti": "merancang; mendesain"
+  },
+  {
+    "jp": "騒音",
+    "romaji": "souon",
+    "arti": "kebisingan; suara bising"
+  },
+  {
+    "jp": "頼みます",
+    "romaji": "tanomimasu",
+    "arti": "meminta tolong; meminta"
+  },
+  {
+    "jp": "注意します",
+    "romaji": "chuuishimasu",
+    "arti": "berhati-hati; memperhatikan"
+  },
+  {
+    "jp": "デート",
+    "romaji": "deeto",
+    "arti": "kencan"
+  },
+  {
+    "jp": "土地",
+    "romaji": "tochi",
+    "arti": "tanah/lahan"
+  },
+  {
+    "jp": "とります",
+    "romaji": "torimasu",
+    "arti": "mengambil/merampas"
+  },
+  {
+    "jp": "泥棒",
+    "romaji": "dorobou",
+    "arti": "pencuri"
+  },
+  {
+    "jp": "～によって",
+    "romaji": "~niyotte",
+    "arti": "tergantung pada ~; oleh ~"
+  },
+  {
+    "jp": "発見します",
+    "romaji": "hakkenshimasu",
+    "arti": "menemukan"
+  },
+  {
+    "jp": "発明します",
+    "romaji": "hatsumeishimasu",
+    "arti": "menciptakan; menemukan (penemuan)"
+  },
+  {
+    "jp": "踏みます",
+    "romaji": "fumimasu",
+    "arti": "menginjak"
+  },
+  {
+    "jp": "褒めます",
+    "romaji": "homemasu",
+    "arti": "memuji"
+  },
+  {
+    "jp": "翻訳します",
+    "romaji": "hon'yakushimasu",
+    "arti": "menerjemahkan"
+  },
+  {
+    "jp": "漫画",
+    "romaji": "manga",
+    "arti": "komik; manga"
+  },
+  {
+    "jp": "麦",
+    "romaji": "mugi",
+    "arti": "gandum"
+  },
+  {
+    "jp": "輸出します",
+    "romaji": "yushutsushimasu",
+    "arti": "mengekspor"
+  },
+  {
+    "jp": "輸入します",
+    "romaji": "yunyuushimasu",
+    "arti": "mengimpor"
+  },
+  {
+    "jp": "よかったですね。",
+    "romaji": "yokattadesune",
+    "arti": "syukurlah ya; bagus ya"
+  },
+  {
+    "jp": "汚します",
+    "romaji": "yogoshimasu",
+    "arti": "mengotori"
+  },
+  {
+    "jp": "利用します",
+    "romaji": "riyoushimasu",
+    "arti": "menggunakan; memanfaatkan"
+  },
+  {
+    "jp": "あ、いけない。",
+    "romaji": "a, ikenai",
+    "arti": "aduh, gawat"
+  },
+  {
+    "jp": "赤ちゃん",
+    "romaji": "akachan",
+    "arti": "bayi"
+  },
+  {
+    "jp": "いけない。",
+    "romaji": "ikenai",
+    "arti": "tidak boleh; gawat"
+  },
+  {
+    "jp": "入れます",
+    "romaji": "iremasu",
+    "arti": "menyalakan (daya/listrik)"
+  },
+  {
+    "jp": "うそ",
+    "romaji": "uso",
+    "arti": "kebohongan; bohong"
+  },
+  {
+    "jp": "駅前",
+    "romaji": "ekimae",
+    "arti": "depan stasiun"
+  },
+  {
+    "jp": "大きな～",
+    "romaji": "ookina~",
+    "arti": "besar ~"
+  },
+  {
+    "jp": "お先に。",
+    "romaji": "osakini",
+    "arti": "permisi, saya duluan"
+  },
+  {
+    "jp": "お先に失礼します。",
+    "romaji": "osakini shitsureishimasu",
+    "arti": "permisi, saya duluan/pulang duluan"
+  },
+  {
+    "jp": "押します",
+    "romaji": "oshimasu",
+    "arti": "menekan; membubuhkan cap"
+  },
+  {
+    "jp": "海岸",
+    "romaji": "kaigan",
+    "arti": "pantai; pesisir"
+  },
+  {
+    "jp": "回覧",
+    "romaji": "kairan",
+    "arti": "surat edaran; sirkulasi"
+  },
+  {
+    "jp": "掛けます",
+    "romaji": "kakemasu",
+    "arti": "mengunci"
+  },
+  {
+    "jp": "きちんと",
+    "romaji": "kichinto",
+    "arti": "dengan rapi; dengan benar; tepat"
+  },
+  {
+    "jp": "気持ちがいい",
+    "romaji": "kimochigaii",
+    "arti": "terasa enak; nyaman"
+  },
+  {
+    "jp": "気持ちが悪い",
+    "romaji": "kimochigawarui",
+    "arti": "terasa tidak enak"
+  },
+  {
+    "jp": "切ります",
+    "romaji": "kirimasu",
+    "arti": "mematikan (sumber listrik)"
+  },
+  {
+    "jp": "研究室",
+    "romaji": "kenkyuushitsu",
+    "arti": "ruang riset; laboratorium penelitian"
+  },
+  {
+    "jp": "～冊",
+    "romaji": "~satsu",
+    "arti": "kata bantu bilangan untuk buku"
+  },
+  {
+    "jp": "小学校",
+    "romaji": "shougakkou",
+    "arti": "sekolah dasar"
+  },
+  {
+    "jp": "書類",
+    "romaji": "shorui",
+    "arti": "dokumen"
+  },
+  {
+    "jp": "～製",
+    "romaji": "~sei",
+    "arti": "buatan ~; produk ~"
+  },
+  {
+    "jp": "整理します",
+    "romaji": "seirishimasu",
+    "arti": "merapikan; menata"
+  },
+  {
+    "jp": "育てます",
+    "romaji": "sodatemasu",
+    "arti": "membesarkan; memelihara; menumbuhkan"
+  },
+  {
+    "jp": "退院します",
+    "romaji": "taiinshimasu",
+    "arti": "keluar dari rumah sakit"
+  },
+  {
+    "jp": "小さな～",
+    "romaji": "chiisana~",
+    "arti": "~ yang kecil"
+  },
+  {
+    "jp": "中学校",
+    "romaji": "chuugakkou",
+    "arti": "sekolah menengah pertama (SMP)"
+  },
+  {
+    "jp": "電源",
+    "romaji": "dengen",
+    "arti": "sumber daya listrik"
+  },
+  {
+    "jp": "～という本",
+    "romaji": "~toiuhon",
+    "arti": "buku yang berjudul ~"
+  },
+  {
+    "jp": "亡くなります",
+    "romaji": "nakunarimasu",
+    "arti": "meninggal"
+  },
+  {
+    "jp": "入院します",
+    "romaji": "nyuuinshimasu",
+    "arti": "masuk rumah sakit/rawat inap"
+  },
+  {
+    "jp": "運びます",
+    "romaji": "hakobimasu",
+    "arti": "mengangkut; membawa"
+  },
+  {
+    "jp": "はんこ",
+    "romaji": "hanko",
+    "arti": "stempel nama; cap"
+  },
+  {
+    "jp": "汗",
+    "romaji": "ase",
+    "arti": "keringat"
+  },
+  {
+    "jp": "安心します",
+    "romaji": "anshinshimasu",
+    "arti": "merasa lega; merasa tenang"
+  },
+  {
+    "jp": "伺います。",
+    "romaji": "ukagaimasu",
+    "arti": "bertanya; berkunjung (bentuk merendah)"
+  },
+  {
+    "jp": "うれしい",
+    "romaji": "ureshii",
+    "arti": "senang; gembira"
+  },
+  {
+    "jp": "大勢",
+    "romaji": "oozei",
+    "arti": "banyak orang; orang dalam jumlah besar"
+  },
+  {
+    "jp": "お疲れさまでした。",
+    "romaji": "otsukaresamadeshita",
+    "arti": "terima kasih atas kerja kerasnya"
+  },
+  {
+    "jp": "お見合い",
+    "romaji": "omiai",
+    "arti": "pertemuan perkenalan calon pasangan (perjodohan formal)"
+  },
+  {
+    "jp": "火事",
+    "romaji": "kaji",
+    "arti": "kebakaran"
+  },
+  {
+    "jp": "がっかりします",
+    "romaji": "gakkarishimasu",
+    "arti": "kecewa"
+  },
+  {
+    "jp": "悲しい",
+    "romaji": "kanashii",
+    "arti": "sedih"
+  },
+  {
+    "jp": "汚い",
+    "romaji": "kitanai",
+    "arti": "kotor"
+  },
+  {
+    "jp": "けんかします",
+    "romaji": "kenkashimasu",
+    "arti": "bertengkar"
+  },
+  {
+    "jp": "～号室",
+    "romaji": "~goushitsu",
+    "arti": "kamar nomor ~"
+  },
+  {
+    "jp": "答えます",
+    "romaji": "kotaemasu",
+    "arti": "menjawab (pertanyaan)"
+  },
+  {
+    "jp": "事故",
+    "romaji": "jiko",
+    "arti": "kecelakaan"
+  },
+  {
+    "jp": "地震",
+    "romaji": "jishin",
+    "arti": "gempa bumi"
+  },
+  {
+    "jp": "死にます",
+    "romaji": "shinimasu",
+    "arti": "meninggal; mati"
+  },
+  {
+    "jp": "邪魔",
+    "romaji": "jama",
+    "arti": "mengganggu; penghalang"
+  },
+  {
+    "jp": "せっけん",
+    "romaji": "sekken",
+    "arti": "sabun"
+  },
+  {
+    "jp": "早退します",
+    "romaji": "soutaishimasu",
+    "arti": "pulang lebih awal"
+  },
+  {
+    "jp": "～代",
+    "romaji": "~dai",
+    "arti": "biaya ~; ongkos ~"
+  },
+  {
+    "jp": "台風",
+    "romaji": "taifuu",
+    "arti": "topan; badai topan"
+  },
+  {
+    "jp": "タオル",
+    "romaji": "taoru",
+    "arti": "handuk"
+  },
+  {
+    "jp": "倒れます",
+    "romaji": "taoremasu",
+    "arti": "roboh; tumbang"
+  },
+  {
+    "jp": "遅刻します",
+    "romaji": "chikokushimasu",
+    "arti": "terlambat"
+  },
+  {
+    "jp": "電話代",
+    "romaji": "denwadai",
+    "arti": "biaya telepon"
+  },
+  {
+    "jp": "通ります",
+    "romaji": "toorimasu",
+    "arti": "melewati (jalan)"
+  },
+  {
+    "jp": "途中で",
+    "romaji": "tochuude",
+    "arti": "di tengah jalan/dalam perjalanan"
+  },
+  {
+    "jp": "トラック",
+    "romaji": "torakku",
+    "arti": "truk"
+  },
+  {
+    "jp": "並びます",
+    "romaji": "narabimasu",
+    "arti": "berbaris/berjejer"
+  },
+  {
+    "jp": "恥ずかしい",
+    "romaji": "hazukashii",
+    "arti": "malu"
+  },
+  {
+    "jp": "びっくりします",
+    "romaji": "bikkurishimasu",
+    "arti": "terkejut; kaget"
+  },
+  {
+    "jp": "複雑",
+    "romaji": "fukuzatsu",
+    "arti": "rumit; kompleks"
+  },
+  {
+    "jp": "ぶつかります",
+    "romaji": "butsukarimasu",
+    "arti": "menabrak; bertabrakan"
+  },
+  {
+    "jp": "フロント",
+    "romaji": "furonto",
+    "arti": "resepsionis; meja depan"
+  },
+  {
+    "jp": "見合い",
+    "romaji": "miai",
+    "arti": "perjodohan formal"
+  },
+  {
+    "jp": "焼けます",
+    "romaji": "yakemasu",
+    "arti": "terbakar (rumah)"
+  },
+  {
+    "jp": "焼けます",
+    "romaji": "yakemasu",
+    "arti": "terpanggang matang (daging)"
+  },
+  {
+    "jp": "焼けます",
+    "romaji": "yakemasu",
+    "arti": "terpanggang (roti)"
+  },
+  {
+    "jp": "離婚します",
+    "romaji": "rikonshimasu",
+    "arti": "bercerai"
+  },
+  {
+    "jp": "合います",
+    "romaji": "aimasu",
+    "arti": "cocok (ukuran)"
+  },
+  {
+    "jp": "～以下",
+    "romaji": "~ika",
+    "arti": "... atau kurang; di bawah ~"
+  },
+  {
+    "jp": "～以上",
+    "romaji": "~ijou",
+    "arti": "... atau lebih; di atas ~"
+  },
+  {
+    "jp": "いらっしゃいます",
+    "romaji": "irasshaimasu",
+    "arti": "ada; pergi; datang (bentuk hormat)"
+  },
+  {
+    "jp": "宇宙",
+    "romaji": "uchuu",
+    "arti": "luar angkasa; alam semesta"
+  },
+  {
+    "jp": "裏",
+    "romaji": "ura",
+    "arti": "belakang; sisi belakang"
+  },
+  {
+    "jp": "大きさ",
+    "romaji": "ookisa",
+    "arti": "ukuran; besarnya"
+  },
+  {
+    "jp": "重さ",
+    "romaji": "omosa",
+    "arti": "berat"
+  },
+  {
+    "jp": "表",
+    "romaji": "omote",
+    "arti": "bagian depan; permukaan"
+  },
+  {
+    "jp": "数えます",
+    "romaji": "kazoemasu",
+    "arti": "menghitung"
+  },
+  {
+    "jp": "危険",
+    "romaji": "kiken",
+    "arti": "berbahaya"
+  },
+  {
+    "jp": "傷",
+    "romaji": "kizu",
+    "arti": "luka; goresan"
+  },
+  {
+    "jp": "～キロ",
+    "romaji": "~kiro",
+    "arti": "kilometer (~ km)"
+  },
+  {
+    "jp": "クラス",
+    "romaji": "kurasu",
+    "arti": "kelas"
+  },
+  {
+    "jp": "～グラム",
+    "romaji": "~guramu",
+    "arti": "gram (~ g)"
+  },
+  {
+    "jp": "～個",
+    "romaji": "~ko",
+    "arti": "kata bantu bilangan untuk benda kecil"
+  },
+  {
+    "jp": "～号",
+    "romaji": "~gou",
+    "arti": "nomor ~"
+  },
+  {
+    "jp": "コンテスト",
+    "romaji": "kontesuto",
+    "arti": "kontes; lomba"
+  },
+  {
+    "jp": "さあ",
+    "romaji": "saa",
+    "arti": "nah; ayo"
+  },
+  {
+    "jp": "出発します",
+    "romaji": "shuppatsushimasu",
+    "arti": "berangkat"
+  },
+  {
+    "jp": "新年会",
+    "romaji": "shinnenkai",
+    "arti": "pesta tahun baru"
+  },
+  {
+    "jp": "ズボン",
+    "romaji": "zubon",
+    "arti": "celana panjang"
+  },
+  {
+    "jp": "成績",
+    "romaji": "seiseki",
+    "arti": "nilai; prestasi"
+  },
+  {
+    "jp": "～センチ",
+    "romaji": "~senchi",
+    "arti": "sentimeter (~ cm)"
+  },
+  {
+    "jp": "大会",
+    "romaji": "taikai",
+    "arti": "turnamen; kompetisi"
+  },
+  {
+    "jp": "高さ",
+    "romaji": "takasa",
+    "arti": "tinggi; ketinggian"
+  },
+  {
+    "jp": "確かめます",
+    "romaji": "tashikamemasu",
+    "arti": "memastikan; memeriksa"
+  },
+  {
+    "jp": "地球",
+    "romaji": "chikyuu",
+    "arti": "bumi"
+  },
+  {
+    "jp": "テスト",
+    "romaji": "tesuto",
+    "arti": "tes/ujian"
+  },
+  {
+    "jp": "到着します",
+    "romaji": "touchakushimasu",
+    "arti": "tiba"
+  },
+  {
+    "jp": "どうでしょうか。",
+    "romaji": "doudeshouka",
+    "arti": "bagaimana kalau...?/bagaimana menurut Anda?"
+  },
+  {
+    "jp": "ところで",
+    "romaji": "tokorode",
+    "arti": "ngomong-ngomong"
+  },
+  {
+    "jp": "長さ",
+    "romaji": "nagasa",
+    "arti": "panjang (ukuran)"
+  },
+  {
+    "jp": "二次会",
+    "romaji": "nijikai",
+    "arti": "acara/pesta kedua"
+  },
+  {
+    "jp": "～杯",
+    "romaji": "~hai",
+    "arti": "hitungan gelas/cangkir"
+  },
+  {
+    "jp": "測ります",
+    "romaji": "hakarimasu",
+    "arti": "mengukur; menimbang"
+  },
+  {
+    "jp": "必要",
+    "romaji": "hitsuyou",
+    "arti": "perlu; diperlukan"
+  },
+  {
+    "jp": "～便",
+    "romaji": "~bin",
+    "arti": "hitungan penerbangan/kiriman"
+  },
+  {
+    "jp": "便",
+    "romaji": "bin",
+    "arti": "penerbangan; layanan pengiriman"
+  },
+  {
+    "jp": "返事",
+    "romaji": "henji",
+    "arti": "jawaban; balasan"
+  },
+  {
+    "jp": "忘年会",
+    "romaji": "bounenkai",
+    "arti": "pesta akhir tahun"
+  },
+  {
+    "jp": "～本",
+    "romaji": "~hon",
+    "arti": "hitungan benda panjang silindris"
+  },
+  {
+    "jp": "ほんとう",
+    "romaji": "hontou",
+    "arti": "sungguh; sebenarnya"
+  },
+  {
+    "jp": "まちがい",
+    "romaji": "machigai",
+    "arti": "kesalahan"
+  },
+  {
+    "jp": "マラソン",
+    "romaji": "marason",
+    "arti": "maraton"
+  },
+  {
+    "jp": "～ミリ",
+    "romaji": "~miri",
+    "arti": "milimeter (~ mm)"
+  },
+  {
+    "jp": "申し込み",
+    "romaji": "moushikomi",
+    "arti": "pendaftaran; permohonan"
+  },
+  {
+    "jp": "酔います",
+    "romaji": "yoimasu",
+    "arti": "mabuk"
+  },
+  {
+    "jp": "様子",
+    "romaji": "yousu",
+    "arti": "keadaan; situasi"
+  },
+  {
+    "jp": "預かります",
+    "romaji": "azukarimasu",
+    "arti": "menerima titipan; menjaga barang titipan"
+  },
+  {
+    "jp": "いただきます",
+    "romaji": "itadakimasu",
+    "arti": "menerima (bentuk merendah)"
+  },
+  {
+    "jp": "えさ",
+    "romaji": "esa",
+    "arti": "umpan; pakan hewan"
+  },
+  {
+    "jp": "絵はがき",
+    "romaji": "ehagaki",
+    "arti": "kartu pos bergambar"
+  },
+  {
+    "jp": "絵本",
+    "romaji": "ehon",
+    "arti": "buku bergambar"
+  },
+  {
+    "jp": "お祝い",
+    "romaji": "oiwai",
+    "arti": "perayaan; hadiah perayaan"
+  },
+  {
+    "jp": "おじ",
+    "romaji": "oji",
+    "arti": "paman (saya)"
+  },
+  {
+    "jp": "おじさん",
+    "romaji": "ojisan",
+    "arti": "paman; bapak-bapak"
+  },
+  {
+    "jp": "お年玉",
+    "romaji": "otoshidama",
+    "arti": "uang hadiah tahun baru untuk anak"
+  },
+  {
+    "jp": "おととし",
+    "romaji": "ototoshi",
+    "arti": "dua tahun yang lalu"
+  },
+  {
+    "jp": "おば",
+    "romaji": "oba",
+    "arti": "bibi"
+  },
+  {
+    "jp": "おばさん",
+    "romaji": "obasan",
+    "arti": "bibi; ibu-ibu"
+  },
+  {
+    "jp": "お見舞い",
+    "romaji": "omimai",
+    "arti": "kunjungan menjenguk orang sakit"
+  },
+  {
+    "jp": "おもちゃ",
+    "romaji": "omocha",
+    "arti": "mainan"
+  },
+  {
+    "jp": "かわいい",
+    "romaji": "kawaii",
+    "arti": "lucu; imut"
+  },
+  {
+    "jp": "興味",
+    "romaji": "kyoumi",
+    "arti": "minat"
+  },
+  {
+    "jp": "くださいます",
+    "romaji": "kudasaimasu",
+    "arti": "memberi (sopan, kepada saya/kami)"
+  },
+  {
+    "jp": "靴下",
+    "romaji": "kutsushita",
+    "arti": "kaos kaki"
+  },
+  {
+    "jp": "猿",
+    "romaji": "saru",
+    "arti": "monyet"
+  },
+  {
+    "jp": "情報",
+    "romaji": "jouhou",
+    "arti": "informasi"
+  },
+  {
+    "jp": "親切にします",
+    "romaji": "shinsetsunishimasu",
+    "arti": "berbuat baik; bersikap ramah"
+  },
+  {
+    "jp": "先日",
+    "romaji": "senjitsu",
+    "arti": "beberapa hari yang lalu; tempo hari"
+  },
+  {
+    "jp": "祖父",
+    "romaji": "sofu",
+    "arti": "kakek (sendiri)"
+  },
+  {
+    "jp": "祖母",
+    "romaji": "sobo",
+    "arti": "nenek (sendiri)"
+  },
+  {
+    "jp": "助かります",
+    "romaji": "tasukarimasu",
+    "arti": "tertolong; sangat membantu"
+  },
+  {
+    "jp": "手袋",
+    "romaji": "tebukuro",
+    "arti": "sarung tangan"
+  },
+  {
+    "jp": "ドライバー",
+    "romaji": "doraibaa",
+    "arti": "obeng"
+  },
+  {
+    "jp": "取り替えます",
+    "romaji": "torikaemasu",
+    "arti": "mengganti/menukar"
+  },
+  {
+    "jp": "はあ",
+    "romaji": "haa",
+    "arti": "wah; oh (seruan)"
+  },
+  {
+    "jp": "発音",
+    "romaji": "hatsuon",
+    "arti": "pengucapan; pelafalan"
+  },
+  {
+    "jp": "バッグ",
+    "romaji": "baggu",
+    "arti": "tas"
+  },
+  {
+    "jp": "ハンカチ",
+    "romaji": "hankachi",
+    "arti": "saputangan"
+  },
+  {
+    "jp": "文法",
+    "romaji": "bunbou",
+    "arti": "tata bahasa"
+  },
+  {
+    "jp": "孫",
+    "romaji": "mago",
+    "arti": "cucu"
+  },
+  {
+    "jp": "見舞い",
+    "romaji": "mimai",
+    "arti": "kunjungan menjenguk orang sakit"
+  },
+  {
+    "jp": "申し訳ありません。",
+    "romaji": "moushiwakearimasen",
+    "arti": "mohon maaf; saya sangat menyesal"
+  },
+  {
+    "jp": "やります",
+    "romaji": "yarimasu",
+    "arti": "melakukan"
+  },
+  {
+    "jp": "指輪",
+    "romaji": "yubiwa",
+    "arti": "cincin"
+  },
+  {
+    "jp": "呼びます",
+    "romaji": "yobimasu",
+    "arti": "memanggil; mengundang"
+  },
+  {
+    "jp": "厚い",
+    "romaji": "atsui",
+    "arti": "tebal"
+  },
+  {
+    "jp": "あと",
+    "romaji": "ato",
+    "arti": "setelah itu; sisanya"
+  },
+  {
+    "jp": "ある～",
+    "romaji": "aru~",
+    "arti": "suatu ~; seorang ~"
+  },
+  {
+    "jp": "安全",
+    "romaji": "anzen",
+    "arti": "keamanan; keselamatan"
+  },
+  {
+    "jp": "石",
+    "romaji": "ishi",
+    "arti": "batu"
+  },
+  {
+    "jp": "一生懸命",
+    "romaji": "isshoukenmei",
+    "arti": "sekuat tenaga; sungguh-sungguh"
+  },
+  {
+    "jp": "薄い",
+    "romaji": "usui",
+    "arti": "tipis"
+  },
+  {
+    "jp": "音楽家",
+    "romaji": "ongakuka",
+    "arti": "musisi"
+  },
+  {
+    "jp": "缶切り",
+    "romaji": "kankiri",
+    "arti": "pembuka kaleng"
+  },
+  {
+    "jp": "関係",
+    "romaji": "kankei",
+    "arti": "hubungan"
+  },
+  {
+    "jp": "缶詰",
+    "romaji": "kanzume",
+    "arti": "makanan kaleng"
+  },
+  {
+    "jp": "教育",
+    "romaji": "kyouiku",
+    "arti": "pendidikan"
+  },
+  {
+    "jp": "計算します",
+    "romaji": "keisanshimasu",
+    "arti": "menghitung"
+  },
+  {
+    "jp": "子どもたち",
+    "romaji": "kodomotachi",
+    "arti": "anak-anak"
+  },
+  {
+    "jp": "材料",
+    "romaji": "zairyou",
+    "arti": "bahan; material"
+  },
+  {
+    "jp": "社会",
+    "romaji": "shakai",
+    "arti": "masyarakat"
+  },
+  {
+    "jp": "セット",
+    "romaji": "setto",
+    "arti": "set; paket"
+  },
+  {
+    "jp": "戦争",
+    "romaji": "sensou",
+    "arti": "perang"
+  },
+  {
+    "jp": "栓抜き",
+    "romaji": "sennuki",
+    "arti": "pembuka botol"
+  },
+  {
+    "jp": "そろばん",
+    "romaji": "soroban",
+    "arti": "sempoa; abakus"
+  },
+  {
+    "jp": "体温計",
+    "romaji": "taionkei",
+    "arti": "termometer badan"
+  },
+  {
+    "jp": "包みます",
+    "romaji": "tsutsumimasu",
+    "arti": "membungkus"
+  },
+  {
+    "jp": "データ",
+    "romaji": "deeta",
+    "arti": "data"
+  },
+  {
+    "jp": "なぜ",
+    "romaji": "naze",
+    "arti": "mengapa/kenapa"
+  },
+  {
+    "jp": "ピラミッド",
+    "romaji": "piramiddo",
+    "arti": "piramida"
+  },
+  {
+    "jp": "ファイル",
+    "romaji": "fairu",
+    "arti": "berkas; file"
+  },
+  {
+    "jp": "二人",
+    "romaji": "futari",
+    "arti": "dua orang; berdua"
+  },
+  {
+    "jp": "ふろしき",
+    "romaji": "furoshiki",
+    "arti": "kain pembungkus furoshiki"
+  },
+  {
+    "jp": "文化",
+    "romaji": "bunka",
+    "arti": "budaya"
+  },
+  {
+    "jp": "平和",
+    "romaji": "heiwa",
+    "arti": "perdamaian"
+  },
+  {
+    "jp": "弁護士",
+    "romaji": "bengoshi",
+    "arti": "pengacara"
+  },
+  {
+    "jp": "法律",
+    "romaji": "houritsu",
+    "arti": "hukum; undang-undang"
+  },
+  {
+    "jp": "混ぜます",
+    "romaji": "mazemasu",
+    "arti": "mencampur; mengaduk"
+  },
+  {
+    "jp": "ミキサー",
+    "romaji": "mikisaa",
+    "arti": "blender; mixer"
+  },
+  {
+    "jp": "目的",
+    "romaji": "mokuteki",
+    "arti": "tujuan"
+  },
+  {
+    "jp": "やかん",
+    "romaji": "yakan",
+    "arti": "ceret; ketel"
+  },
+  {
+    "jp": "歴史",
+    "romaji": "rekishi",
+    "arti": "sejarah"
+  },
+  {
+    "jp": "ローン",
+    "romaji": "roun",
+    "arti": "pinjaman; kredit"
+  },
+  {
+    "jp": "論文",
+    "romaji": "ronbun",
+    "arti": "makalah; karya ilmiah; tesis"
+  },
+  {
+    "jp": "沸かします",
+    "romaji": "wakashimasu",
+    "arti": "merebus; mendidihkan (air)"
+  },
+  {
+    "jp": "上がります",
+    "romaji": "agarimasu",
+    "arti": "naik (harga)"
+  },
+  {
+    "jp": "今にも",
+    "romaji": "imanimo",
+    "arti": "sebentar lagi; kapan saja bisa terjadi"
+  },
+  {
+    "jp": "うまい",
+    "romaji": "umai",
+    "arti": "enak; lezat"
+  },
+  {
+    "jp": "落ちます",
+    "romaji": "ochimasu",
+    "arti": "jatuh (barang)"
+  },
+  {
+    "jp": "会員",
+    "romaji": "kaiin",
+    "arti": "anggota"
+  },
+  {
+    "jp": "ガソリン",
+    "romaji": "gasorin",
+    "arti": "bensin"
+  },
+  {
+    "jp": "切れます",
+    "romaji": "kiremasu",
+    "arti": "putus (tali)"
+  },
+  {
+    "jp": "下がります",
+    "romaji": "sagarimasu",
+    "arti": "turun (harga)"
+  },
+  {
+    "jp": "幸せ",
+    "romaji": "shiawase",
+    "arti": "bahagia"
+  },
+  {
+    "jp": "収入",
+    "romaji": "shuunyuu",
+    "arti": "pendapatan"
+  },
+  {
+    "jp": "丈夫",
+    "romaji": "joubu",
+    "arti": "kuat; kokoh"
+  },
+  {
+    "jp": "センス",
+    "romaji": "sensu",
+    "arti": "selera; kepekaan rasa"
+  },
+  {
+    "jp": "そのうえ",
+    "romaji": "sonoue",
+    "arti": "selain itu; di samping itu"
+  },
+  {
+    "jp": "暖房",
+    "romaji": "danbou",
+    "arti": "pemanas ruangan"
+  },
+  {
+    "jp": "つまらない",
+    "romaji": "tsumaranai",
+    "arti": "tidak seberapa; membosankan"
+  },
+  {
+    "jp": "適当",
+    "romaji": "tekitou",
+    "arti": "tepat; sesuai; seperlunya"
+  },
+  {
+    "jp": "～といいます",
+    "romaji": "~toiimasu",
+    "arti": "disebut ~"
+  },
+  {
+    "jp": "とれます",
+    "romaji": "toremasu",
+    "arti": "lepas (kancing)"
+  },
+  {
+    "jp": "なくなります",
+    "romaji": "nakunarimasu",
+    "arti": "habis (bensin)"
+  },
+  {
+    "jp": "年齢",
+    "romaji": "nenrei",
+    "arti": "usia/umur"
+  },
+  {
+    "jp": "火",
+    "romaji": "hi",
+    "arti": "api"
+  },
+  {
+    "jp": "ぴったり",
+    "romaji": "pittari",
+    "arti": "pas sekali; tepat"
+  },
+  {
+    "jp": "増えます",
+    "romaji": "fuemasu",
+    "arti": "bertambah; meningkat (ekspor)"
+  },
+  {
+    "jp": "減ります",
+    "romaji": "herimasu",
+    "arti": "berkurang (ekspor)"
+  },
+  {
+    "jp": "変",
+    "romaji": "hen",
+    "arti": "aneh"
+  },
+  {
+    "jp": "まずい",
+    "romaji": "mazui",
+    "arti": "tidak enak (rasa)"
+  },
+  {
+    "jp": "冷房",
+    "romaji": "reibou",
+    "arti": "pendingin ruangan; AC"
+  },
+  {
+    "jp": "わあ",
+    "romaji": "waa",
+    "arti": "wah!"
+  },
+  {
+    "jp": "安全",
+    "romaji": "anzen",
+    "arti": "aman"
+  },
+  {
+    "jp": "薄い",
+    "romaji": "usui",
+    "arti": "tipis; encer"
+  },
+  {
+    "jp": "おかず",
+    "romaji": "okazu",
+    "arti": "lauk; hidangan pendamping"
+  },
+  {
+    "jp": "起きます",
+    "romaji": "okimasu",
+    "arti": "terjadi (kecelakaan)"
+  },
+  {
+    "jp": "カット",
+    "romaji": "katto",
+    "arti": "potong rambut"
+  },
+  {
+    "jp": "乾きます",
+    "romaji": "kawakimasu",
+    "arti": "kering"
+  },
+  {
+    "jp": "空気",
+    "romaji": "kuuki",
+    "arti": "udara"
+  },
+  {
+    "jp": "濃い",
+    "romaji": "koi",
+    "arti": "pekat; kental (rasa/warna)"
+  },
+  {
+    "jp": "細かい",
+    "romaji": "komakai",
+    "arti": "kecil-kecil; detail; halus"
+  },
+  {
+    "jp": "これでよろしいでしょうか。",
+    "romaji": "koredeyoroshiideshouka",
+    "arti": "apakah dengan ini sudah baik? (sopan)"
+  },
+  {
+    "jp": "シャンプー",
+    "romaji": "shanpuu",
+    "arti": "sampo"
+  },
+  {
+    "jp": "ショート",
+    "romaji": "shouto",
+    "arti": "pendek (gaya rambut)"
+  },
+  {
+    "jp": "シングル",
+    "romaji": "shinguru",
+    "arti": "kamar single"
+  },
+  {
+    "jp": "滑ります",
+    "romaji": "suberimasu",
+    "arti": "tergelincir; meluncur"
+  },
+  {
+    "jp": "洗濯物",
+    "romaji": "sentakumono",
+    "arti": "cucian; pakaian untuk dicuci"
+  },
+  {
+    "jp": "たんす",
+    "romaji": "tansu",
+    "arti": "lemari pakaian; laci"
+  },
+  {
+    "jp": "調節します",
+    "romaji": "chousetsushimasu",
+    "arti": "mengatur; menyesuaikan"
+  },
+  {
+    "jp": "ツイン",
+    "romaji": "tsuin",
+    "arti": "kamar twin (dua tempat tidur)"
+  },
+  {
+    "jp": "丁寧",
+    "romaji": "teinei",
+    "arti": "sopan"
+  },
+  {
+    "jp": "どういうふうになさいますか。",
+    "romaji": "douiufuuninasaimasuka",
+    "arti": "mau bagaimana? (sopan)"
+  },
+  {
+    "jp": "どうなさいますか。",
+    "romaji": "dounasaimasuka",
+    "arti": "mau bagaimana? (sopan)"
+  },
+  {
+    "jp": "どうもお疲れさまでした。",
+    "romaji": "doumo otsukaresamadeshita",
+    "arti": "terima kasih atas kerja kerasnya"
+  },
+  {
+    "jp": "泣きます",
+    "romaji": "nakimasu",
+    "arti": "menangis"
+  },
+  {
+    "jp": "涙",
+    "romaji": "namida",
+    "arti": "air mata"
+  },
+  {
+    "jp": "ぬれます",
+    "romaji": "nuremasu",
+    "arti": "basah/menjadi basah"
+  },
+  {
+    "jp": "～倍",
+    "romaji": "~bai",
+    "arti": "～ kali lipat"
+  },
+  {
+    "jp": "半分",
+    "romaji": "hanbun",
+    "arti": "setengah; separuh"
+  },
+  {
+    "jp": "～みたいにしてください。",
+    "romaji": "~mitaini shite kudasai",
+    "arti": "tolong buat seperti ～"
+  },
+  {
+    "jp": "洋食",
+    "romaji": "youshoku",
+    "arti": "makanan Barat"
+  },
+  {
+    "jp": "理由",
+    "romaji": "riyuu",
+    "arti": "alasan"
+  },
+  {
+    "jp": "量",
+    "romaji": "ryou",
+    "arti": "jumlah; kuantitas"
+  },
+  {
+    "jp": "和食",
+    "romaji": "washoku",
+    "arti": "makanan Jepang"
+  },
+  {
+    "jp": "笑います",
+    "romaji": "waraimasu",
+    "arti": "tertawa"
+  },
+  {
+    "jp": "あいます",
+    "romaji": "aimasu",
+    "arti": "mengalami (kecelakaan)"
+  },
+  {
+    "jp": "謝ります",
+    "romaji": "ayamarimasu",
+    "arti": "meminta maaf"
+  },
+  {
+    "jp": "～位",
+    "romaji": "~i",
+    "arti": "peringkat ke-~; juara ~"
+  },
+  {
+    "jp": "以上です。",
+    "romaji": "ijoudesu",
+    "arti": "sekian; cukup sekian"
+  },
+  {
+    "jp": "うまくいきます",
+    "romaji": "umaku ikimasu",
+    "arti": "berjalan lancar; berhasil"
+  },
+  {
+    "jp": "～円札",
+    "romaji": "~ensatsu",
+    "arti": "uang kertas ~ yen"
+  },
+  {
+    "jp": "贈り物",
+    "romaji": "okurimono",
+    "arti": "hadiah; pemberian"
+  },
+  {
+    "jp": "係",
+    "romaji": "kakari",
+    "arti": "penanggung jawab; petugas"
+  },
+  {
+    "jp": "係員",
+    "romaji": "kakariin",
+    "arti": "petugas"
+  },
+  {
+    "jp": "キャンセルします",
+    "romaji": "kyanserushimasu",
+    "arti": "membatalkan"
+  },
+  {
+    "jp": "キャンプ",
+    "romaji": "kyanpu",
+    "arti": "berkemah; perkemahan"
+  },
+  {
+    "jp": "急に",
+    "romaji": "kyuuni",
+    "arti": "tiba-tiba"
+  },
+  {
+    "jp": "コース",
+    "romaji": "kousu",
+    "arti": "kursus; rute"
+  },
+  {
+    "jp": "札",
+    "romaji": "satsu",
+    "arti": "uang kertas; lembar uang"
+  },
+  {
+    "jp": "信じます",
+    "romaji": "shinjimasu",
+    "arti": "percaya; mempercayai"
+  },
+  {
+    "jp": "スタート",
+    "romaji": "sutaato",
+    "arti": "mulai; start"
+  },
+  {
+    "jp": "楽しみにしています",
+    "romaji": "tanoshiminishiteimasu",
+    "arti": "menantikan; tidak sabar menunggu"
+  },
+  {
+    "jp": "ちゃんと",
+    "romaji": "chanto",
+    "arti": "dengan benar; dengan rapi"
+  },
+  {
+    "jp": "中止",
+    "romaji": "chuushi",
+    "arti": "pembatalan; penghentian"
+  },
+  {
+    "jp": "点",
+    "romaji": "ten",
+    "arti": "poin/nilai"
+  },
+  {
+    "jp": "保証書",
+    "romaji": "hoshousho",
+    "arti": "kartu garansi; surat jaminan"
+  },
+  {
+    "jp": "まちがい電話",
+    "romaji": "machigaidenwa",
+    "arti": "salah sambung telepon"
+  },
+  {
+    "jp": "優勝します",
+    "romaji": "yuushoushimasu",
+    "arti": "menjadi juara; memenangkan kejuaraan"
+  },
+  {
+    "jp": "用意します",
+    "romaji": "youishimasu",
+    "arti": "menyiapkan"
+  },
+  {
+    "jp": "領収書",
+    "romaji": "ryoushuusho",
+    "arti": "kuitansi; tanda terima"
+  },
+  {
+    "jp": "レバー",
+    "romaji": "rebaa",
+    "arti": "tuas"
+  },
+  {
+    "jp": "今いいでしょうか。",
+    "romaji": "ima iideshouka",
+    "arti": "boleh saya minta waktunya sekarang?"
+  },
+  {
+    "jp": "お待たせしました。",
+    "romaji": "omataseshimashita",
+    "arti": "maaf sudah membuat Anda menunggu"
+  },
+  {
+    "jp": "帰って来ます",
+    "romaji": "kaettekimasu",
+    "arti": "kembali (pergi lalu pulang)"
+  },
+  {
+    "jp": "ガスサービスセンター",
+    "romaji": "gasusaabisusentaa",
+    "arti": "pusat layanan gas"
+  },
+  {
+    "jp": "ガスレンジ",
+    "romaji": "gasurenji",
+    "arti": "kompor gas"
+  },
+  {
+    "jp": "具合",
+    "romaji": "guai",
+    "arti": "kondisi; keadaan"
+  },
+  {
+    "jp": "原因",
+    "romaji": "gen'in",
+    "arti": "penyebab"
+  },
+  {
+    "jp": "こちら",
+    "romaji": "kochira",
+    "arti": "di sini; pihak ini (sopan)"
+  },
+  {
+    "jp": "食欲",
+    "romaji": "shokuyoku",
+    "arti": "nafsu makan"
+  },
+  {
+    "jp": "ステレオ",
+    "romaji": "sutereo",
+    "arti": "stereo; perangkat stereo"
+  },
+  {
+    "jp": "宅配便",
+    "romaji": "takuhaibin",
+    "arti": "jasa pengiriman paket ke rumah"
+  },
+  {
+    "jp": "たった今",
+    "romaji": "tattaima",
+    "arti": "baru saja"
+  },
+  {
+    "jp": "注射",
+    "romaji": "chuusha",
+    "arti": "suntikan; injeksi"
+  },
+  {
+    "jp": "ちょうど",
+    "romaji": "choudo",
+    "arti": "tepat; pas"
+  },
+  {
+    "jp": "出ます",
+    "romaji": "demasu",
+    "arti": "berangkat (bus)"
+  },
+  {
+    "jp": "どちら様でしょうか。",
+    "romaji": "dochirasamadeshouka",
+    "arti": "dengan siapa ini? (sopan)"
+  },
+  {
+    "jp": "～の所",
+    "romaji": "~notokoro",
+    "arti": "tempat ~"
+  },
+  {
+    "jp": "パンフレット",
+    "romaji": "panfuretto",
+    "arti": "pamflet; brosur"
+  },
+  {
+    "jp": "向かいます",
+    "romaji": "mukaimasu",
+    "arti": "menuju; berangkat menuju"
+  },
+  {
+    "jp": "焼きます",
+    "romaji": "yakimasu",
+    "arti": "membakar; memanggang"
+  },
+  {
+    "jp": "留守",
+    "romaji": "rusu",
+    "arti": "tidak di rumah; sedang pergi"
+  },
+  {
+    "jp": "渡します",
+    "romaji": "watashimasu",
+    "arti": "menyerahkan"
+  },
+  {
+    "jp": "相手",
+    "romaji": "aite",
+    "arti": "lawan bicara; pihak lain"
+  },
+  {
+    "jp": "集まります",
+    "romaji": "atsumarimasu",
+    "arti": "berkumpul (orang)"
+  },
+  {
+    "jp": "医学",
+    "romaji": "igaku",
+    "arti": "ilmu kedokteran"
+  },
+  {
+    "jp": "科学",
+    "romaji": "kagaku",
+    "arti": "sains; ilmu pengetahuan"
+  },
+  {
+    "jp": "救急車",
+    "romaji": "kyuukyuusha",
+    "arti": "ambulans"
+  },
+  {
+    "jp": "恋人",
+    "romaji": "koibito",
+    "arti": "pacar; kekasih"
+  },
+  {
+    "jp": "怖い",
+    "romaji": "kowai",
+    "arti": "menakutkan; takut"
+  },
+  {
+    "jp": "婚約します",
+    "romaji": "kon'yakushimasu",
+    "arti": "bertunangan"
+  },
+  {
+    "jp": "さします",
+    "romaji": "sashimasu",
+    "arti": "membuka/memakai (payung)"
+  },
+  {
+    "jp": "賛成",
+    "romaji": "sansei",
+    "arti": "setuju; persetujuan"
+  },
+  {
+    "jp": "実験",
+    "romaji": "jikken",
+    "arti": "eksperimen"
+  },
+  {
+    "jp": "します",
+    "romaji": "shimasu",
+    "arti": "berasa; ada rasanya"
+  },
+  {
+    "jp": "します",
+    "romaji": "shimasu",
+    "arti": "terdengar bunyi/suara"
+  },
+  {
+    "jp": "します",
+    "romaji": "shimasu",
+    "arti": "berbau; tercium bau"
+  },
+  {
+    "jp": "女性",
+    "romaji": "josei",
+    "arti": "perempuan; wanita"
+  },
+  {
+    "jp": "知り合います",
+    "romaji": "shiriaimasu",
+    "arti": "saling mengenal; berkenalan"
+  },
+  {
+    "jp": "人口",
+    "romaji": "jinkou",
+    "arti": "populasi; jumlah penduduk"
+  },
+  {
+    "jp": "男性",
+    "romaji": "dansei",
+    "arti": "laki-laki; pria"
+  },
+  {
+    "jp": "天気予報",
+    "romaji": "tenkiyohou",
+    "arti": "prakiraan cuaca"
+  },
+  {
+    "jp": "どうも",
+    "romaji": "doumo",
+    "arti": "sangat; benar-benar (penguat terima kasih/maaf)"
+  },
+  {
+    "jp": "長生きします",
+    "romaji": "nagaikishimasu",
+    "arti": "berumur panjang"
+  },
+  {
+    "jp": "におい",
+    "romaji": "nioi",
+    "arti": "bau"
+  },
+  {
+    "jp": "～によると",
+    "romaji": "~niyoruto",
+    "arti": "menurut ~"
+  },
+  {
+    "jp": "発表",
+    "romaji": "happyou",
+    "arti": "presentasi; pengumuman"
+  },
+  {
+    "jp": "パトカー",
+    "romaji": "patokaa",
+    "arti": "mobil patroli polisi"
+  },
+  {
+    "jp": "反対",
+    "romaji": "hantai",
+    "arti": "kebalikan; lawan"
+  },
+  {
+    "jp": "ひどい",
+    "romaji": "hidoi",
+    "arti": "parah; buruk; kejam"
+  },
+  {
+    "jp": "文学",
+    "romaji": "bungaku",
+    "arti": "sastra"
+  },
+  {
+    "jp": "別れます",
+    "romaji": "wakaremasu",
+    "arti": "berpisah (dengan orang)"
+  },
+  {
+    "jp": "いいことですね。",
+    "romaji": "ii kotodesune",
+    "arti": "bagus sekali ya; itu hal yang baik ya"
+  },
+  {
+    "jp": "嫌",
+    "romaji": "iya",
+    "arti": "tidak suka; tidak menyenangkan"
+  },
+  {
+    "jp": "営業",
+    "romaji": "eigyou",
+    "arti": "usaha; bisnis; operasional"
+  },
+  {
+    "jp": "お忙しいですか。",
+    "romaji": "oisogashiidesuka",
+    "arti": "apakah Anda sibuk? (sopan)"
+  },
+  {
+    "jp": "降ろします",
+    "romaji": "oroshimasu",
+    "arti": "menurunkan"
+  },
+  {
+    "jp": "かまいません。",
+    "romaji": "kamaimasen",
+    "arti": "tidak apa-apa; tidak masalah"
+  },
+  {
+    "jp": "～間",
+    "romaji": "~kan",
+    "arti": "selama ..."
+  },
+  {
+    "jp": "厳しい",
+    "romaji": "kibishii",
+    "arti": "ketat; keras; berat"
+  },
+  {
+    "jp": "再入国ビザ",
+    "romaji": "sainyuukokubiza",
+    "arti": "visa masuk kembali (re-entry)"
+  },
+  {
+    "jp": "自由に",
+    "romaji": "juuni",
+    "arti": "dengan bebas"
+  },
+  {
+    "jp": "塾",
+    "romaji": "juku",
+    "arti": "bimbingan belajar; kursus"
+  },
+  {
+    "jp": "スケジュール",
+    "romaji": "sukejuuru",
+    "arti": "jadwal"
+  },
+  {
+    "jp": "生徒",
+    "romaji": "seito",
+    "arti": "siswa; murid"
+  },
+  {
+    "jp": "世話をします",
+    "romaji": "sewawoshimasu",
+    "arti": "merawat; mengurus; membantu"
+  },
+  {
+    "jp": "それまでに",
+    "romaji": "soremadeni",
+    "arti": "sebelum itu; sampai saat itu"
+  },
+  {
+    "jp": "楽しみます",
+    "romaji": "tanoshimimasu",
+    "arti": "menikmati; bersenang-senang"
+  },
+  {
+    "jp": "届けます",
+    "romaji": "todokemasu",
+    "arti": "mengantarkan/menyampaikan (barang)"
+  },
+  {
+    "jp": "入管",
+    "romaji": "nyuukan",
+    "arti": "imigrasi/kantor imigrasi"
+  },
+  {
+    "jp": "久しぶり",
+    "romaji": "hisashiburi",
+    "arti": "sudah lama (tidak bertemu)"
+  },
+  {
+    "jp": "者",
+    "romaji": "mono",
+    "arti": "orang (bentuk rendah hati)"
+  },
+  {
+    "jp": "あいさつ",
+    "romaji": "aisatsu",
+    "arti": "salam; sapaan"
+  },
+  {
+    "jp": "遠慮なく",
+    "romaji": "enryonaku",
+    "arti": "tanpa sungkan; jangan ragu"
+  },
+  {
+    "jp": "おっしゃいます",
+    "romaji": "osshaimasu",
+    "arti": "berkata (honorifik)"
+  },
+  {
+    "jp": "会場",
+    "romaji": "kaijou",
+    "arti": "tempat acara"
+  },
+  {
+    "jp": "帰りに",
+    "romaji": "kaerini",
+    "arti": "dalam perjalanan pulang"
+  },
+  {
+    "jp": "掛けます",
+    "romaji": "kakemasu",
+    "arti": "duduk di kursi"
+  },
+  {
+    "jp": "ご存じです",
+    "romaji": "gozonjidesu",
+    "arti": "tahu (bentuk hormat)"
+  },
+  {
+    "jp": "ご覧になります",
+    "romaji": "goranninarimasu",
+    "arti": "melihat (bentuk hormat)"
+  },
+  {
+    "jp": "～様",
+    "romaji": "~sama",
+    "arti": "tuan/nyonya (sangat sopan)"
+  },
+  {
+    "jp": "失礼いたします。",
+    "romaji": "shitsureiitashimasu",
+    "arti": "permisi; saya pamit (sangat sopan)"
+  },
+  {
+    "jp": "過ごします",
+    "romaji": "sugoshimasu",
+    "arti": "menghabiskan waktu; melewatkan waktu"
+  },
+  {
+    "jp": "出します",
+    "romaji": "dashimasu",
+    "arti": "demam"
+  },
+  {
+    "jp": "たまに",
+    "romaji": "tamani",
+    "arti": "kadang-kadang; sesekali"
+  },
+  {
+    "jp": "ちっとも",
+    "romaji": "chittomo",
+    "arti": "sama sekali tidak"
+  },
+  {
+    "jp": "勤めます",
+    "romaji": "tsutomemasu",
+    "arti": "bekerja (di perusahaan)"
+  },
+  {
+    "jp": "では",
+    "romaji": "deha",
+    "arti": "kalau begitu; dengan ini"
+  },
+  {
+    "jp": "なさいます",
+    "romaji": "nasaimasu",
+    "arti": "melakukan (bentuk hormat)"
+  },
+  {
+    "jp": "一年一組",
+    "romaji": "ichinen'ikkumi",
+    "arti": "kelas 1-1"
+  },
+  {
+    "jp": "灰皿",
+    "romaji": "haizara",
+    "arti": "asbak"
+  },
+  {
+    "jp": "バス停",
+    "romaji": "basutei",
+    "arti": "halte bus"
+  },
+  {
+    "jp": "貿易",
+    "romaji": "boueki",
+    "arti": "perdagangan"
+  },
+  {
+    "jp": "召し上がります",
+    "romaji": "meshiagarimasu",
+    "arti": "makan/minum (bentuk hormat)"
+  },
+  {
+    "jp": "休みます",
+    "romaji": "yasumimasu",
+    "arti": "beristirahat; tidur (bentuk hormat)"
+  },
+  {
+    "jp": "寄ります",
+    "romaji": "yorimasu",
+    "arti": "mampir (ke bank)"
+  },
+  {
+    "jp": "よろしくお伝えください。",
+    "romaji": "yoroshikuotsutaekudasai",
+    "arti": "sampaikan salam saya"
+  },
+  {
+    "jp": "旅館",
+    "romaji": "ryokan",
+    "arti": "penginapan tradisional Jepang"
+  },
+  {
+    "jp": "アルバム",
+    "romaji": "arubamu",
+    "arti": "album"
+  },
+  {
+    "jp": "いたします",
+    "romaji": "itashimasu",
+    "arti": "melakukan (bentuk merendah)"
+  },
+  {
+    "jp": "伺います",
+    "romaji": "ukagaimasu",
+    "arti": "bertanya; berkunjung (bentuk merendah)"
+  },
+  {
+    "jp": "お宅",
+    "romaji": "otaku",
+    "arti": "rumah Anda; rumah orang lain (sopan)"
+  },
+  {
+    "jp": "お目にかかります",
+    "romaji": "omenikakarimasu",
+    "arti": "bertemu (honorifik merendah)"
+  },
+  {
+    "jp": "おります",
+    "romaji": "orimasu",
+    "arti": "ada (merendah, untuk orang)"
+  },
+  {
+    "jp": "ガイド",
+    "romaji": "gaido",
+    "arti": "pemandu wisata"
+  },
+  {
+    "jp": "かないます",
+    "romaji": "kanaimasu",
+    "arti": "terwujud (mimpi)"
+  },
+  {
+    "jp": "感謝します",
+    "romaji": "kanshashimasu",
+    "arti": "berterima kasih; bersyukur"
+  },
+  {
+    "jp": "協力します",
+    "romaji": "kyouryokushimasu",
+    "arti": "bekerja sama"
+  },
+  {
+    "jp": "きりん",
+    "romaji": "kirin",
+    "arti": "jerapah"
+  },
+  {
+    "jp": "緊張します",
+    "romaji": "kinchoushimasu",
+    "arti": "gugup; tegang"
+  },
+  {
+    "jp": "郊外",
+    "romaji": "kougai",
+    "arti": "pinggiran kota"
+  },
+  {
+    "jp": "心から",
+    "romaji": "kokorokara",
+    "arti": "dari hati; dengan tulus"
+  },
+  {
+    "jp": "ございます",
+    "romaji": "gozaimasu",
+    "arti": "ada (bentuk sopan)"
+  },
+  {
+    "jp": "ころ",
+    "romaji": "koro",
+    "arti": "masa; waktu ketika"
+  },
+  {
+    "jp": "最後に",
+    "romaji": "saigoni",
+    "arti": "terakhir; akhirnya"
+  },
+  {
+    "jp": "最初に",
+    "romaji": "saishoni",
+    "arti": "pertama-tama; pada awalnya"
+  },
+  {
+    "jp": "さ来月",
+    "romaji": "saraigetsu",
+    "arti": "bulan setelah bulan depan"
+  },
+  {
+    "jp": "さ来週",
+    "romaji": "saraishuu",
+    "arti": "minggu setelah minggu depan"
+  },
+  {
+    "jp": "さ来年",
+    "romaji": "sarainen",
+    "arti": "tahun setelah tahun depan"
+  },
+  {
+    "jp": "自然",
+    "romaji": "shizen",
+    "arti": "alam"
+  },
+  {
+    "jp": "賞金",
+    "romaji": "shoukin",
+    "arti": "uang hadiah"
+  },
+  {
+    "jp": "象",
+    "romaji": "zou",
+    "arti": "gajah"
+  },
+  {
+    "jp": "存じます",
+    "romaji": "zonjimasu",
+    "arti": "tahu; mengenal (bentuk merendah)"
+  },
+  {
+    "jp": "ただ今",
+    "romaji": "tadaima",
+    "arti": "sekarang; saat ini"
+  },
+  {
+    "jp": "～でございます",
+    "romaji": "~degozaimasu",
+    "arti": "adalah ~ (sangat sopan)"
+  },
+  {
+    "jp": "撮ります",
+    "romaji": "torimasu",
+    "arti": "merekam (video)"
+  },
+  {
+    "jp": "拝見します",
+    "romaji": "haikenshimasu",
+    "arti": "melihat (rendah hati)"
+  },
+  {
+    "jp": "半年",
+    "romaji": "hantoshi",
+    "arti": "setengah tahun"
+  },
+  {
+    "jp": "ひとことよろしいでしょうか。",
+    "romaji": "hitokoto yoroshiideshouka",
+    "arti": "boleh saya bicara sebentar?"
+  },
+  {
+    "jp": "放送します",
+    "romaji": "housoushimasu",
+    "arti": "menyiarkan"
+  },
+  {
+    "jp": "参ります",
+    "romaji": "mairimasu",
+    "arti": "pergi; datang (rendah hati)"
+  },
+  {
+    "jp": "申します",
+    "romaji": "moushimasu",
+    "arti": "mengatakan; bernama (bentuk rendah hati)"
+  },
+  {
+    "jp": "私",
+    "romaji": "watakushi",
+    "arti": "saya (formal/rendah hati)"
+  }
+]

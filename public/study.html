@@ -81,10 +81,18 @@
         <span id="toast-msg" class="font-semibold flex-1">Pesan</span>
     </div>
 
+    <!-- Recall Result Popup (800ms) -->
+    <div id="recall-popup" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-11/12 max-w-sm rounded-3xl shadow-2xl border-2 bg-white p-5 text-center pointer-events-none opacity-0 scale-95 transition-all duration-150">
+        <div id="recall-popup-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs md:text-sm font-extrabold mb-3"></div>
+        <div id="recall-popup-jp" class="text-3xl md:text-4xl font-black text-slate-800 leading-snug"></div>
+        <div id="recall-popup-reading" class="text-sm md:text-base font-bold text-indigo-600 mt-1.5"></div>
+        <div id="recall-popup-arti" class="text-sm md:text-base font-semibold text-slate-600 mt-1.5 pt-2 border-t border-slate-100"></div>
+    </div>
+
     <!-- Header -->
     <header class="bg-white shadow-sm p-4 sticky top-0 z-40">
         <div class="max-w-4xl mx-auto flex justify-between items-center">
-            <button onclick="window.location.href='/'" class="text-gray-500 hover:text-indigo-600 font-medium text-sm md:text-base"><i class="fa-solid fa-arrow-left mr-2"></i>Menu</button>
+            <button onclick="goToMenu()" class="text-gray-500 hover:text-indigo-600 font-medium text-sm md:text-base"><i class="fa-solid fa-arrow-left mr-2"></i>Menu</button>
             <h1 class="font-extrabold text-lg md:text-2xl text-indigo-700 tracking-tight" id="header-title">Daftar Kosakata</h1>
             <div class="font-bold text-yellow-500 text-sm md:text-lg bg-yellow-50 px-3 py-1 rounded-lg"><i class="fa-solid fa-star"></i> <span id="exp-display">0</span> XP</div>
         </div>
@@ -153,7 +161,7 @@
              <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-100 mb-6">
                  <h1 id="recall-q" class="text-3xl md:text-4xl font-black mb-3"></h1>
                  <p id="recall-hint" class="text-sm md:text-base text-gray-500 font-medium mb-6 bg-gray-50 py-2 rounded-lg"></p>
-                 <input type="text" id="recall-input" class="w-full text-center text-xl md:text-2xl p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 outline-none transition-all font-medium" placeholder="Ketik jawaban..." autocomplete="off">
+                 <input type="text" id="recall-input" class="w-full text-center text-xl md:text-2xl p-4 border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 outline-none transition-all font-medium" placeholder="Ketik jawaban..." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
              </div>
              <button onclick="checkRecall()" class="w-full bg-indigo-600 text-white font-bold py-4 md:py-5 rounded-2xl text-lg shadow-lg hover:bg-indigo-700">Cek Jawaban</button>
         </section>
@@ -162,6 +170,7 @@
         <section id="sec-quiz" class="w-full max-w-lg hidden-section fade-in text-center">
             <h2 class="text-gray-400 font-bold mb-6 uppercase tracking-wider text-sm">Tahap Akhir: Pilihan Ganda</h2>
             <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-100 mb-6">
+                <p id="quiz-hint" class="text-xs md:text-sm text-indigo-600 font-bold mb-4 bg-indigo-50 py-2 px-3 rounded-xl inline-block"></p>
                 <h1 id="quiz-q" class="text-2xl md:text-3xl font-black mb-8 leading-tight"></h1>
                 <div id="quiz-options" class="grid grid-cols-1 gap-3 md:gap-4"></div>
             </div>
@@ -189,7 +198,7 @@
                     <ul id="weakness-list" class="list-disc list-inside text-sm md:text-base text-gray-700 font-medium space-y-1"></ul>
                 </div>
 
-                <button onclick="window.location.href='/'" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl text-lg md:text-xl shadow-lg transition-transform hover:scale-[1.02]">Menu Utama</button>
+                <button onclick="goToMenu()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl text-lg md:text-xl shadow-lg transition-transform hover:scale-[1.02]">Menu Utama</button>
             </div>
         </section>
 
@@ -205,11 +214,20 @@
         
         const urlParams = new URLSearchParams(window.location.search);
         const currentDay = urlParams.get('day') || 1;
+        const currentSource = urlParams.get('source') || '';
+        const isMinna2 = currentSource === 'kotoba2';
+        const completedStorageKey = isMinna2 ? 'completedDays_minna2' : 'completedDays';
+        const menuUrl = isMinna2 ? '/minna2' : '/';
+
+        function goToMenu() {
+            window.location.href = menuUrl;
+        }
 
         async function fetchWords() {
             const limit = document.getElementById('word-limit').value;
+            const sourceQuery = isMinna2 ? '&source=kotoba2' : '';
             try {
-                const res = await fetch(`/api/words/${currentDay}?limit=${limit}`);
+                const res = await fetch(`/api/words/${currentDay}?limit=${limit}${sourceQuery}`);
                 activeWords = await res.json();
                 renderVocabList();
             } catch (err) {
@@ -238,7 +256,7 @@
             const res = await fetch('/api/generate-games', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ words: activeWords })
+                body: JSON.stringify(isMinna2 ? { words: activeWords, source: 'kotoba2' } : { words: activeWords })
             });
             gameData = await res.json();
             
@@ -444,6 +462,236 @@
         /* --- 3. ACTIVE RECALL --- */
         let recallIndex = 0;
         let isCheckingRecall = false;
+        let recallPopupTimer = null;
+
+        function hasKanji(str) {
+            return /[\u4E00-\u9FFF\u3400-\u4DBF々]/.test(str || '');
+        }
+
+        function romajiToHiragana(romaji) {
+            if (!romaji) return '';
+            const s = romaji.toLowerCase()
+                .replace(/ā/g, 'aa').replace(/ī/g, 'ii').replace(/ū/g, 'uu').replace(/ē/g, 'ee').replace(/ō/g, 'ou')
+                .replace(/[~～・、。,\-\s]/g, '');
+
+            const table = {
+                ltsu: 'っ', xtsu: 'っ',
+                kya: 'きゃ', kyu: 'きゅ', kyo: 'きょ',
+                gya: 'ぎゃ', gyu: 'ぎゅ', gyo: 'ぎょ',
+                sha: 'しゃ', shu: 'しゅ', sho: 'しょ', sya: 'しゃ', syu: 'しゅ', syo: 'しょ',
+                ja: 'じゃ', ju: 'じゅ', jo: 'じょ', jya: 'じゃ', jyu: 'じゅ', jyo: 'じょ', zya: 'じゃ', zyu: 'じゅ', zyo: 'じょ',
+                cha: 'ちゃ', chu: 'ちゅ', cho: 'ちょ', tya: 'ちゃ', tyu: 'ちゅ', tyo: 'ちょ', cya: 'ちゃ', cyu: 'ちゅ', cyo: 'ちょ',
+                nya: 'にゃ', nyu: 'にゅ', nyo: 'にょ',
+                hya: 'ひゃ', hyu: 'ひゅ', hyo: 'ひょ',
+                bya: 'びゃ', byu: 'びゅ', byo: 'びょ',
+                pya: 'ぴゃ', pyu: 'ぴゅ', pyo: 'ぴょ',
+                mya: 'みゃ', myu: 'みゅ', myo: 'みょ',
+                rya: 'りゃ', ryu: 'りゅ', ryo: 'りょ',
+                shi: 'し', chi: 'ち', tsu: 'つ',
+                fa: 'ふぁ', fi: 'ふぃ', fe: 'ふぇ', fo: 'ふぉ',
+                ti: 'てぃ', di: 'でぃ', du: 'どぅ', tu: 'とぅ',
+                wi: 'うぃ', we: 'うぇ', wo: 'を',
+                va: 'ゔぁ', vi: 'ゔぃ', vu: 'ゔ', ve: 'ゔぇ', vo: 'ゔぉ',
+                ka: 'か', ki: 'き', ku: 'く', ke: 'け', ko: 'こ',
+                ga: 'が', gi: 'ぎ', gu: 'ぐ', ge: 'げ', go: 'ご',
+                sa: 'さ', si: 'し', su: 'す', se: 'せ', so: 'そ',
+                za: 'ざ', zi: 'じ', ji: 'じ', zu: 'ず', ze: 'ぜ', zo: 'ぞ',
+                ta: 'た', te: 'て', to: 'と',
+                da: 'だ', de: 'で', do: 'ど', dzu: 'づ',
+                na: 'な', ni: 'に', nu: 'ぬ', ne: 'ね', no: 'の',
+                ha: 'は', hi: 'ひ', fu: 'ふ', hu: 'ふ', he: 'へ', ho: 'ほ',
+                ba: 'ば', bi: 'び', bu: 'ぶ', be: 'べ', bo: 'ぼ',
+                pa: 'ぱ', pi: 'ぴ', pu: 'ぷ', pe: 'ぺ', po: 'ぽ',
+                ma: 'ま', mi: 'み', mu: 'む', me: 'め', mo: 'も',
+                ya: 'や', yu: 'ゆ', yo: 'よ',
+                ra: 'ら', ri: 'り', ru: 'る', re: 'れ', ro: 'ろ',
+                wa: 'わ', nn: 'ん',
+                a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お'
+            };
+
+            let out = '';
+            let idx = 0;
+            while (idx < s.length) {
+                if (s[idx] === "'") { idx++; continue; }
+                if (s[idx] === 'n') {
+                    if (s[idx + 1] === "'") { out += 'ん'; idx += 2; continue; }
+                    if (s[idx + 1] === 'n' && !/[aiueoy]/.test(s[idx + 2] || '')) { out += 'ん'; idx += 2; continue; }
+                    if (!s[idx + 1] || !/[aiueoy]/.test(s[idx + 1])) { out += 'ん'; idx++; continue; }
+                }
+                if (s[idx] === 'm' && /[bpm]/.test(s[idx + 1] || '')) {
+                    out += 'ん'; idx++; continue;
+                }
+                if (s.slice(idx, idx + 3) === 'tch') {
+                    out += 'っ'; idx++; continue;
+                }
+                if (s[idx] === s[idx + 1] && /[bcdfghjklmpqrstvwxz]/.test(s[idx])) {
+                    out += 'っ'; idx++; continue;
+                }
+                let matched = false;
+                for (const len of [4, 3, 2, 1]) {
+                    const chunk = s.slice(idx, idx + len);
+                    if (table[chunk]) {
+                        out += table[chunk];
+                        idx += len;
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched) {
+                    out += s[idx];
+                    idx++;
+                }
+            }
+            return out;
+        }
+
+        function deriveFurigana(w) {
+            if (!w) return '';
+            if (w.furigana) return w.furigana;
+            let hira = romajiToHiragana(w.romaji);
+            const jp = w.jp || '';
+            if (jp.includes('づ')) hira = hira.replace(/ず(?=き|け)/g, 'づ');
+            if (jp.includes('を') && !hira.includes('を') && /\so\s/i.test(w.romaji || '')) {
+                hira = romajiToHiragana((w.romaji || '').replace(/\so\s/gi, ' wo '));
+            }
+            return hira;
+        }
+
+        function prepareRecallQuestion(rawQ) {
+            const word = (rawQ && rawQ.originalWord) || {};
+            const jp = word.jp || (rawQ && rawQ.question) || '';
+            const isKanji = hasKanji(jp);
+            const furigana = (rawQ && rawQ.furigana) || deriveFurigana(word);
+            const romaji = ((rawQ && rawQ.romaji) || word.romaji || '').toLowerCase();
+            return {
+                question: jp,
+                mode: isKanji ? 'furigana' : 'romaji',
+                answer: isKanji ? furigana : romaji,
+                furigana,
+                romaji,
+                hint: isKanji ? 'Ketik Furigana (Hiragana)' : 'Ketik Romaji (huruf kecil)',
+                originalWord: word
+            };
+        }
+
+        function katakanaToHiragana(str) {
+            return (str || '').replace(/[\u30A1-\u30F6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+        }
+
+        function expandLongVowelKana(str) {
+            const vowelGroups = [
+                { chars: 'あかがさざただなはばぱまやらわぁゃ', vowel: 'あ' },
+                { chars: 'いきぎしじちぢにひびぴみりぃ', vowel: 'い' },
+                { chars: 'うくぐすずつづぬふぶぷむゆるぅゅ', vowel: 'う' },
+                { chars: 'えけげせぜてでねへべぺめれぇ', vowel: 'え' },
+                { chars: 'おこごそぞとどのほぼぽもよろをぉょ', vowel: 'う' }
+            ];
+            let out = '';
+            for (let i = 0; i < str.length; i++) {
+                const ch = str[i];
+                if (ch === 'ー' && out.length > 0) {
+                    const prev = out[out.length - 1];
+                    const found = vowelGroups.find(g => g.chars.includes(prev));
+                    out += found ? found.vowel : '';
+                } else {
+                    out += ch;
+                }
+            }
+            return out;
+        }
+
+        function normalizeFurigana(str) {
+            let s = katakanaToHiragana((str || '').trim());
+            s = expandLongVowelKana(s);
+            return s
+                .replace(/[~～・、。,\-'\s!?！？.「」()（）]/g, '')
+                .replace(/づ/g, 'ず')
+                .replace(/ぢ/g, 'じ')
+                .replace(/を/g, 'お')
+                .replace(/お(?=お)/g, 'う');
+        }
+
+        function normalizeRomaji(str, collapseLongVowels = false) {
+            let s = (str || '').trim().toLowerCase()
+                .replace(/ā/g, 'aa').replace(/ī/g, 'ii').replace(/ū/g, 'uu').replace(/ē/g, 'ee').replace(/ō/g, 'ou')
+                .replace(/[~～・、。,\-'\s!?！？.「」()（）]/g, '')
+                .replace(/dzu/g, 'zu')
+                .replace(/sya/g, 'sha').replace(/syu/g, 'shu').replace(/syo/g, 'sho')
+                .replace(/tya/g, 'cha').replace(/tyu/g, 'chu').replace(/tyo/g, 'cho')
+                .replace(/cya/g, 'cha').replace(/cyu/g, 'chu').replace(/cyo/g, 'cho')
+                .replace(/jya/g, 'ja').replace(/jyu/g, 'ju').replace(/jyo/g, 'jo')
+                .replace(/zya/g, 'ja').replace(/zyu/g, 'ju').replace(/zyo/g, 'jo')
+                .replace(/si/g, 'shi').replace(/ti/g, 'chi').replace(/tu/g, 'tsu').replace(/hu/g, 'fu').replace(/zi/g, 'ji')
+                .replace(/tch/g, 'cch')
+                .replace(/m([bpm])/g, 'n$1')
+                .replace(/nn(?![aiueoy])/g, 'n')
+                .replace(/oo/g, 'ou');
+
+            if (collapseLongVowels) {
+                s = s.replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/uu/g, 'u').replace(/ee/g, 'e').replace(/ou/g, 'o');
+            }
+            return s;
+        }
+
+        function isRecallAnswerCorrect(rawInput, q) {
+            const word = q.originalWord || {};
+            if (q.mode === 'furigana') {
+                const hasKana = /[\u3040-\u309F\u30A0-\u30FF]/.test(rawInput);
+                const hasLatin = /[a-zA-Z]/.test(rawInput);
+                if (!hasKana || hasLatin) return false;
+                return normalizeFurigana(rawInput) === normalizeFurigana(q.answer);
+            }
+
+            const expectedRomaji = q.romaji || q.answer || word.romaji || '';
+            const normUser = normalizeRomaji(rawInput, false);
+            const normExpected = normalizeRomaji(expectedRomaji, false);
+            if (normUser === normExpected) return true;
+
+            // Fleksibel untuk panjang vokal pada kata Katakana / tanda makron (mis. aisukurimu / noto)
+            const hasLongMark = /[ー]/.test(word.jp || '') || /[āīūēō]/i.test(expectedRomaji);
+            if (hasLongMark) {
+                return normalizeRomaji(rawInput, true) === normalizeRomaji(expectedRomaji, true);
+            }
+            return false;
+        }
+
+        function showRecallPopup(isCorrect, q) {
+            const popup = document.getElementById('recall-popup');
+            const badge = document.getElementById('recall-popup-badge');
+            const jpEl = document.getElementById('recall-popup-jp');
+            const readingEl = document.getElementById('recall-popup-reading');
+            const artiEl = document.getElementById('recall-popup-arti');
+            const word = q.originalWord || {};
+
+            if (recallPopupTimer) clearTimeout(recallPopupTimer);
+
+            if (isCorrect) {
+                popup.className = 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-11/12 max-w-sm rounded-3xl shadow-2xl border-2 border-green-300 bg-white p-5 text-center pointer-events-none opacity-100 scale-100 transition-all duration-150';
+                badge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs md:text-sm font-extrabold mb-3 bg-green-100 text-green-700';
+                badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Benar! +1 XP';
+            } else {
+                popup.className = 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-11/12 max-w-sm rounded-3xl shadow-2xl border-2 border-red-300 bg-white p-5 text-center pointer-events-none opacity-100 scale-100 transition-all duration-150';
+                badge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs md:text-sm font-extrabold mb-3 bg-red-100 text-red-600';
+                badge.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Salah!';
+            }
+
+            const jpText = word.jp || q.question || '';
+            const isKanjiWord = hasKanji(jpText);
+            const furiganaText = q.furigana || (isKanjiWord ? deriveFurigana(word) : '');
+            const romajiText = q.romaji || (word.romaji || '').toLowerCase();
+            const readingText = isKanjiWord && furiganaText
+                ? `${furiganaText} (${romajiText})`
+                : romajiText;
+
+            jpEl.innerText = jpText;
+            readingEl.innerText = readingText;
+            artiEl.innerText = word.arti || '';
+
+            recallPopupTimer = setTimeout(() => {
+                popup.classList.remove('opacity-100', 'scale-100');
+                popup.classList.add('opacity-0', 'scale-95');
+            }, 800);
+        }
 
         function startRecall() {
             document.getElementById('header-title').innerText = "Active Recall";
@@ -458,10 +706,14 @@
                 startQuiz(); 
                 return; 
             }
-            const q = gameData.recall[recallIndex];
+            const q = prepareRecallQuestion(gameData.recall[recallIndex]);
+            gameData.recall[recallIndex] = q;
             document.getElementById('recall-q').innerText = q.question;
             document.getElementById('recall-hint').innerText = q.hint;
             const input = document.getElementById('recall-input');
+            input.placeholder = q.mode === 'furigana'
+                ? 'Ketik furigana (hiragana)...'
+                : 'Ketik romaji (huruf kecil)...';
             input.value = ''; 
             input.focus();
             
@@ -472,9 +724,9 @@
             if (isCheckingRecall) return; 
 
             const inputElement = document.getElementById('recall-input');
-            const input = inputElement.value.trim().toLowerCase();
+            const rawInput = inputElement.value.trim();
             
-            if (input === '') {
+            if (rawInput === '') {
                 showToast('Jawaban tidak boleh kosong!', 'error');
                 inputElement.focus();
                 return;
@@ -482,17 +734,19 @@
 
             isCheckingRecall = true;
 
-            const q = gameData.recall[recallIndex];
-            if (input === q.answer.toLowerCase()) { 
+            const q = prepareRecallQuestion(gameData.recall[recallIndex]);
+            const isCorrect = isRecallAnswerCorrect(rawInput, q);
+
+            if (isCorrect) { 
                 addExp(1); 
-                showToast('Tepat!', 'success'); 
             } else { 
-                showToast(`Salah! Seharusnya: ${q.answer}`, 'error'); 
                 recordWeakness(q.originalWord); 
             }
+
+            showRecallPopup(isCorrect, q);
             
             recallIndex++; 
-            setTimeout(renderRecall, 1000);
+            setTimeout(renderRecall, 800);
         }
 
         document.getElementById('recall-input').addEventListener('keydown', function(e) {
@@ -504,23 +758,109 @@
 
         /* --- 4. QUIZ --- */
         let quizIndex = 0;
+        let isCheckingQuiz = false;
+
+        function shuffleLocal(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function ensureConsistentQuiz() {
+            const existing = gameData.quiz || [];
+            const artiCount = existing.filter(q => q.quizType === 'arti').length;
+            const romajiCount = existing.filter(q => q.quizType === 'romaji').length;
+            const jpCount = existing.filter(q => q.quizType === 'jp').length;
+            if (artiCount === 5 && romajiCount === 5 && jpCount === 5) return;
+
+            const source = activeWords.length > 0 ? activeWords : existing.map(q => q.originalWord).filter(Boolean);
+            if (source.length === 0) return;
+
+            const cursor = { pool: shuffleLocal(source), idx: 0 };
+            const takeWords = (count) => {
+                const picked = [];
+                while (picked.length < count) {
+                    if (cursor.idx >= cursor.pool.length) {
+                        cursor.pool = shuffleLocal(source);
+                        cursor.idx = 0;
+                    }
+                    const cand = cursor.pool[cursor.idx++];
+                    if (source.length >= count && picked.some(p => p.jp === cand.jp)) continue;
+                    picked.push(cand);
+                }
+                return picked;
+            };
+
+            const buildQ = (w, quizType) => {
+                const getVal = (item) => quizType === 'arti' ? item.arti : quizType === 'romaji' ? (item.romaji || '').toLowerCase() : item.jp;
+                const answer = getVal(w);
+                const options = [answer];
+                const wrongs = shuffleLocal(source.filter(x => x.jp !== w.jp));
+                for (let i = 0; i < wrongs.length && options.length < 4; i++) {
+                    const v = getVal(wrongs[i]);
+                    if (v && !options.includes(v)) options.push(v);
+                }
+                return {
+                    quizType,
+                    hint: quizType === 'arti' ? 'Tebak Arti Bahasa Indonesia' : quizType === 'romaji' ? 'Tebak Cara Baca (Romaji)' : 'Tebak Bahasa Jepang (JP)',
+                    question: quizType === 'jp' ? w.arti : w.jp,
+                    options: shuffleLocal(options),
+                    answer,
+                    originalWord: w
+                };
+            };
+
+            gameData.quiz = [
+                ...takeWords(5).map(w => buildQ(w, 'arti')),
+                ...takeWords(5).map(w => buildQ(w, 'romaji')),
+                ...takeWords(5).map(w => buildQ(w, 'jp'))
+            ];
+        }
+
         function startQuiz() {
             document.getElementById('header-title').innerText = "Tahap 4";
-            quizIndex = 0; renderQuiz();
+            ensureConsistentQuiz();
+            quizIndex = 0;
+            isCheckingQuiz = false;
+            renderQuiz();
         }
         function renderQuiz() {
             if (quizIndex >= gameData.quiz.length) { finishGame(); return; }
+            isCheckingQuiz = false;
             const q = gameData.quiz[quizIndex];
+            const hintLabel = q.hint || (q.quizType === 'arti' ? 'Tebak Arti Bahasa Indonesia' : q.quizType === 'romaji' ? 'Tebak Cara Baca (Romaji)' : 'Tebak Bahasa Jepang (JP)');
+            document.getElementById('quiz-hint').innerText = `Soal ${quizIndex + 1}/${gameData.quiz.length} • ${hintLabel}`;
             document.getElementById('quiz-q').innerText = q.question;
-            document.getElementById('quiz-options').innerHTML = q.options.map(opt => `
-                <button onclick="checkQuiz('${opt.replace(/'/g, "\\'")}')" class="w-full text-left p-4 md:p-5 bg-white border-2 border-gray-200 rounded-2xl font-semibold text-base md:text-lg hover:border-indigo-500 hover:bg-indigo-50 transition-all text-slate-700 focus:outline-none">${opt}</button>
-            `).join('');
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left p-4 md:p-5 bg-white border-2 border-gray-200 rounded-2xl font-semibold text-base md:text-lg hover:border-indigo-500 hover:bg-indigo-50 transition-all text-slate-700 focus:outline-none';
+                btn.textContent = opt;
+                btn.addEventListener('click', () => checkQuiz(idx));
+                optionsContainer.appendChild(btn);
+            });
         }
-        function checkQuiz(selected) {
+        function checkQuiz(optIdx) {
+            if (isCheckingQuiz) return;
+            isCheckingQuiz = true;
+
             const q = gameData.quiz[quizIndex];
-            if (selected === q.answer) { addExp(1); showToast('Benar!', 'success'); } 
-            else { showToast(`Keliru! Yang benar: ${q.answer}`, 'error'); recordWeakness(q.originalWord); }
-            quizIndex++; setTimeout(renderQuiz, 800);
+            const selected = q.options[optIdx];
+            const isCorrect = selected === q.answer;
+            if (isCorrect) {
+                addExp(1);
+            } else {
+                recordWeakness(q.originalWord);
+            }
+
+            showRecallPopup(isCorrect, q);
+            quizIndex++;
+            setTimeout(renderQuiz, 800);
         }
 
         /* --- 5. FINISH --- */
@@ -528,10 +868,10 @@
             switchSection('sec-quiz', 'sec-stats');
             document.getElementById('header-title').innerText = "Statistik Akhir";
             
-            let completed = JSON.parse(localStorage.getItem('completedDays')) || [];
+            let completed = JSON.parse(localStorage.getItem(completedStorageKey)) || [];
             if (!completed.includes(`day${currentDay}`)) {
                 completed.push(`day${currentDay}`);
-                localStorage.setItem('completedDays', JSON.stringify(completed));
+                localStorage.setItem(completedStorageKey, JSON.stringify(completed));
             }
 
             const diffInSec = Math.floor((new Date() - startTime) / 1000);

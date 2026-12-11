@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Kotoba Hayai — Game Arcade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --clay-bg-1: #edf2ff;
+            --clay-bg-2: #fdf2f8;
+            --clay-bg-3: #ecfeff;
+        }
+
+        html, body {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(145deg, var(--clay-bg-1) 0%, var(--clay-bg-2) 50%, var(--clay-bg-3) 100%);
+            min-height: 100dvh;
+            padding-bottom: max(14px, env(safe-area-inset-bottom));
+            color: #334155;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @media (max-width: 640px) {
+            .clay-panel { border-radius: 24px; }
+            .clay-card { border-radius: 24px; }
+            .clay-btn { border-radius: 18px; }
+            .clay-recessed { border-radius: 18px; }
+        }
+
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Floating 3D Clay Decorative Spheres */
+        .clay-blob {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatClay 9s ease-in-out infinite;
+        }
+        .clay-blob-1 {
+            width: 240px; height: 240px; top: -70px; left: -70px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #c7d2fe 65%, #a5b4fc 100%);
+            box-shadow: 20px 28px 50px rgba(99, 102, 241, 0.18), inset -12px -12px 24px rgba(99, 102, 241, 0.22), inset 10px 10px 20px rgba(255, 255, 255, 0.85);
+            opacity: 0.55;
+        }
+        .clay-blob-2 {
+            width: 270px; height: 270px; bottom: -90px; right: -80px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #fecdd3 60%, #fda4af 100%);
+            box-shadow: 20px 28px 55px rgba(244, 63, 94, 0.16), inset -14px -14px 28px rgba(244, 63, 94, 0.22), inset 12px 12px 22px rgba(255, 255, 255, 0.85);
+            opacity: 0.5;
+            animation-delay: -4s;
+        }
+        .clay-blob-3 {
+            width: 120px; height: 120px; top: 32%; right: 3%;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #a7f3d0 65%, #6ee7b7 100%);
+            box-shadow: 12px 18px 30px rgba(16, 185, 129, 0.16), inset -8px -8px 16px rgba(16, 185, 129, 0.2), inset 6px 6px 14px rgba(255, 255, 255, 0.9);
+            opacity: 0.48;
+            animation-delay: -2s;
+        }
+
+        @keyframes floatClay {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-16px) scale(1.03); }
+        }
+
+        /* Claymorphism Primitives */
+        .clay-panel {
+            background: linear-gradient(145deg, #ffffff 0%, #f6f8ff 100%);
+            border-radius: 32px;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 20px 40px -10px rgba(99, 102, 241, 0.16),
+                0 8px 18px -6px rgba(99, 102, 241, 0.09),
+                inset 6px 6px 14px rgba(255, 255, 255, 0.96),
+                inset -8px -8px 18px rgba(129, 140, 248, 0.20);
+        }
+
+        .clay-nav {
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5ff 100%);
+            border-radius: 999px;
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 12px 26px -6px rgba(99, 102, 241, 0.16),
+                inset 4px 4px 10px rgba(255, 255, 255, 0.96),
+                inset -5px -5px 12px rgba(129, 140, 248, 0.20);
+        }
+
+        .clay-pill {
+            background: linear-gradient(145deg, #ffffff 0%, #f2f5ff 100%);
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 8px 16px -6px rgba(99, 102, 241, 0.16),
+                inset 3px 3px 7px rgba(255, 255, 255, 0.96),
+                inset -4px -4px 8px rgba(129, 140, 248, 0.20);
+        }
+
+        .clay-tab-idle {
+            color: #64748b;
+            border-radius: 999px;
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .clay-tab-idle:hover {
+            color: #4f46e5;
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 6px 14px -4px rgba(99, 102, 241, 0.15), inset 2px 2px 6px rgba(255, 255, 255, 0.9);
+        }
+
+        .clay-btn {
+            border-radius: 22px;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+            cursor: pointer;
+        }
+        .clay-btn:hover { transform: translateY(-3px) scale(1.02); }
+        .clay-btn:active { transform: translateY(1px) scale(0.97); }
+
+        .clay-btn-violet {
+            background: linear-gradient(145deg, #8b5cf6 0%, #6366f1 100%);
+            color: #ffffff;
+            box-shadow: 0 12px 24px -6px rgba(99, 102, 241, 0.45), inset 4px 4px 10px rgba(255, 255, 255, 0.42), inset -5px -5px 12px rgba(55, 48, 163, 0.45);
+        }
+        .clay-btn-sky {
+            background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+            color: #ffffff;
+            box-shadow: 0 12px 24px -6px rgba(14, 165, 233, 0.42), inset 4px 4px 10px rgba(255, 255, 255, 0.45), inset -5px -5px 12px rgba(3, 105, 161, 0.45);
+        }
+        .clay-btn-rose {
+            background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            box-shadow: 0 12px 24px -6px rgba(244, 63, 94, 0.42), inset 4px 4px 10px rgba(255, 255, 255, 0.45), inset -5px -5px 12px rgba(159, 18, 57, 0.45);
+        }
+        .clay-btn-emerald {
+            background: linear-gradient(145deg, #34d399 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.42), inset 4px 4px 10px rgba(255, 255, 255, 0.45), inset -5px -5px 12px rgba(6, 95, 70, 0.45);
+        }
+        .clay-btn-amber {
+            background: linear-gradient(145deg, #fbbf24 0%, #f59e0b 100%);
+            color: #ffffff;
+            box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.42), inset 4px 4px 10px rgba(255, 255, 255, 0.48), inset -5px -5px 12px rgba(180, 83, 9, 0.4);
+        }
+        .clay-btn-soft {
+            background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+            color: #475569;
+            box-shadow: 0 10px 20px -6px rgba(99, 102, 241, 0.16), inset 4px 4px 9px rgba(255, 255, 255, 0.96), inset -5px -5px 10px rgba(129, 140, 248, 0.22);
+        }
+
+        .clay-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f5f7ff 100%);
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 16px 32px -10px rgba(99, 102, 241, 0.18),
+                0 4px 12px -4px rgba(99, 102, 241, 0.08),
+                inset 5px 5px 12px rgba(255, 255, 255, 0.96),
+                inset -7px -7px 16px rgba(129, 140, 248, 0.20);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+        }
+        .clay-card:hover {
+            transform: translateY(-7px) scale(1.015);
+            box-shadow:
+                0 24px 42px -10px rgba(99, 102, 241, 0.26),
+                0 8px 18px -6px rgba(99, 102, 241, 0.14),
+                inset 6px 6px 14px rgba(255, 255, 255, 0.98),
+                inset -8px -8px 18px rgba(129, 140, 248, 0.26);
+        }
+
+        .clay-recessed {
+            background: #e9eeff;
+            border-radius: 22px;
+            box-shadow:
+                inset 5px 5px 10px rgba(129, 140, 248, 0.24),
+                inset -4px -4px 10px rgba(255, 255, 255, 0.92);
+        }
+
+        .clay-input {
+            background: linear-gradient(145deg, #f8faff 0%, #eef2ff 100%);
+            border-radius: 22px;
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                inset 5px 5px 10px rgba(129, 140, 248, 0.22),
+                inset -4px -4px 10px rgba(255, 255, 255, 0.95);
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .clay-input:focus {
+            outline: none;
+            border-color: #818cf8;
+            box-shadow:
+                0 0 0 4px rgba(129, 140, 248, 0.22),
+                inset 4px 4px 8px rgba(129, 140, 248, 0.18),
+                inset -4px -4px 8px rgba(255, 255, 255, 0.98);
+        }
+
+        /* Puzzle Tiles */
+        .clay-tile {
+            background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 10px 18px -5px rgba(99, 102, 241, 0.24),
+                inset 4px 4px 8px rgba(255, 255, 255, 0.96),
+                inset -4px -4px 9px rgba(129, 140, 248, 0.28);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, opacity 0.18s ease;
+            cursor: pointer;
+        }
+        .clay-tile:hover { transform: translateY(-4px) scale(1.06); }
+        .clay-tile:active { transform: translateY(1px) scale(0.95); }
+
+        .clay-slot {
+            background: linear-gradient(145deg, #e8edff 0%, #f3f6ff 100%);
+            border-radius: 20px;
+            border: 2px dashed rgba(129, 140, 248, 0.45);
+            box-shadow: inset 4px 4px 8px rgba(129, 140, 248, 0.22), inset -3px -3px 7px rgba(255, 255, 255, 0.92);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .clay-slot-filled {
+            background: linear-gradient(145deg, #818cf8 0%, #6366f1 100%);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 10px 18px -5px rgba(99, 102, 241, 0.42), inset 3px 3px 8px rgba(255, 255, 255, 0.42), inset -4px -4px 9px rgba(55, 48, 163, 0.42);
+            cursor: pointer;
+        }
+        .clay-slot-correct {
+            background: linear-gradient(145deg, #34d399 0%, #059669 100%) !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.7) !important;
+            animation: tileWave 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* SPA Views & Motion Animations */
+        .spa-view { display: none; }
+        .spa-view.active {
+            display: block;
+            animation: viewIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes viewIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px) rotate(-1deg); }
+            40% { transform: translateX(10px) rotate(1deg); }
+            60% { transform: translateX(-7px); }
+            80% { transform: translateX(7px); }
+        }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
+
+        @keyframes popBounce {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.18); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop { animation: popBounce 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        @keyframes tileWave {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.08); }
+        }
+
+        /* Floating Score / EXP Motion */
+        .float-badge {
+            position: fixed;
+            pointer-events: none;
+            z-index: 90;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            animation: floatBadgeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            text-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+        }
+        @keyframes floatBadgeUp {
+            0% { opacity: 0; transform: translate(-50%, 8px) scale(0.75); }
+            20% { opacity: 1; transform: translate(-50%, -10px) scale(1.1); }
+            100% { opacity: 0; transform: translate(-50%, -68px) scale(1); }
+        }
+
+        /* Tetris Block */
+        .tetris-block {
+            background: linear-gradient(145deg, #818cf8 0%, #6366f1 100%);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.72);
+            box-shadow:
+                0 12px 22px -4px rgba(99, 102, 241, 0.45),
+                inset 4px 4px 10px rgba(255, 255, 255, 0.48),
+                inset -5px -5px 12px rgba(49, 46, 129, 0.45);
+        }
+        .tetris-garbage {
+            background: linear-gradient(145deg, #cbd5e1 0%, #94a3b8 100%);
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 3px 3px 6px rgba(255, 255, 255, 0.5), inset -3px -3px 7px rgba(51, 65, 85, 0.32);
+        }
+    </style>
+</head>
+<body class="relative antialiased">
+    <!-- Floating Decorative Clay Blobs -->
+    <div class="clay-blob clay-blob-1"></div>
+    <div class="clay-blob clay-blob-2"></div>
+    <div class="clay-blob clay-blob-3 hidden md:block"></div>
+
+    <!-- Global Confetti Canvas -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- 800ms Crisp Feedback Popup (JP + Cara Baca + Arti) -->
+    <div id="game-popup" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] w-11/12 max-w-sm clay-panel p-5 text-center pointer-events-none opacity-0 scale-90 transition-all duration-150">
+        <div id="popup-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs md:text-sm font-extrabold mb-2.5"></div>
+        <div id="popup-jp" class="font-display text-3xl md:text-4xl font-bold text-slate-800 leading-snug"></div>
+        <div id="popup-reading" class="text-sm md:text-base font-extrabold text-indigo-600 mt-1"></div>
+        <div id="popup-arti" class="text-sm md:text-base font-bold text-slate-500 mt-1.5 pt-2 border-t border-indigo-100/80"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-2.5 sm:px-6 md:px-8 py-2.5 sm:py-6 md:py-8">
+
+        <!-- Top Persistent Navigation (visible on Hub & Result) -->
+        <nav id="main-nav" class="flex flex-wrap items-center justify-between gap-2.5 mb-4 sm:mb-6 md:mb-8">
+            <div class="clay-nav inline-flex items-center p-1 sm:p-1.5 gap-1">
+                <a href="/" class="clay-tab-idle px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Minna 1</span>
+                </a>
+                <a href="/minna2" class="clay-tab-idle px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>Minna 2</span>
+                </a>
+                <button type="button" onclick="goHub()" class="clay-btn-violet rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Games</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="clay-pill px-3 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-extrabold text-amber-600">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span>Lv.<span id="nav-level">1</span></span>
+                    <span class="text-slate-300">|</span>
+                    <span><span id="nav-total-exp">0</span> XP</span>
+                </div>
+                <button type="button" id="sound-toggle-hub" onclick="toggleSound()" class="clay-btn clay-btn-soft w-9 h-9 sm:w-10 sm:h-10 !rounded-full flex items-center justify-center text-indigo-600" title="Toggle Suara">
+                    <i class="fa-solid fa-volume-high text-xs sm:text-sm"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Active Game Sticky HUD (compact on mobile so full arena fits 100dvh) -->
+        <header id="game-hud" class="hidden clay-panel px-3 py-2 sm:px-5 sm:py-3.5 mb-2.5 sm:mb-5 sticky top-1.5 sm:top-3 z-40">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <button type="button" onclick="confirmExitGame()" class="clay-btn clay-btn-soft w-9 h-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 text-slate-600 shrink-0" aria-label="Kembali ke Lobby">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span class="hidden sm:inline">Lobby</span>
+                    </button>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h2 id="hud-title" class="font-display text-sm sm:text-lg md:text-xl font-bold text-indigo-600 truncate">Game</h2>
+                            <span id="hud-db-tag" class="hidden sm:inline-block clay-pill px-2.5 py-0.5 text-[11px] font-extrabold text-slate-500">Minna 1</span>
+                        </div>
+                        <div class="text-[11px] sm:text-xs font-extrabold text-slate-400 leading-tight">
+                            Soal <span id="hud-progress-text" class="text-indigo-600">1 / 10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <div id="hud-combo-wrap" class="hidden clay-pill px-2 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-sm font-extrabold text-orange-600 flex items-center gap-1">
+                        <i class="fa-solid fa-fire text-orange-500"></i>
+                        <span>x<span id="hud-combo">1</span></span>
+                    </div>
+                    <div class="clay-pill px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-sm font-extrabold text-indigo-600 flex items-center gap-1">
+                        <i class="fa-solid fa-trophy text-indigo-400"></i>
+                        <span id="hud-score">0</span>
+                    </div>
+                    <div class="clay-pill px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-sm font-extrabold text-amber-600 flex items-center gap-1">
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <span>+<span id="hud-exp">0</span></span>
+                    </div>
+                    <button type="button" id="sound-toggle-hud" onclick="toggleSound()" class="clay-btn clay-btn-soft w-8 h-8 sm:w-9 sm:h-9 !rounded-full flex items-center justify-center text-indigo-600" aria-label="Toggle Suara">
+                        <i class="fa-solid fa-volume-high text-[11px] sm:text-xs"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="clay-recessed w-full h-2 sm:h-3 p-0.5 mt-2 sm:mt-2.5 overflow-hidden">
+                <div id="hud-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #6366f1, #ec4899, #34d399);"></div>
+            </div>
+        </header>
+
+        <!-- ==================== VIEW 1: SPA LOBBY HUB ==================== -->
+        <section id="view-hub" class="spa-view active">
+            <!-- Hero & Stats -->
+            <div class="clay-panel p-6 sm:p-8 mb-6 md:mb-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left">
+                        <span class="clay-pill inline-flex items-center gap-1.5 px-4 py-1 text-xs font-extrabold text-indigo-600 uppercase tracking-wider mb-3">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                            Kotoba Arcade SPA
+                        </span>
+                        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 leading-tight mb-2">
+                            Belajar Sambil <span class="text-indigo-600">Main Game!</span>
+                        </h1>
+                        <p class="text-slate-500 font-bold text-sm sm:text-base max-w-xl">
+                            Pilih database kosakata & jumlah soal sesukamu, kumpulkan Combo Score & EXP di 4 mini-game interaktif!
+                        </p>
+                    </div>
+
+                    <!-- Player Arcade Stats Mini-Panel -->
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
+                        <div class="clay-recessed p-3.5 text-center">
+                            <div class="text-amber-500 text-lg mb-0.5"><i class="fa-solid fa-star"></i></div>
+                            <div id="stat-hub-exp" class="font-display text-xl sm:text-2xl font-bold text-slate-800">0</div>
+                            <div class="text-[11px] font-extrabold text-slate-400 uppercase">Total XP</div>
+                        </div>
+                        <div class="clay-recessed p-3.5 text-center">
+                            <div class="text-indigo-500 text-lg mb-0.5"><i class="fa-solid fa-crown"></i></div>
+                            <div id="stat-hub-best" class="font-display text-xl sm:text-2xl font-bold text-slate-800">0</div>
+                            <div class="text-[11px] font-extrabold text-slate-400 uppercase">Best Score</div>
+                        </div>
+                        <div class="clay-recessed p-3.5 text-center">
+                            <div class="text-emerald-500 text-lg mb-0.5"><i class="fa-solid fa-gamepad"></i></div>
+                            <div id="stat-hub-played" class="font-display text-xl sm:text-2xl font-bold text-slate-800">0</div>
+                            <div class="text-[11px] font-extrabold text-slate-400 uppercase">Dimainkan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flexible Database & Question Count Settings -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6 pt-6 border-t border-indigo-100/80">
+                    <!-- Database Picker -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">
+                            <i class="fa-solid fa-database mr-1.5 text-indigo-400"></i>Pilih Database Kosakata
+                        </label>
+                        <div class="grid grid-cols-3 gap-2.5" id="db-selector">
+                            <button type="button" data-db="kotoba1" onclick="selectDatabase('kotoba1')" class="db-opt clay-btn clay-btn-violet px-3 py-3 text-center">
+                                <div class="font-display text-sm sm:text-base font-bold">Minna 1</div>
+                                <div id="count-kotoba1" class="text-[11px] font-bold opacity-85">Memuat...</div>
+                            </button>
+                            <button type="button" data-db="kotoba2" onclick="selectDatabase('kotoba2')" class="db-opt clay-btn clay-btn-soft px-3 py-3 text-center">
+                                <div class="font-display text-sm sm:text-base font-bold">Minna 2</div>
+                                <div id="count-kotoba2" class="text-[11px] font-bold opacity-75">Memuat...</div>
+                            </button>
+                            <button type="button" data-db="both" onclick="selectDatabase('both')" class="db-opt clay-btn clay-btn-soft px-3 py-3 text-center">
+                                <div class="font-display text-sm sm:text-base font-bold">Campuran</div>
+                                <div id="count-both" class="text-[11px] font-bold opacity-75">Memuat...</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Flexible Question Count Picker -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">
+                            <i class="fa-solid fa-sliders mr-1.5 text-rose-400"></i>Jumlah Soal (Bebas Atur!)
+                        </label>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" data-count="5" onclick="selectCount(5)" class="count-opt clay-btn clay-btn-soft px-4 py-2.5 text-sm font-extrabold">5</button>
+                            <button type="button" data-count="10" onclick="selectCount(10)" class="count-opt clay-btn clay-btn-rose px-4 py-2.5 text-sm font-extrabold">10</button>
+                            <button type="button" data-count="15" onclick="selectCount(15)" class="count-opt clay-btn clay-btn-soft px-4 py-2.5 text-sm font-extrabold">15</button>
+                            <button type="button" data-count="20" onclick="selectCount(20)" class="count-opt clay-btn clay-btn-soft px-4 py-2.5 text-sm font-extrabold">20</button>
+                            <button type="button" data-count="30" onclick="selectCount(30)" class="count-opt clay-btn clay-btn-soft px-4 py-2.5 text-sm font-extrabold">30</button>
+                            <div class="flex items-center gap-1.5 ml-auto sm:ml-1">
+                                <input type="number" id="custom-count" min="1" max="100" value="10" oninput="onCustomCountInput(this.value)" class="clay-input w-20 px-3 py-2 text-center font-extrabold text-indigo-700 text-sm" title="Jumlah soal kustom">
+                                <span class="text-xs font-extrabold text-slate-400">soal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Mini-Game Selection Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                <!-- 1. Bubble Shooter -->
+                <div class="clay-card p-6 flex flex-col justify-between gap-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <span class="clay-pill inline-block px-3 py-1 text-[11px] font-extrabold text-sky-600 uppercase mb-2">Bidik & Tembak</span>
+                            <h3 class="font-display text-2xl font-bold text-slate-800">Bubble Shooter</h3>
+                            <p class="text-sm font-semibold text-slate-500 mt-1.5">
+                                Arahkan meriam clay dan tembak gelembung arti yang tepat! Pantulkan dinding untuk tembakan seru.
+                            </p>
+                        </div>
+                        <div class="clay-btn-sky w-16 h-16 shrink-0 rounded-3xl flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 pt-3 border-t border-indigo-100/70">
+                        <span class="text-xs font-extrabold text-slate-400">Best: <span id="best-bubble" class="text-sky-600">0</span> pts</span>
+                        <button type="button" onclick="launchGame('bubble')" class="clay-btn clay-btn-sky px-5 py-2.5 text-sm font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-play text-xs"></i> Mainkan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Tetris Kotoba -->
+                <div class="clay-card p-6 flex flex-col justify-between gap-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <span class="clay-pill inline-block px-3 py-1 text-[11px] font-extrabold text-violet-600 uppercase mb-2">Refleks Cepat</span>
+                            <h3 class="font-display text-2xl font-bold text-slate-800">Tetris Kotoba</h3>
+                            <p class="text-sm font-semibold text-slate-500 mt-1.5">
+                                Geser balok kosakata yang jatuh ke jalur arti yang benar sebelum menumpuk! Hard-drop untuk bonus poin.
+                            </p>
+                        </div>
+                        <div class="clay-btn-violet w-16 h-16 shrink-0 rounded-3xl flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 pt-3 border-t border-indigo-100/70">
+                        <span class="text-xs font-extrabold text-slate-400">Best: <span id="best-tetris" class="text-violet-600">0</span> pts</span>
+                        <button type="button" onclick="launchGame('tetris')" class="clay-btn clay-btn-violet px-5 py-2.5 text-sm font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-play text-xs"></i> Mainkan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Puzzle Words -->
+                <div class="clay-card p-6 flex flex-col justify-between gap-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <span class="clay-pill inline-block px-3 py-1 text-[11px] font-extrabold text-emerald-600 uppercase mb-2">Susun Huruf</span>
+                            <h3 class="font-display text-2xl font-bold text-slate-800">Puzzle Words</h3>
+                            <p class="text-sm font-semibold text-slate-500 mt-1.5">
+                                Susun kepingan clay Kana / Furigana yang teracak sesuai arti bahasa Indonesia hingga membentuk kata utuh!
+                            </p>
+                        </div>
+                        <div class="clay-btn-emerald w-16 h-16 shrink-0 rounded-3xl flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 pt-3 border-t border-indigo-100/70">
+                        <span class="text-xs font-extrabold text-slate-400">Best: <span id="best-puzzle" class="text-emerald-600">0</span> pts</span>
+                        <button type="button" onclick="launchGame('puzzle')" class="clay-btn clay-btn-emerald px-5 py-2.5 text-sm font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-play text-xs"></i> Mainkan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. Speed Typing Timer -->
+                <div class="clay-card p-6 flex flex-col justify-between gap-5">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <span class="clay-pill inline-block px-3 py-1 text-[11px] font-extrabold text-rose-600 uppercase mb-2">Kejar Timer</span>
+                            <h3 class="font-display text-2xl font-bold text-slate-800">Speed Typing</h3>
+                            <p class="text-sm font-semibold text-slate-500 mt-1.5">
+                                Ketik furigana (Kanji) atau romaji (Hiragana) secepat kilat sebelum timer habis! Makin cepat makin tinggi skor.
+                            </p>
+                        </div>
+                        <div class="clay-btn-rose w-16 h-16 shrink-0 rounded-3xl flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-keyboard"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 pt-3 border-t border-indigo-100/70">
+                        <span class="text-xs font-extrabold text-slate-400">Best: <span id="best-typing" class="text-rose-600">0</span> pts</span>
+                        <button type="button" onclick="launchGame('typing')" class="clay-btn clay-btn-rose px-5 py-2.5 text-sm font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-play text-xs"></i> Mainkan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: BUBBLE SHOOTER ==================== -->
+        <section id="view-bubble" class="spa-view">
+            <div class="clay-panel p-3 sm:p-5">
+                <div class="flex items-center justify-between gap-2 sm:gap-3 mb-2.5 sm:mb-3.5">
+                    <div class="clay-recessed px-3.5 py-2 sm:px-5 sm:py-2.5 text-left flex-1 min-w-0">
+                        <div class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-sky-600 truncate">Tembak Gelembung Arti yang Benar!</div>
+                        <div class="flex items-baseline gap-2 flex-wrap">
+                            <span id="bubble-target-jp" class="font-display text-xl sm:text-3xl font-bold text-slate-800 leading-tight">...</span>
+                            <span id="bubble-target-hint" class="text-[11px] sm:text-xs font-extrabold text-indigo-500"></span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleBubbleHint()" class="clay-btn clay-btn-amber px-3 py-2.5 sm:px-4 text-xs sm:text-sm font-extrabold shrink-0 min-h-[44px]" title="Hint Bacaan">
+                        <i class="fa-solid fa-lightbulb sm:mr-1.5"></i><span class="hidden sm:inline">Hint Bacaan</span>
+                    </button>
+                </div>
+
+                <div class="clay-recessed p-1.5 sm:p-2.5 overflow-hidden relative">
+                    <canvas id="bubble-canvas" class="w-full rounded-2xl cursor-crosshair block touch-none"></canvas>
+                </div>
+                <p class="text-center text-[11px] sm:text-xs font-bold text-slate-400 mt-2">
+                    <i class="fa-solid fa-hand-pointer mr-1 text-sky-500"></i>Tap langsung gelembung jawaban atau geser & lepas jari untuk membidik!
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: TETRIS KOTOBA ==================== -->
+        <section id="view-tetris" class="spa-view">
+            <div class="clay-panel p-3 sm:p-5">
+                <div class="flex items-center justify-between gap-2 mb-2 sm:mb-3">
+                    <div class="text-[11px] sm:text-sm font-extrabold text-slate-500 truncate">
+                        <i class="fa-solid fa-cubes text-violet-500 mr-1"></i>
+                        Swipe / tap jalur arti!
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="clay-pill px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-xs font-extrabold text-violet-600"><span id="tetris-speed-label">1.0x</span></span>
+                        <span class="clay-pill px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-xs font-extrabold text-rose-500"><i class="fa-solid fa-layer-group mr-1"></i><span id="tetris-garbage-count">0</span>/5</span>
+                    </div>
+                </div>
+
+                <!-- 4-Lane Clay Tetris Well (viewport-fit on mobile) -->
+                <div id="tetris-well" class="clay-recessed relative w-full overflow-hidden p-1.5 sm:p-2 touch-none h-[42dvh] min-h-[240px] max-h-[380px]">
+                    <!-- 4 Lane Guides -->
+                    <div class="grid grid-cols-4 gap-1.5 sm:gap-2 h-full relative">
+                        <div onclick="tetrisMoveToLane(0)" class="tetris-lane rounded-xl sm:rounded-2xl bg-indigo-50/70 active:bg-indigo-100 transition-colors cursor-pointer relative border border-white/80" data-lane="0"></div>
+                        <div onclick="tetrisMoveToLane(1)" class="tetris-lane rounded-xl sm:rounded-2xl bg-rose-50/70 active:bg-rose-100 transition-colors cursor-pointer relative border border-white/80" data-lane="1"></div>
+                        <div onclick="tetrisMoveToLane(2)" class="tetris-lane rounded-xl sm:rounded-2xl bg-amber-50/70 active:bg-amber-100 transition-colors cursor-pointer relative border border-white/80" data-lane="2"></div>
+                        <div onclick="tetrisMoveToLane(3)" class="tetris-lane rounded-xl sm:rounded-2xl bg-emerald-50/70 active:bg-emerald-100 transition-colors cursor-pointer relative border border-white/80" data-lane="3"></div>
+                    </div>
+
+                    <!-- Falling Kotoba Block -->
+                    <div id="tetris-falling" class="tetris-block absolute z-20 flex flex-col items-center justify-center px-1.5 py-2 sm:px-2 sm:py-2.5 text-white text-center pointer-events-none transition-[left] duration-100" style="width: calc(25% - 8px); left: 6px; top: 8px;">
+                        <span id="tetris-block-jp" class="font-display font-bold text-sm sm:text-xl leading-tight break-words">...</span>
+                    </div>
+
+                    <!-- Garbage Stack Layer -->
+                    <div id="tetris-garbage-layer" class="absolute bottom-1.5 left-1.5 right-1.5 sm:bottom-2 sm:left-2 sm:right-2 z-10 flex flex-col-reverse gap-1 sm:gap-1.5 pointer-events-none"></div>
+                </div>
+
+                <!-- 4 Target Docks -->
+                <div id="tetris-docks" class="grid grid-cols-4 gap-1.5 sm:gap-2 mt-2 sm:mt-3"></div>
+
+                <!-- Thumb-friendly Mobile + Keyboard Controls -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-2.5 sm:mt-4 max-w-md mx-auto">
+                    <button type="button" onclick="tetrisStep(-1)" class="clay-btn clay-btn-soft py-3 sm:py-3.5 text-sm sm:text-base font-extrabold text-indigo-600 min-h-[48px]">
+                        <i class="fa-solid fa-arrow-left mr-1"></i>Kiri
+                    </button>
+                    <button type="button" onclick="tetrisHardDrop()" class="clay-btn clay-btn-violet py-3 sm:py-3.5 text-sm sm:text-base font-extrabold min-h-[48px]">
+                        <i class="fa-solid fa-angles-down mr-1"></i>Drop!
+                    </button>
+                    <button type="button" onclick="tetrisStep(1)" class="clay-btn clay-btn-soft py-3 sm:py-3.5 text-sm sm:text-base font-extrabold text-indigo-600 min-h-[48px]">
+                        Kanan<i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                <p class="hidden sm:block text-center text-xs font-bold text-slate-400 mt-2.5">
+                    Keyboard: <kbd class="px-1.5 py-0.5 bg-white rounded shadow-sm">←</kbd> <kbd class="px-1.5 py-0.5 bg-white rounded shadow-sm">→</kbd> pindah jalur, <kbd class="px-1.5 py-0.5 bg-white rounded shadow-sm">Space</kbd> / <kbd class="px-1.5 py-0.5 bg-white rounded shadow-sm">↓</kbd> hard drop, atau tap jalurnya!
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: PUZZLE WORDS ==================== -->
+        <section id="view-puzzle" class="spa-view">
+            <div class="clay-panel p-4 sm:p-8 max-w-2xl mx-auto text-center">
+                <span class="clay-pill inline-flex items-center gap-1.5 px-3.5 py-1 text-[11px] sm:text-xs font-extrabold text-emerald-600 uppercase mb-2.5">
+                    <i class="fa-solid fa-puzzle-piece"></i>
+                    <span id="puzzle-mode-label">Susun Huruf Bahasa Jepang</span>
+                </span>
+
+                <h2 id="puzzle-arti" class="font-display text-xl sm:text-3xl md:text-4xl font-bold text-slate-800 leading-snug mb-2">...</h2>
+                <div id="puzzle-kanji-badge" class="hidden inline-flex items-center gap-2 clay-pill px-3.5 py-1 text-xs sm:text-sm font-extrabold text-indigo-600 mb-3"></div>
+
+                <!-- Answer Slots -->
+                <div id="puzzle-slots" class="clay-recessed p-3 sm:p-5 my-3.5 sm:my-5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 min-h-[76px] sm:min-h-[88px]"></div>
+
+                <!-- Scrambled Clay Tile Bank -->
+                <div id="puzzle-bank" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 my-4 sm:my-5 min-h-[68px] sm:min-h-[76px]"></div>
+
+                <!-- Controls (3-column thumb bar on mobile) -->
+                <div class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 pt-3.5 border-t border-indigo-100/80">
+                    <button type="button" onclick="puzzleHint()" class="clay-btn clay-btn-amber px-2.5 sm:px-5 py-3 sm:py-2.5 text-xs sm:text-sm font-extrabold min-h-[44px]">
+                        <i class="fa-solid fa-lightbulb mr-1"></i>Hint
+                    </button>
+                    <button type="button" onclick="puzzleReset()" class="clay-btn clay-btn-soft px-2.5 sm:px-5 py-3 sm:py-2.5 text-xs sm:text-sm font-extrabold text-slate-600 min-h-[44px]">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Reset
+                    </button>
+                    <button type="button" onclick="puzzleSkip()" class="clay-btn clay-btn-rose px-2.5 sm:px-5 py-3 sm:py-2.5 text-xs sm:text-sm font-extrabold min-h-[44px]">
+                        <i class="fa-solid fa-forward mr-1"></i>Lewati
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 5: SPEED TYPING TIMER ==================== -->
+        <section id="view-typing" class="spa-view">
+            <div class="clay-panel p-4 sm:p-8 max-w-xl mx-auto text-center">
+                <!-- Speed Preset Switcher -->
+                <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-5">
+                    <div class="inline-flex items-center gap-1 sm:gap-1.5">
+                        <button type="button" data-sec="15" onclick="setTypingDuration(15)" class="tspeed-opt clay-btn clay-btn-soft px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-extrabold">15d</button>
+                        <button type="button" data-sec="10" onclick="setTypingDuration(10)" class="tspeed-opt clay-btn clay-btn-rose px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-extrabold">10d</button>
+                        <button type="button" data-sec="6" onclick="setTypingDuration(6)" class="tspeed-opt clay-btn clay-btn-soft px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-extrabold">6d</button>
+                    </div>
+                    <div class="clay-pill px-3 py-1 text-xs font-extrabold text-rose-600 flex items-center gap-1.5">
+                        <i class="fa-solid fa-stopwatch"></i>
+                        <span id="typing-timer-text">10.0s</span>
+                    </div>
+                </div>
+
+                <!-- Live Countdown Bar -->
+                <div class="clay-recessed w-full h-3.5 sm:h-4 p-0.5 sm:p-1 mb-4 sm:mb-6 overflow-hidden">
+                    <div id="typing-timer-bar" class="h-full rounded-full transition-[width] duration-75" style="width: 100%; background: linear-gradient(90deg, #34d399, #10b981);"></div>
+                </div>
+
+                <!-- Word Prompt Card -->
+                <div id="typing-card" class="clay-recessed p-4 sm:p-6 mb-3.5 sm:mb-5">
+                    <div id="typing-q" class="font-display text-3xl sm:text-5xl font-bold text-slate-800 mb-2 sm:mb-3 break-words">...</div>
+                    <span id="typing-hint" class="clay-pill inline-block px-3.5 py-1 text-[11px] sm:text-sm font-extrabold text-indigo-600">...</span>
+                </div>
+
+                <input
+                    type="text"
+                    id="typing-input"
+                    class="clay-input w-full text-center text-lg sm:text-2xl font-extrabold text-slate-800 p-3.5 sm:p-4 mb-3 sm:mb-4"
+                    placeholder="Ketik jawaban..."
+                    autocomplete="off"
+                    autocapitalize="none"
+                    autocorrect="off"
+                    spellcheck="false"
+                    enterkeyhint="send"
+                >
+
+                <button type="button" onclick="submitTyping()" class="clay-btn clay-btn-rose w-full py-3.5 sm:py-4 text-base sm:text-lg font-extrabold min-h-[50px]">
+                    <i class="fa-solid fa-bolt mr-2"></i>Kirim Jawaban
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 6: VICTORY / RESULT ==================== -->
+        <section id="view-result" class="spa-view">
+            <div class="clay-panel p-6 sm:p-10 max-w-2xl mx-auto text-center">
+                <div class="clay-btn-amber w-20 h-20 mx-auto rounded-3xl flex items-center justify-center text-4xl mb-4 animate-bounce">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 id="res-title" class="font-display text-3xl sm:text-4xl font-bold text-slate-800 mb-1">Permainan Selesai!</h2>
+                <p id="res-subtitle" class="text-sm font-bold text-slate-400 mb-6">Keren banget! Terus tingkatkan kosakata Jepangmu.</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                    <div class="clay-recessed p-4">
+                        <div class="text-xs font-extrabold text-indigo-500 uppercase">Score</div>
+                        <div id="res-score" class="font-display text-2xl sm:text-3xl font-bold text-indigo-600 mt-1">0</div>
+                    </div>
+                    <div class="clay-recessed p-4">
+                        <div class="text-xs font-extrabold text-amber-500 uppercase">EXP Didapat</div>
+                        <div class="font-display text-2xl sm:text-3xl font-bold text-amber-500 mt-1">+<span id="res-exp">0</span></div>
+                    </div>
+                    <div class="clay-recessed p-4">
+                        <div class="text-xs font-extrabold text-emerald-600 uppercase">Akurasi</div>
+                        <div id="res-acc" class="font-display text-2xl sm:text-3xl font-bold text-emerald-600 mt-1">0%</div>
+                    </div>
+                    <div class="clay-recessed p-4">
+                        <div class="text-xs font-extrabold text-orange-500 uppercase">Max Combo</div>
+                        <div class="font-display text-2xl sm:text-3xl font-bold text-orange-500 mt-1">x<span id="res-combo">0</span></div>
+                    </div>
+                </div>
+
+                <!-- Missed Words Review -->
+                <div class="clay-recessed p-5 text-left mb-7">
+                    <h3 class="font-display text-lg font-bold text-rose-500 mb-3">
+                        <i class="fa-solid fa-book-open-reader mr-2"></i>Evaluasi Kosakata
+                    </h3>
+                    <div id="res-missed-list" class="space-y-2 max-h-52 overflow-y-auto pr-1 text-sm font-bold text-slate-600"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <button type="button" onclick="replayCurrentGame()" class="clay-btn clay-btn-violet py-4 text-base font-extrabold">
+                        <i class="fa-solid fa-rotate-right mr-2"></i>Main Lagi
+                    </button>
+                    <button type="button" onclick="goHub()" class="clay-btn clay-btn-soft py-4 text-base font-extrabold text-indigo-600">
+                        <i class="fa-solid fa-grid-2 mr-2"></i>Pilih Game Lain
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /* =========================================================
+           1. GLOBAL STATE, PERSISTENCE & SOUND SYNTHESIZER
+        ========================================================= */
+        const DB = { kotoba1: [], kotoba2: [], loaded: false };
+        let selectedDb = 'kotoba1';
+        let selectedCount = 10;
+        let currentGame = null; // 'bubble' | 'tetris' | 'puzzle' | 'typing'
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        let session = {
+            words: [],
+            pool: [],
+            index: 0,
+            score: 0,
+            exp: 0,
+            combo: 0,
+            maxCombo: 0,
+            correct: 0,
+            missed: [],
+            startTime: 0,
+            locked: false
+        };
+
+        const DEFAULT_STATS = { totalExp: 0, bestScore: 0, gamesPlayed: 0, bestByGame: { bubble: 0, tetris: 0, puzzle: 0, typing: 0 } };
+        let arcadeStats = loadStats();
+
+        function loadStats() {
+            try {
+                const raw = JSON.parse(localStorage.getItem('kotobaArcadeStats'));
+                if (!raw) return structuredClone(DEFAULT_STATS);
+                return {
+                    ...DEFAULT_STATS,
+                    ...raw,
+                    bestByGame: { ...DEFAULT_STATS.bestByGame, ...(raw.bestByGame || {}) }
+                };
+            } catch {
+                return structuredClone(DEFAULT_STATS);
+            }
+        }
+
+        function saveStats() {
+            localStorage.setItem('kotobaArcadeStats', JSON.stringify(arcadeStats));
+            renderHubStats();
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'good') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now); osc.stop(now + 0.22);
+                } else if (type === 'bad') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now); osc.stop(now + 0.22);
+                } else if (type === 'pop') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(660, now + 0.06);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now); osc.stop(now + 0.08);
+                } else if (type === 'win') {
+                    [523, 659, 784, 1046].forEach((freq, i) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'sine';
+                        o.connect(g); g.connect(audioCtx.destination);
+                        o.frequency.setValueAtTime(freq, now + i * 0.09);
+                        g.gain.setValueAtTime(0.12, now + i * 0.09);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.24);
+                        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.24);
+                    });
+                }
+            } catch {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = soundEnabled ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark text-rose-400"></i>';
+            document.getElementById('sound-toggle-hub').innerHTML = icon;
+            document.getElementById('sound-toggle-hud').innerHTML = icon;
+            if (soundEnabled) playTone('pop');
+        }
+
+        /* =========================================================
+           2. JAPANESE TEXT HELPERS (KANJI / FURIGANA / ROMAJI)
+        ========================================================= */
+        function hasKanji(str) {
+            return /[\u4E00-\u9FFF\u3400-\u4DBF々]/.test(str || '');
+        }
+
+        function romajiToHiragana(romaji) {
+            if (!romaji) return '';
+            const s = romaji.toLowerCase()
+                .replace(/ā/g, 'aa').replace(/ī/g, 'ii').replace(/ū/g, 'uu').replace(/ē/g, 'ee').replace(/ō/g, 'ou')
+                .replace(/[~～・、。,\-\s]/g, '');
+
+            const table = {
+                ltsu: 'っ', xtsu: 'っ',
+                kya: 'きゃ', kyu: 'きゅ', kyo: 'きょ', gya: 'ぎゃ', gyu: 'ぎゅ', gyo: 'ぎょ',
+                sha: 'しゃ', shu: 'しゅ', sho: 'しょ', sya: 'しゃ', syu: 'しゅ', syo: 'しょ',
+                ja: 'じゃ', ju: 'じゅ', jo: 'じょ', jya: 'じゃ', jyu: 'じゅ', jyo: 'じょ', zya: 'じゃ', zyu: 'じゅ', zyo: 'じょ',
+                cha: 'ちゃ', chu: 'ちゅ', cho: 'ちょ', tya: 'ちゃ', tyu: 'ちゅ', tyo: 'ちょ', cya: 'ちゃ', cyu: 'ちゅ', cyo: 'ちょ',
+                nya: 'にゃ', nyu: 'にゅ', nyo: 'にょ', hya: 'ひゃ', hyu: 'ひゅ', hyo: 'ひょ',
+                bya: 'びゃ', byu: 'びゅ', byo: 'びょ', pya: 'ぴゃ', pyu: 'ぴゅ', pyo: 'ぴょ',
+                mya: 'みゃ', myu: 'みゅ', myo: 'みょ', rya: 'りゃ', ryu: 'りゅ', ryo: 'りょ',
+                shi: 'し', chi: 'ち', tsu: 'つ',
+                fa: 'ふぁ', fi: 'ふぃ', fe: 'ふぇ', fo: 'ふぉ',
+                ti: 'てぃ', di: 'でぃ', du: 'どぅ', tu: 'とぅ', wi: 'うぃ', we: 'うぇ', wo: 'を',
+                ka: 'か', ki: 'き', ku: 'く', ke: 'け', ko: 'こ', ga: 'が', gi: 'ぎ', gu: 'ぐ', ge: 'げ', go: 'ご',
+                sa: 'さ', si: 'し', su: 'す', se: 'せ', so: 'そ', za: 'ざ', zi: 'じ', ji: 'じ', zu: 'ず', ze: 'ぜ', zo: 'ぞ',
+                ta: 'た', te: 'て', to: 'と', da: 'だ', de: 'で', do: 'ど', dzu: 'づ',
+                na: 'な', ni: 'に', nu: 'ぬ', ne: 'ね', no: 'の', ha: 'は', hi: 'ひ', fu: 'ふ', hu: 'ふ', he: 'へ', ho: 'ほ',
+                ba: 'ば', bi: 'び', bu: 'ぶ', be: 'べ', bo: 'ぼ', pa: 'ぱ', pi: 'ぴ', pu: 'ぷ', pe: 'ぺ', po: 'ぽ',
+                ma: 'ま', mi: 'み', mu: 'む', me: 'め', mo: 'も', ya: 'や', yu: 'ゆ', yo: 'よ',
+                ra: 'ら', ri: 'り', ru: 'る', re: 'れ', ro: 'ろ', wa: 'わ', nn: 'ん',
+                a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お'
+            };
+
+            let out = '', idx = 0;
+            while (idx < s.length) {
+                if (s[idx] === "'") { idx++; continue; }
+                if (s[idx] === 'n') {
+                    if (s[idx + 1] === "'") { out += 'ん'; idx += 2; continue; }
+                    if (s[idx + 1] === 'n' && !/[aiueoy]/.test(s[idx + 2] || '')) { out += 'ん'; idx += 2; continue; }
+                    if (!s[idx + 1] || !/[aiueoy]/.test(s[idx + 1])) { out += 'ん'; idx++; continue; }
+                }
+                if (s[idx] === 'm' && /[bpm]/.test(s[idx + 1] || '')) { out += 'ん'; idx++; continue; }
+                if (s.slice(idx, idx + 3) === 'tch') { out += 'っ'; idx++; continue; }
+                if (s[idx] === s[idx + 1] && /[bcdfghjklmpqrstvwxz]/.test(s[idx])) { out += 'っ'; idx++; continue; }
+                let matched = false;
+                for (const len of [4, 3, 2, 1]) {
+                    const chunk = s.slice(idx, idx + len);
+                    if (table[chunk]) { out += table[chunk]; idx += len; matched = true; break; }
+                }
+                if (!matched) { out += s[idx]; idx++; }
+            }
+            return out;
+        }
+
+        function deriveFurigana(w) {
+            if (!w) return '';
+            if (w.furigana) return w.furigana;
+            let hira = romajiToHiragana(w.romaji);
+            const jp = w.jp || '';
+            if (jp.includes('づ')) hira = hira.replace(/ず(?=き|け)/g, 'づ');
+            if (jp.includes('を') && !hira.includes('を') && /\so\s/i.test(w.romaji || '')) {
+                hira = romajiToHiragana((w.romaji || '').replace(/\so\s/gi, ' wo '));
+            }
+            return hira;
+        }
+
+        function katakanaToHiragana(str) {
+            return (str || '').replace(/[\u30A1-\u30F6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+        }
+
+        function expandLongVowelKana(str) {
+            const groups = [
+                { chars: 'あかがさざただなはばぱまやらわぁゃ', vowel: 'あ' },
+                { chars: 'いきぎしじちぢにひびぴみりぃ', vowel: 'い' },
+                { chars: 'うくぐすずつづぬふぶぷむゆるぅゅ', vowel: 'う' },
+                { chars: 'えけげせぜてでねへべぺめれぇ', vowel: 'え' },
+                { chars: 'おこごそぞとどのほぼぽもよろをぉょ', vowel: 'う' }
+            ];
+            let out = '';
+            for (let i = 0; i < str.length; i++) {
+                const ch = str[i];
+                if (ch === 'ー' && out.length > 0) {
+                    const found = groups.find(g => g.chars.includes(out[out.length - 1]));
+                    out += found ? found.vowel : '';
+                } else out += ch;
+            }
+            return out;
+        }
+
+        function normalizeFurigana(str) {
+            return expandLongVowelKana(katakanaToHiragana((str || '').trim()))
+                .replace(/[~～・、。,\-'\s!?！？.「」()（）]/g, '')
+                .replace(/づ/g, 'ず').replace(/ぢ/g, 'じ').replace(/を/g, 'お').replace(/お(?=お)/g, 'う');
+        }
+
+        function normalizeRomaji(str, collapse = false) {
+            let s = (str || '').trim().toLowerCase()
+                .replace(/ā/g, 'aa').replace(/ī/g, 'ii').replace(/ū/g, 'uu').replace(/ē/g, 'ee').replace(/ō/g, 'ou')
+                .replace(/[~～・、。,\-'\s!?！？.「」()（）]/g, '')
+                .replace(/dzu/g, 'zu')
+                .replace(/sya/g, 'sha').replace(/syu/g, 'shu').replace(/syo/g, 'sho')
+                .replace(/tya/g, 'cha').replace(/tyu/g, 'chu').replace(/tyo/g, 'cho')
+                .replace(/cya/g, 'cha').replace(/cyu/g, 'chu').replace(/cyo/g, 'cho')
+                .replace(/jya/g, 'ja').replace(/jyu/g, 'ju').replace(/jyo/g, 'jo')
+                .replace(/zya/g, 'ja').replace(/zyu/g, 'ju').replace(/zyo/g, 'jo')
+                .replace(/si/g, 'shi').replace(/ti/g, 'chi').replace(/tu/g, 'tsu').replace(/hu/g, 'fu').replace(/zi/g, 'ji')
+                .replace(/tch/g, 'cch').replace(/m([bpm])/g, 'n$1').replace(/nn(?![aiueoy])/g, 'n').replace(/oo/g, 'ou');
+            if (collapse) s = s.replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/uu/g, 'u').replace(/ee/g, 'e').replace(/ou/g, 'o');
+            return s;
+        }
+
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function shortArti(arti) {
+            if (!arti) return '';
+            const first = arti.split(';')[0].trim();
+            return first.length > 34 ? first.slice(0, 32) + '…' : first;
+        }
+
+        /* =========================================================
+           3. DATABASE LOADING & HUB UI
+        ========================================================= */
+        async function initDatabases() {
+            const safeFetch = async (url) => {
+                try {
+                    const res = await fetch(url);
+                    if (!res.ok) return [];
+                    const text = (await res.text()).trim();
+                    if (!text) return [];
+                    const parsed = JSON.parse(text);
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch {
+                    return [];
+                }
+            };
+
+            const [k1, k2] = await Promise.all([safeFetch('/data/kotoba.json'), safeFetch('/data/kotoba2.json')]);
+            DB.kotoba1 = k1;
+            DB.kotoba2 = k2;
+            DB.loaded = true;
+
+            document.getElementById('count-kotoba1').textContent = `${k1.length} kata`;
+            document.getElementById('count-kotoba2').textContent = `${k2.length} kata`;
+            document.getElementById('count-both').textContent = `${k1.length + k2.length} kata`;
+            renderHubStats();
+        }
+
+        function getActivePool() {
+            if (selectedDb === 'kotoba1') return DB.kotoba1;
+            if (selectedDb === 'kotoba2') return DB.kotoba2;
+            return [...DB.kotoba1, ...DB.kotoba2];
+        }
+
+        function getDbLabel() {
+            if (selectedDb === 'kotoba1') return 'Minna 1';
+            if (selectedDb === 'kotoba2') return 'Minna 2';
+            return 'Campuran';
+        }
+
+        function selectDatabase(dbKey) {
+            selectedDb = dbKey;
+            playTone('pop');
+            document.querySelectorAll('.db-opt').forEach(btn => {
+                const active = btn.dataset.db === dbKey;
+                btn.classList.toggle('clay-btn-violet', active);
+                btn.classList.toggle('clay-btn-soft', !active);
+            });
+        }
+
+        function selectCount(n) {
+            selectedCount = Math.max(1, Math.min(100, parseInt(n, 10) || 10));
+            document.getElementById('custom-count').value = selectedCount;
+            playTone('pop');
+            syncCountButtons();
+        }
+
+        function onCustomCountInput(val) {
+            const parsed = parseInt(val, 10);
+            if (!isNaN(parsed) && parsed >= 1) {
+                selectedCount = Math.min(100, parsed);
+                syncCountButtons();
+            }
+        }
+
+        function syncCountButtons() {
+            document.querySelectorAll('.count-opt').forEach(btn => {
+                const active = parseInt(btn.dataset.count, 10) === selectedCount;
+                btn.classList.toggle('clay-btn-rose', active);
+                btn.classList.toggle('clay-btn-soft', !active);
+            });
+        }
+
+        function renderHubStats() {
+            const lv = Math.floor(arcadeStats.totalExp / 100) + 1;
+            document.getElementById('nav-level').textContent = lv;
+            document.getElementById('nav-total-exp').textContent = arcadeStats.totalExp;
+            document.getElementById('stat-hub-exp').textContent = arcadeStats.totalExp;
+            document.getElementById('stat-hub-best').textContent = arcadeStats.bestScore;
+            document.getElementById('stat-hub-played').textContent = arcadeStats.gamesPlayed;
+            ['bubble', 'tetris', 'puzzle', 'typing'].forEach(g => {
+                const el = document.getElementById(`best-${g}`);
+                if (el) el.textContent = arcadeStats.bestByGame[g] || 0;
+            });
+        }
+
+        /* =========================================================
+           4. SPA ROUTER, HUD, POPUP, MOTION & CONFETTI
+        ========================================================= */
+        let popupTimeout = null;
+        let roundTimeout = null;
+
+        function stopAllLoops() {
+            if (bubbleState.raf) { cancelAnimationFrame(bubbleState.raf); bubbleState.raf = null; }
+            if (tetrisState.raf) { cancelAnimationFrame(tetrisState.raf); tetrisState.raf = null; }
+            if (typingState.raf) { cancelAnimationFrame(typingState.raf); typingState.raf = null; }
+            if (roundTimeout) { clearTimeout(roundTimeout); roundTimeout = null; }
+        }
+
+        function switchView(viewId) {
+            stopAllLoops();
+            document.querySelectorAll('.spa-view').forEach(el => el.classList.remove('active'));
+            document.getElementById(`view-${viewId}`).classList.add('active');
+
+            const isPlaying = ['bubble', 'tetris', 'puzzle', 'typing'].includes(viewId);
+            document.getElementById('main-nav').classList.toggle('hidden', isPlaying);
+            document.getElementById('game-hud').classList.toggle('hidden', !isPlaying);
+        }
+
+        function goHub() {
+            currentGame = null;
+            switchView('hub');
+            renderHubStats();
+        }
+
+        function confirmExitGame() {
+            playTone('pop');
+            goHub();
+        }
+
+        function updateHud() {
+            const total = session.words.length || 1;
+            const current = Math.min(session.index + 1, total);
+            document.getElementById('hud-progress-text').textContent = `${current} / ${total}`;
+            document.getElementById('hud-score').textContent = session.score;
+            document.getElementById('hud-exp').textContent = session.exp;
+            const pct = Math.round((session.index / total) * 100);
+            document.getElementById('hud-progress-bar').style.width = `${pct}%`;
+
+            const comboWrap = document.getElementById('hud-combo-wrap');
+            if (session.combo >= 2) {
+                comboWrap.classList.remove('hidden');
+                document.getElementById('hud-combo').textContent = Math.min(session.combo, 5);
+                comboWrap.classList.remove('animate-pop');
+                void comboWrap.offsetWidth;
+                comboWrap.classList.add('animate-pop');
+            } else {
+                comboWrap.classList.add('hidden');
+            }
+        }
+
+        function spawnFloatingBadge(text, colorClass, x, y) {
+            const el = document.createElement('div');
+            el.className = `float-badge text-lg sm:text-xl ${colorClass}`;
+            el.textContent = text;
+            el.style.left = `${x || window.innerWidth / 2}px`;
+            el.style.top = `${y || window.innerHeight * 0.4}px`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 920);
+        }
+
+        function showWordPopup(isCorrect, word, extraLabel = '') {
+            const popup = document.getElementById('game-popup');
+            const badge = document.getElementById('popup-badge');
+            if (popupTimeout) clearTimeout(popupTimeout);
+
+            if (isCorrect) {
+                badge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs md:text-sm font-extrabold mb-2.5 bg-emerald-100 text-emerald-700';
+                badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Benar! ${extraLabel}`;
+            } else {
+                badge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs md:text-sm font-extrabold mb-2.5 bg-rose-100 text-rose-600';
+                badge.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${extraLabel || 'Salah!'}`;
+            }
+
+            const isK = hasKanji(word.jp);
+            const furi = isK ? deriveFurigana(word) : '';
+            const roma = (word.romaji || '').toLowerCase();
+
+            document.getElementById('popup-jp').textContent = word.jp || '';
+            document.getElementById('popup-reading').textContent = isK && furi ? `${furi} (${roma})` : roma;
+            document.getElementById('popup-arti').textContent = word.arti || '';
+
+            popup.classList.remove('opacity-0', 'scale-90');
+            popup.classList.add('opacity-100', 'scale-100');
+
+            popupTimeout = setTimeout(() => {
+                popup.classList.remove('opacity-100', 'scale-100');
+                popup.classList.add('opacity-0', 'scale-90');
+            }, 800);
+        }
+
+        function awardCorrect(baseScore, baseExp, word, fxX, fxY) {
+            session.combo++;
+            session.correct++;
+            if (session.combo > session.maxCombo) session.maxCombo = session.combo;
+            const mult = Math.min(session.combo, 5);
+            const gainedScore = Math.round(baseScore * (1 + (mult - 1) * 0.25));
+            const gainedExp = baseExp + (mult >= 3 ? 2 : 0);
+
+            session.score += gainedScore;
+            session.exp += gainedExp;
+            playTone('good');
+            updateHud();
+            spawnFloatingBadge(`+${gainedScore} PTS  +${gainedExp} XP`, 'text-emerald-500', fxX, fxY);
+            showWordPopup(true, word, `+${gainedScore} pts`);
+        }
+
+        function recordMiss(word, label = 'Salah!') {
+            session.combo = 0;
+            if (!session.missed.some(m => m.jp === word.jp)) session.missed.push(word);
+            playTone('bad');
+            updateHud();
+            showWordPopup(false, word, label);
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#6366f1', '#f43f5e', '#34d399', '#fbbf24', '#38bdf8', '#a855f7'];
+            const pieces = Array.from({ length: 90 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 140,
+                r: 5 + Math.random() * 6,
+                vx: (Math.random() - 0.5) * 6,
+                vy: 3 + Math.random() * 5,
+                rot: Math.random() * 360,
+                vr: (Math.random() - 0.5) * 12,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+
+            let frame = 0;
+            const tick = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vr;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.roundRect(-p.r, -p.r * 0.5, p.r * 2, p.r, 3);
+                    ctx.fill();
+                    ctx.restore();
+                });
+                if (++frame < 120) requestAnimationFrame(tick);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            };
+            requestAnimationFrame(tick);
+        }
+
+        function finishSession(customTitle = 'Permainan Selesai!') {
+            stopAllLoops();
+            playTone('win');
+            launchConfetti();
+
+            arcadeStats.totalExp += session.exp;
+            arcadeStats.gamesPlayed += 1;
+            if (session.score > arcadeStats.bestScore) arcadeStats.bestScore = session.score;
+            if (currentGame && session.score > (arcadeStats.bestByGame[currentGame] || 0)) {
+                arcadeStats.bestByGame[currentGame] = session.score;
+            }
+            saveStats();
+
+            const totalAttempted = Math.max(1, session.words.length);
+            const acc = Math.round((session.correct / totalAttempted) * 100);
+            const secs = Math.max(1, Math.round((Date.now() - session.startTime) / 1000));
+
+            document.getElementById('res-title').textContent = customTitle;
+            document.getElementById('res-subtitle').textContent = `${getDbLabel()} • ${session.correct}/${session.words.length} benar dalam ${secs} detik`;
+            document.getElementById('res-score').textContent = session.score;
+            document.getElementById('res-exp').textContent = session.exp;
+            document.getElementById('res-acc').textContent = `${acc}%`;
+            document.getElementById('res-combo').textContent = session.maxCombo;
+
+            const listEl = document.getElementById('res-missed-list');
+            if (session.missed.length === 0) {
+                listEl.innerHTML = '<div class="clay-pill px-4 py-3 text-emerald-600 text-center font-extrabold"><i class="fa-solid fa-crown mr-2 text-amber-400"></i>Sempurna! Tidak ada kosakata yang terlewat!</div>';
+            } else {
+                listEl.innerHTML = session.missed.map(w => {
+                    const furi = hasKanji(w.jp) ? `${deriveFurigana(w)} (${w.romaji})` : w.romaji;
+                    return `<div class="bg-white/80 rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 border border-white">
+                        <div><span class="font-display text-lg text-slate-800 mr-2">${w.jp}</span><span class="text-xs text-indigo-500">${furi}</span></div>
+                        <span class="text-xs sm:text-sm text-slate-500">${w.arti}</span>
+                    </div>`;
+                }).join('');
+            }
+
+            switchView('result');
+        }
+
+        function launchGame(gameType) {
+            const pool = getActivePool();
+            if (!pool || pool.length === 0) {
+                alert('Database kosakata belum terisi atau masih memuat!');
+                return;
+            }
+
+            const count = Math.max(1, Math.min(selectedCount, 100));
+            const picked = [];
+            while (picked.length < count) {
+                const batch = shuffle(pool);
+                for (const w of batch) {
+                    if (picked.length >= count) break;
+                    picked.push(w);
+                }
+            }
+
+            currentGame = gameType;
+            session = {
+                words: picked,
+                pool,
+                index: 0,
+                score: 0,
+                exp: 0,
+                combo: 0,
+                maxCombo: 0,
+                correct: 0,
+                missed: [],
+                startTime: Date.now(),
+                locked: false
+            };
+
+            const titles = {
+                bubble: 'Bubble Shooter',
+                tetris: 'Tetris Kotoba',
+                puzzle: 'Puzzle Words',
+                typing: 'Speed Typing'
+            };
+            document.getElementById('hud-title').textContent = titles[gameType];
+            document.getElementById('hud-db-tag').textContent = getDbLabel();
+            switchView(gameType);
+            updateHud();
+            playTone('pop');
+
+            if (gameType === 'bubble') startBubbleGame();
+            else if (gameType === 'tetris') startTetrisGame();
+            else if (gameType === 'puzzle') startPuzzleGame();
+            else if (gameType === 'typing') startTypingGame();
+        }
+
+        function replayCurrentGame() {
+            if (currentGame) launchGame(currentGame);
+            else goHub();
+        }
+
+        /* =========================================================
+           5. GAME 1: BUBBLE SHOOTER KOTOBA (NATIVE MOBILE TOUCH)
+        ========================================================= */
+        const bubbleState = {
+            raf: null,
+            bubbles: [],
+            projectile: null,
+            particles: [],
+            aimAngle: -Math.PI / 2,
+            hoveredBubble: null,
+            pointerActive: false,
+            showHint: false,
+            width: 340,
+            height: 380
+        };
+
+        const BUBBLE_PALETTE = [
+            { light: '#bae6fd', mid: '#38bdf8', dark: '#0284c7' },
+            { light: '#ddd6fe', mid: '#8b5cf6', dark: '#6d28d9' },
+            { light: '#fecdd3', mid: '#fb7185', dark: '#e11d48' },
+            { light: '#a7f3d0', mid: '#34d399', dark: '#059669' },
+            { light: '#fde68a', mid: '#fbbf24', dark: '#d97706' },
+            { light: '#fbcfe8', mid: '#f472b6', dark: '#db2777' }
+        ];
+
+        function resizeBubbleCanvas() {
+            const canvas = document.getElementById('bubble-canvas');
+            if (!canvas || !canvas.parentElement) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const parentRect = canvas.parentElement.getBoundingClientRect();
+            const availW = Math.max(260, Math.floor(parentRect.width - 14));
+            const isMobile = window.innerWidth < 640;
+            const availH = isMobile
+                ? Math.min(430, Math.max(310, Math.floor(window.innerHeight - 250)))
+                : Math.min(460, Math.max(360, Math.floor(window.innerHeight - 280)));
+
+            bubbleState.width = availW;
+            bubbleState.height = availH;
+            canvas.style.width = `${availW}px`;
+            canvas.style.height = `${availH}px`;
+            canvas.width = Math.round(availW * dpr);
+            canvas.height = Math.round(availH * dpr);
+            canvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            if (bubbleState.bubbles.length > 0) {
+                layoutBubblePositions(bubbleState.bubbles);
+            }
+        }
+
+        function layoutBubblePositions(bubbles) {
+            const W = bubbleState.width;
+            const H = bubbleState.height;
+            const isMobile = W < 520;
+            const cols = isMobile ? 2 : 3;
+            const rows = Math.ceil(bubbles.length / cols);
+            const maxRByWidth = (W - (cols + 1) * 14) / (cols * 2);
+            const maxRByHeight = ((H - 135) - (rows + 1) * 12) / (rows * 2);
+            const radius = Math.max(34, Math.min(isMobile ? 52 : 56, Math.floor(Math.min(maxRByWidth, maxRByHeight))));
+
+            const gapX = (W - cols * radius * 2) / (cols + 1);
+            const topStart = radius + 16;
+            const stepY = radius * 2 + Math.min(18, Math.max(10, (H - 140 - rows * radius * 2) / Math.max(1, rows)));
+
+            bubbles.forEach((b, idx) => {
+                const row = Math.floor(idx / cols);
+                const col = idx % cols;
+                const rowItems = Math.min(cols, bubbles.length - row * cols);
+                const rowGapX = (W - rowItems * radius * 2) / (rowItems + 1);
+                const stagger = (isMobile && rows === 2) ? (row === 0 ? -4 : 4) : 0;
+                b.r = radius;
+                b.x = Math.max(radius + 8, Math.min(W - radius - 8, rowGapX + radius + col * (radius * 2 + rowGapX) + stagger));
+                b.baseY = topStart + row * stepY;
+                b.y = b.baseY;
+            });
+        }
+
+        function startBubbleGame() {
+            resizeBubbleCanvas();
+            bindBubbleEvents(document.getElementById('bubble-canvas'));
+            spawnBubbleWave();
+            bubbleLoop();
+        }
+
+        function findBubbleAtPoint(pos) {
+            for (const b of bubbleState.bubbles) {
+                if (b.popped) continue;
+                if (Math.hypot(pos.x - b.x, pos.y - b.y) <= b.r + 8) return b;
+            }
+            return null;
+        }
+
+        let bubbleEventsBound = false;
+        function bindBubbleEvents(canvas) {
+            if (bubbleEventsBound) return;
+            bubbleEventsBound = true;
+
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: (e.clientX - rect.left) * (bubbleState.width / Math.max(1, rect.width)),
+                    y: (e.clientY - rect.top) * (bubbleState.height / Math.max(1, rect.height))
+                };
+            };
+
+            const updateAim = (pos) => {
+                const cx = bubbleState.width / 2;
+                const cy = bubbleState.height - 36;
+                const direct = findBubbleAtPoint(pos);
+                bubbleState.hoveredBubble = direct;
+                const tx = direct ? direct.x : pos.x;
+                const ty = direct ? direct.y : pos.y;
+                let ang = Math.atan2(ty - cy, tx - cx);
+                if (ang > -0.18) ang = -0.18;
+                if (ang < -Math.PI + 0.18) ang = -Math.PI + 0.18;
+                bubbleState.aimAngle = ang;
+                return direct;
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                bubbleState.pointerActive = true;
+                try { canvas.setPointerCapture(e.pointerId); } catch {}
+                updateAim(getPos(e));
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (e.pointerType === 'mouse' || bubbleState.pointerActive) {
+                    updateAim(getPos(e));
+                }
+            });
+
+            canvas.addEventListener('pointerup', (e) => {
+                if (!bubbleState.pointerActive) return;
+                bubbleState.pointerActive = false;
+                try { canvas.releasePointerCapture(e.pointerId); } catch {}
+                const directTarget = updateAim(getPos(e));
+                fireBubbleProjectile(directTarget);
+            });
+
+            canvas.addEventListener('pointercancel', () => {
+                bubbleState.pointerActive = false;
+                bubbleState.hoveredBubble = null;
+            });
+
+            window.addEventListener('resize', () => {
+                if (currentGame === 'bubble') resizeBubbleCanvas();
+            });
+        }
+
+        function toggleBubbleHint() {
+            bubbleState.showHint = !bubbleState.showHint;
+            const w = session.words[session.index];
+            if (!w) return;
+            const furi = hasKanji(w.jp) ? `${deriveFurigana(w)} • ${w.romaji}` : w.romaji;
+            document.getElementById('bubble-target-hint').textContent = bubbleState.showHint ? `(${furi})` : '';
+            playTone('pop');
+        }
+
+        function spawnBubbleWave() {
+            if (session.index >= session.words.length) {
+                finishSession('Bubble Shooter Selesai!');
+                return;
+            }
+            session.locked = false;
+            bubbleState.projectile = null;
+            bubbleState.hoveredBubble = null;
+            bubbleState.showHint = false;
+
+            const word = session.words[session.index];
+            document.getElementById('bubble-target-jp').textContent = word.jp;
+            document.getElementById('bubble-target-hint').textContent = '';
+            updateHud();
+
+            const isMobile = bubbleState.width < 520;
+            const distractorCount = isMobile ? 3 : 5;
+            const distractors = [];
+            const wrongs = shuffle(session.pool.filter(x => x.jp !== word.jp && x.arti !== word.arti));
+            for (const item of wrongs) {
+                if (distractors.length >= distractorCount) break;
+                if (!distractors.some(d => d.arti === item.arti)) distractors.push(item);
+            }
+
+            const choices = shuffle([word, ...distractors]);
+            bubbleState.bubbles = choices.map((item, idx) => ({
+                x: 0,
+                baseY: 0,
+                y: 0,
+                r: 46,
+                phase: idx * 0.9,
+                text: shortArti(item.arti),
+                isCorrect: item.jp === word.jp,
+                word: item,
+                palette: BUBBLE_PALETTE[idx % BUBBLE_PALETTE.length],
+                popped: false
+            }));
+            layoutBubblePositions(bubbleState.bubbles);
+        }
+
+        function fireBubbleProjectile(lockedTarget = null) {
+            if (session.locked || bubbleState.projectile) return;
+            const cx = bubbleState.width / 2;
+            const cy = bubbleState.height - 36;
+            const speed = bubbleState.width < 520 ? 15.5 : 16.5;
+            let ang = bubbleState.aimAngle;
+            if (lockedTarget && !lockedTarget.popped) {
+                ang = Math.atan2(lockedTarget.y - cy, lockedTarget.x - cx);
+                bubbleState.aimAngle = ang;
+            }
+            bubbleState.projectile = {
+                x: cx,
+                y: cy,
+                vx: Math.cos(ang) * speed,
+                vy: Math.sin(ang) * speed,
+                r: bubbleState.width < 520 ? 15 : 17,
+                lockedTarget: lockedTarget || null,
+                trail: []
+            };
+            playTone('pop');
+        }
+
+        function spawnBubbleParticles(x, y, color) {
+            for (let i = 0; i < 22; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = 2 + Math.random() * 6;
+                bubbleState.particles.push({
+                    x, y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd,
+                    r: 4 + Math.random() * 6,
+                    color,
+                    alpha: 1
+                });
+            }
+        }
+
+        function wrapCanvasText(ctx, text, maxWidth) {
+            const words = text.split(' ');
+            const lines = [];
+            let line = '';
+            for (const w of words) {
+                const test = line ? `${line} ${w}` : w;
+                if (ctx.measureText(test).width > maxWidth && line) {
+                    lines.push(line);
+                    line = w;
+                } else line = test;
+            }
+            if (line) lines.push(line);
+            return lines.slice(0, 3);
+        }
+
+        function bubbleLoop() {
+            const canvas = document.getElementById('bubble-canvas');
+            const ctx = canvas.getContext('2d');
+            const W = bubbleState.width;
+            const H = bubbleState.height;
+            const t = Date.now() / 1000;
+
+            ctx.clearRect(0, 0, W, H);
+
+            // Soft pastel arena backdrop
+            const bg = ctx.createLinearGradient(0, 0, 0, H);
+            bg.addColorStop(0, '#eef5ff');
+            bg.addColorStop(1, '#fdf4ff');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            // Draw aim dotted trajectory with wall bounce
+            const cx = W / 2, cy = H - 36;
+            if (!bubbleState.projectile && !session.locked) {
+                ctx.save();
+                ctx.strokeStyle = bubbleState.hoveredBubble ? 'rgba(14, 165, 233, 0.7)' : 'rgba(99, 102, 241, 0.45)';
+                ctx.lineWidth = 3;
+                ctx.setLineDash([7, 7]);
+                ctx.beginPath();
+                let rx = cx, ry = cy;
+                let dx = Math.cos(bubbleState.aimAngle), dy = Math.sin(bubbleState.aimAngle);
+                ctx.moveTo(rx, ry);
+                if (bubbleState.hoveredBubble) {
+                    ctx.lineTo(bubbleState.hoveredBubble.x, bubbleState.hoveredBubble.y);
+                } else {
+                    for (let step = 0; step < 36; step++) {
+                        rx += dx * 10; ry += dy * 10;
+                        if (rx < 16 || rx > W - 16) dx *= -1;
+                        if (ry < 16) break;
+                        ctx.lineTo(rx, ry);
+                    }
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Update & draw target bubbles
+            bubbleState.bubbles.forEach(b => {
+                if (b.popped) return;
+                b.y = b.baseY + Math.sin(t * 2.1 + b.phase) * 4;
+                const isHovered = bubbleState.hoveredBubble === b;
+
+                // Glow target ring on touch/hover
+                if (isHovered && !session.locked) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+                    ctx.lineWidth = 4;
+                    ctx.shadowColor = b.palette.mid;
+                    ctx.shadowBlur = 14;
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.r + 5, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Clay 3D Bubble Sphere
+                ctx.save();
+                ctx.shadowColor = 'rgba(79, 70, 229, 0.22)';
+                ctx.shadowBlur = 14;
+                ctx.shadowOffsetY = 7;
+                const grad = ctx.createRadialGradient(b.x - b.r * 0.32, b.y - b.r * 0.35, b.r * 0.12, b.x, b.y, b.r);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.28, b.palette.light);
+                grad.addColorStop(0.75, b.palette.mid);
+                grad.addColorStop(1, b.palette.dark);
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // Glossy top-left highlight
+                ctx.fillStyle = 'rgba(255,255,255,0.55)';
+                ctx.beginPath();
+                ctx.ellipse(b.x - b.r * 0.32, b.y - b.r * 0.38, b.r * 0.24, b.r * 0.13, -0.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Label text
+                const fontSize = b.r < 42 ? 10.5 : (W < 520 ? 11.5 : 12.5);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `800 ${fontSize}px Nunito, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.shadowColor = 'rgba(15, 23, 42, 0.42)';
+                ctx.shadowBlur = 4;
+                const lines = wrapCanvasText(ctx, b.text, b.r * 1.68);
+                const lineH = fontSize + 2.5;
+                const startY = b.y - ((lines.length - 1) * lineH) / 2;
+                lines.forEach((ln, i) => ctx.fillText(ln, b.x, startY + i * lineH));
+                ctx.shadowBlur = 0;
+            });
+
+            // Update & draw projectile
+            const proj = bubbleState.projectile;
+            if (proj) {
+                proj.trail.push({ x: proj.x, y: proj.y });
+                if (proj.trail.length > 10) proj.trail.shift();
+
+                if (proj.lockedTarget && !proj.lockedTarget.popped) {
+                    const ang = Math.atan2(proj.lockedTarget.y - proj.y, proj.lockedTarget.x - proj.x);
+                    const spd = Math.hypot(proj.vx, proj.vy);
+                    proj.vx = Math.cos(ang) * spd;
+                    proj.vy = Math.sin(ang) * spd;
+                }
+
+                proj.x += proj.vx;
+                proj.y += proj.vy;
+                if (!proj.lockedTarget && (proj.x - proj.r < 6 || proj.x + proj.r > W - 6)) {
+                    proj.vx *= -1;
+                    proj.x = Math.max(proj.r + 6, Math.min(W - proj.r - 6, proj.x));
+                }
+
+                // Draw trail
+                proj.trail.forEach((pt, idx) => {
+                    ctx.fillStyle = `rgba(99, 102, 241, ${(idx + 1) / 24})`;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, proj.r * ((idx + 1) / 14), 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Draw clay projectile orb
+                const pg = ctx.createRadialGradient(proj.x - 5, proj.y - 5, 2, proj.x, proj.y, proj.r);
+                pg.addColorStop(0, '#ffffff');
+                pg.addColorStop(0.45, '#818cf8');
+                pg.addColorStop(1, '#4f46e5');
+                ctx.fillStyle = pg;
+                ctx.beginPath();
+                ctx.arc(proj.x, proj.y, proj.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Check bubble collision (direct locked target skips obstructing front bubbles!)
+                let hitBubble = null;
+                if (proj.lockedTarget && !proj.lockedTarget.popped) {
+                    if (Math.hypot(proj.x - proj.lockedTarget.x, proj.y - proj.lockedTarget.y) <= proj.r + proj.lockedTarget.r - 4) {
+                        hitBubble = proj.lockedTarget;
+                    }
+                } else {
+                    for (const b of bubbleState.bubbles) {
+                        if (b.popped) continue;
+                        if (Math.hypot(proj.x - b.x, proj.y - b.y) <= proj.r + b.r - 4) { hitBubble = b; break; }
+                    }
+                }
+
+                if (hitBubble) {
+                    hitBubble.popped = true;
+                    bubbleState.projectile = null;
+                    bubbleState.hoveredBubble = null;
+                    session.locked = true;
+                    spawnBubbleParticles(hitBubble.x, hitBubble.y, hitBubble.palette.mid);
+
+                    const rect = canvas.getBoundingClientRect();
+                    const fxX = rect.left + (hitBubble.x / W) * rect.width;
+                    const fxY = rect.top + (hitBubble.y / H) * rect.height;
+                    const targetWord = session.words[session.index];
+
+                    if (hitBubble.isCorrect) {
+                        awardCorrect(120, 6, targetWord, fxX, fxY);
+                    } else {
+                        recordMiss(targetWord, 'Salah Gelembung!');
+                    }
+                    session.index++;
+                    roundTimeout = setTimeout(spawnBubbleWave, 820);
+                } else if (proj.y < -25 || proj.x < -30 || proj.x > W + 30) {
+                    bubbleState.projectile = null;
+                }
+            }
+
+            // Draw clay cannon base
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(bubbleState.aimAngle + Math.PI / 2);
+            ctx.fillStyle = '#6366f1';
+            ctx.beginPath();
+            ctx.roundRect(-12, -32, 24, 34, 11);
+            ctx.fill();
+            ctx.restore();
+
+            const cg = ctx.createRadialGradient(cx - 7, cy - 7, 3, cx, cy, 24);
+            cg.addColorStop(0, '#ffffff');
+            cg.addColorStop(0.45, '#a5b4fc');
+            cg.addColorStop(1, '#4f46e5');
+            ctx.fillStyle = cg;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw particles
+            bubbleState.particles = bubbleState.particles.filter(p => p.alpha > 0.04);
+            bubbleState.particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.alpha *= 0.93;
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            });
+
+            if (currentGame === 'bubble') bubbleState.raf = requestAnimationFrame(bubbleLoop);
+        }
+
+        /* =========================================================
+           6. GAME 2: TETRIS KOTOBA
+        ========================================================= */
+        const tetrisState = {
+            raf: null,
+            lane: 1,
+            y: 8,
+            speed: 1.05,
+            garbageRows: 0,
+            correctLane: 0,
+            docks: [],
+            lastTs: 0,
+            streakForClean: 0
+        };
+
+        const DOCK_STYLES = [
+            'clay-btn-violet',
+            'clay-btn-rose',
+            'clay-btn-amber',
+            'clay-btn-emerald'
+        ];
+
+        let tetrisSwipeBound = false;
+        function bindTetrisSwipe() {
+            if (tetrisSwipeBound) return;
+            tetrisSwipeBound = true;
+            const well = document.getElementById('tetris-well');
+            let startX = 0, startY = 0;
+
+            well.addEventListener('pointerdown', (e) => {
+                startX = e.clientX;
+                startY = e.clientY;
+            });
+
+            well.addEventListener('pointerup', (e) => {
+                if (currentGame !== 'tetris' || session.locked) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) {
+                    tetrisStep(dx > 0 ? 1 : -1);
+                } else if (dy > 38 && Math.abs(dy) > Math.abs(dx)) {
+                    tetrisHardDrop();
+                }
+            });
+        }
+
+        function startTetrisGame() {
+            bindTetrisSwipe();
+            tetrisState.garbageRows = 0;
+            tetrisState.speed = 1.05;
+            tetrisState.streakForClean = 0;
+            renderTetrisGarbage();
+            spawnTetrisBlock();
+            tetrisState.lastTs = performance.now();
+            tetrisState.raf = requestAnimationFrame(tetrisLoop);
+        }
+
+        function shortArtiResponsive(arti) {
+            if (!arti) return '';
+            const first = arti.split(';')[0].trim();
+            const maxLen = window.innerWidth < 480 ? 20 : 32;
+            return first.length > maxLen ? first.slice(0, maxLen - 1) + '…' : first;
+        }
+
+        function spawnTetrisBlock() {
+            if (session.index >= session.words.length) {
+                finishSession('Tetris Kotoba Selesai!');
+                return;
+            }
+            if (tetrisState.garbageRows >= 5) {
+                finishSession('Tumpukan Penuh!');
+                return;
+            }
+            session.locked = false;
+            const word = session.words[session.index];
+            updateHud();
+
+            const distractors = [];
+            const wrongs = shuffle(session.pool.filter(x => x.jp !== word.jp && x.arti !== word.arti));
+            for (const item of wrongs) {
+                if (distractors.length >= 3) break;
+                if (!distractors.some(d => d.arti === item.arti)) distractors.push(item);
+            }
+
+            tetrisState.docks = shuffle([word, ...distractors]);
+            tetrisState.correctLane = tetrisState.docks.findIndex(d => d.jp === word.jp);
+            tetrisState.lane = Math.floor(Math.random() * 4);
+            tetrisState.y = 8;
+
+            const block = document.getElementById('tetris-falling');
+            block.style.opacity = '1';
+            document.getElementById('tetris-block-jp').textContent = word.jp;
+            document.getElementById('tetris-speed-label').textContent = `${tetrisState.speed.toFixed(1)}x`;
+
+            const docksEl = document.getElementById('tetris-docks');
+            docksEl.innerHTML = tetrisState.docks.map((d, idx) => `
+                <button type="button" data-dock="${idx}" onclick="tetrisDockTap(${idx})" class="tetris-dock clay-btn ${DOCK_STYLES[idx]} px-1.5 py-2 sm:p-3 text-center text-[10px] sm:text-xs md:text-sm font-extrabold leading-tight min-h-[54px] sm:min-h-[64px] flex items-center justify-center break-words">
+                    ${shortArtiResponsive(d.arti)}
+                </button>
+            `).join('');
+            positionTetrisBlock();
+        }
+
+        function positionTetrisBlock() {
+            const block = document.getElementById('tetris-falling');
+            block.style.left = `calc(${tetrisState.lane * 25}% + 4px)`;
+            block.style.top = `${tetrisState.y}px`;
+            document.querySelectorAll('.tetris-dock').forEach((btn, idx) => {
+                btn.classList.toggle('ring-4', idx === tetrisState.lane);
+                btn.classList.toggle('ring-white/90', idx === tetrisState.lane);
+                btn.classList.toggle('scale-[1.03]', idx === tetrisState.lane);
+            });
+        }
+
+        function tetrisDockTap(laneIdx) {
+            if (currentGame !== 'tetris' || session.locked) return;
+            if (tetrisState.lane === laneIdx) {
+                tetrisHardDrop();
+            } else {
+                tetrisMoveToLane(laneIdx);
+            }
+        }
+
+        function tetrisMoveToLane(laneIdx) {
+            if (currentGame !== 'tetris' || session.locked) return;
+            tetrisState.lane = Math.max(0, Math.min(3, laneIdx));
+            positionTetrisBlock();
+            playTone('pop');
+        }
+
+        function tetrisStep(delta) {
+            tetrisMoveToLane(tetrisState.lane + delta);
+        }
+
+        function tetrisHardDrop() {
+            if (currentGame !== 'tetris' || session.locked) return;
+            const floorY = getTetrisFloorY();
+            const remainingRatio = Math.max(0, (floorY - tetrisState.y) / floorY);
+            tetrisState.y = floorY;
+            positionTetrisBlock();
+            resolveTetrisLanding(Math.round(remainingRatio * 60));
+        }
+
+        function getTetrisFloorY() {
+            const wellH = document.getElementById('tetris-well').clientHeight || 300;
+            const blockH = document.getElementById('tetris-falling').offsetHeight || 50;
+            const garbageH = document.getElementById('tetris-garbage-layer').offsetHeight || 0;
+            return Math.max(18, wellH - blockH - garbageH - 12);
+        }
+
+        function renderTetrisGarbage() {
+            document.getElementById('tetris-garbage-count').textContent = tetrisState.garbageRows;
+            const layer = document.getElementById('tetris-garbage-layer');
+            layer.innerHTML = '';
+            for (let r = 0; r < tetrisState.garbageRows; r++) {
+                layer.innerHTML += `
+                    <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+                        <div class="tetris-garbage h-5 sm:h-7"></div>
+                        <div class="tetris-garbage h-5 sm:h-7"></div>
+                        <div class="tetris-garbage h-5 sm:h-7"></div>
+                        <div class="tetris-garbage h-5 sm:h-7"></div>
+                    </div>
+                `;
+            }
+        }
+
+        function resolveTetrisLanding(dropBonus = 0) {
+            if (session.locked) return;
+            session.locked = true;
+            const word = session.words[session.index];
+            const well = document.getElementById('tetris-well');
+            const block = document.getElementById('tetris-falling');
+            const rect = block.getBoundingClientRect();
+
+            if (tetrisState.lane === tetrisState.correctLane) {
+                awardCorrect(120 + dropBonus, 6, word, rect.left + rect.width / 2, rect.top);
+                tetrisState.speed = Math.min(2.6, tetrisState.speed + 0.08);
+                tetrisState.streakForClean++;
+                if (tetrisState.streakForClean >= 2 && tetrisState.garbageRows > 0) {
+                    tetrisState.garbageRows--;
+                    tetrisState.streakForClean = 0;
+                    renderTetrisGarbage();
+                }
+            } else {
+                tetrisState.streakForClean = 0;
+                tetrisState.garbageRows++;
+                renderTetrisGarbage();
+                well.classList.remove('animate-shake');
+                void well.offsetWidth;
+                well.classList.add('animate-shake');
+                recordMiss(word, 'Jalur Salah!');
+            }
+
+            block.style.opacity = '0';
+            session.index++;
+            roundTimeout = setTimeout(spawnTetrisBlock, 820);
+        }
+
+        function tetrisLoop(ts) {
+            const dt = Math.min(48, ts - (tetrisState.lastTs || ts));
+            tetrisState.lastTs = ts;
+
+            if (!session.locked) {
+                const pxPerSec = 52 * tetrisState.speed;
+                tetrisState.y += (pxPerSec * dt) / 1000;
+                const floorY = getTetrisFloorY();
+                if (tetrisState.y >= floorY) {
+                    tetrisState.y = floorY;
+                    positionTetrisBlock();
+                    resolveTetrisLanding(0);
+                } else {
+                    positionTetrisBlock();
+                }
+            }
+            if (currentGame === 'tetris') tetrisState.raf = requestAnimationFrame(tetrisLoop);
+        }
+
+        /* =========================================================
+           7. GAME 3: PUZZLE WORDS
+        ========================================================= */
+        const puzzleState = {
+            targetChars: [],
+            bank: [],
+            placed: [], // array of bank indices
+            hintUsed: 0
+        };
+
+        function startPuzzleGame() {
+            renderPuzzleRound();
+        }
+
+        function getPuzzleTilesForWord(word) {
+            const isK = hasKanji(word.jp);
+            const rawKana = isK
+                ? deriveFurigana(word)
+                : (word.jp || '').replace(/[~～・、。,\-'\s!?！？.]/g, '');
+            const chars = Array.from(rawKana);
+            if (chars.length >= 2) {
+                return { chars, isKanji: isK, modeLabel: isK ? 'Susun Furigana (Hiragana)' : 'Susun Kosakata Bahasa Jepang' };
+            }
+            const romaChars = Array.from((word.romaji || '').toLowerCase().replace(/[^a-z]/g, ''));
+            return { chars: romaChars, isKanji: isK, modeLabel: 'Susun Huruf Romaji' };
+        }
+
+        function renderPuzzleRound() {
+            if (session.index >= session.words.length) {
+                finishSession('Puzzle Words Selesai!');
+                return;
+            }
+            session.locked = false;
+            puzzleState.hintUsed = 0;
+            const word = session.words[session.index];
+            updateHud();
+
+            const { chars, isKanji, modeLabel } = getPuzzleTilesForWord(word);
+            puzzleState.targetChars = chars;
+            puzzleState.placed = [];
+
+            let scrambled = shuffle(chars.map((ch, i) => ({ id: i, ch, used: false })));
+            if (scrambled.length > 1 && scrambled.map(x => x.ch).join('') === chars.join('')) {
+                [scrambled[0], scrambled[1]] = [scrambled[1], scrambled[0]];
+            }
+            puzzleState.bank = scrambled;
+
+            document.getElementById('puzzle-mode-label').textContent = modeLabel;
+            document.getElementById('puzzle-arti').textContent = word.arti;
+
+            const kanjiBadge = document.getElementById('puzzle-kanji-badge');
+            if (isKanji) {
+                kanjiBadge.classList.remove('hidden');
+                kanjiBadge.innerHTML = `<i class="fa-solid fa-language"></i> Kanji: <span class="font-display text-lg">${word.jp}</span>`;
+            } else {
+                kanjiBadge.classList.add('hidden');
+            }
+
+            drawPuzzleBoard();
+        }
+
+        function drawPuzzleBoard(correctFlash = false) {
+            const slotsEl = document.getElementById('puzzle-slots');
+            const bankEl = document.getElementById('puzzle-bank');
+
+            slotsEl.innerHTML = '';
+            for (let i = 0; i < puzzleState.targetChars.length; i++) {
+                const bankIdx = puzzleState.placed[i];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const sizeCls = puzzleState.targetChars.length > 8
+                    ? 'min-w-[38px] h-10 sm:min-w-[44px] sm:h-12 text-base sm:text-lg'
+                    : 'min-w-[44px] h-11 sm:min-w-[54px] sm:h-14 text-lg sm:text-2xl';
+                if (bankIdx !== undefined) {
+                    btn.className = `clay-slot clay-slot-filled ${correctFlash ? 'clay-slot-correct' : ''} ${sizeCls} font-display font-bold flex items-center justify-center px-2`;
+                    btn.textContent = puzzleState.bank[bankIdx].ch;
+                    btn.onclick = () => removePuzzleTile(i);
+                } else {
+                    btn.className = `clay-slot ${sizeCls} flex items-center justify-center text-indigo-300 font-extrabold`;
+                    btn.textContent = '•';
+                }
+                slotsEl.appendChild(btn);
+            }
+
+            bankEl.innerHTML = '';
+            puzzleState.bank.forEach((tile, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const sizeCls = puzzleState.targetChars.length > 8
+                    ? 'min-w-[38px] h-10 sm:min-w-[44px] sm:h-12 text-base sm:text-lg'
+                    : 'min-w-[44px] h-11 sm:min-w-[54px] sm:h-14 text-lg sm:text-2xl';
+                btn.className = `clay-tile ${sizeCls} font-display font-bold text-indigo-700 flex items-center justify-center px-2 ${tile.used ? 'opacity-25 pointer-events-none scale-90' : ''}`;
+                btn.textContent = tile.ch;
+                btn.onclick = () => pickPuzzleTile(idx);
+                bankEl.appendChild(btn);
+            });
+        }
+
+        function pickPuzzleTile(bankIdx) {
+            if (session.locked || puzzleState.bank[bankIdx].used) return;
+            puzzleState.bank[bankIdx].used = true;
+            puzzleState.placed.push(bankIdx);
+            playTone('pop');
+            drawPuzzleBoard();
+
+            if (puzzleState.placed.length === puzzleState.targetChars.length) {
+                checkPuzzleAnswer();
+            }
+        }
+
+        function removePuzzleTile(slotIdx) {
+            if (session.locked) return;
+            const bankIdx = puzzleState.placed[slotIdx];
+            if (bankIdx === undefined) return;
+            puzzleState.bank[bankIdx].used = false;
+            puzzleState.placed.splice(slotIdx, 1);
+            playTone('pop');
+            drawPuzzleBoard();
+        }
+
+        function puzzleReset() {
+            if (session.locked) return;
+            puzzleState.bank.forEach(t => { t.used = false; });
+            puzzleState.placed = [];
+            playTone('pop');
+            drawPuzzleBoard();
+        }
+
+        function puzzleHint() {
+            if (session.locked) return;
+            const nextPos = puzzleState.placed.length;
+            if (nextPos >= puzzleState.targetChars.length) return;
+            const neededChar = puzzleState.targetChars[nextPos];
+            const foundIdx = puzzleState.bank.findIndex(t => !t.used && t.ch === neededChar);
+            if (foundIdx !== -1) {
+                puzzleState.hintUsed++;
+                pickPuzzleTile(foundIdx);
+            }
+        }
+
+        function puzzleSkip() {
+            if (session.locked) return;
+            session.locked = true;
+            const word = session.words[session.index];
+            recordMiss(word, 'Dilewati');
+            session.index++;
+            roundTimeout = setTimeout(renderPuzzleRound, 820);
+        }
+
+        function checkPuzzleAnswer() {
+            session.locked = true;
+            const word = session.words[session.index];
+            const assembled = puzzleState.placed.map(idx => puzzleState.bank[idx].ch).join('');
+            const target = puzzleState.targetChars.join('');
+
+            if (assembled === target) {
+                drawPuzzleBoard(true);
+                const bonus = Math.max(40, 120 - puzzleState.hintUsed * 20);
+                const rect = document.getElementById('puzzle-slots').getBoundingClientRect();
+                awardCorrect(bonus, 6, word, rect.left + rect.width / 2, rect.top);
+                session.index++;
+                roundTimeout = setTimeout(renderPuzzleRound, 820);
+            } else {
+                const slotsEl = document.getElementById('puzzle-slots');
+                slotsEl.classList.remove('animate-shake');
+                void slotsEl.offsetWidth;
+                slotsEl.classList.add('animate-shake');
+                recordMiss(word, 'Urutan Salah!');
+                session.index++;
+                roundTimeout = setTimeout(renderPuzzleRound, 850);
+            }
+        }
+
+        /* =========================================================
+           8. GAME 4: SPEED TYPING TIMER
+        ========================================================= */
+        const typingState = {
+            durationSec: 10,
+            deadline: 0,
+            raf: null,
+            mode: 'romaji',
+            expected: ''
+        };
+
+        function setTypingDuration(sec) {
+            typingState.durationSec = sec;
+            playTone('pop');
+            document.querySelectorAll('.tspeed-opt').forEach(btn => {
+                const active = parseInt(btn.dataset.sec, 10) === sec;
+                btn.classList.toggle('clay-btn-rose', active);
+                btn.classList.toggle('clay-btn-soft', !active);
+            });
+            if (currentGame === 'typing' && !session.locked) {
+                typingState.deadline = performance.now() + typingState.durationSec * 1000;
+            }
+        }
+
+        function startTypingGame() {
+            renderTypingRound();
+        }
+
+        function renderTypingRound() {
+            if (session.index >= session.words.length) {
+                finishSession('Speed Typing Selesai!');
+                return;
+            }
+            session.locked = false;
+            const word = session.words[session.index];
+            updateHud();
+
+            const isK = hasKanji(word.jp);
+            typingState.mode = isK ? 'furigana' : 'romaji';
+            typingState.expected = isK ? deriveFurigana(word) : (word.romaji || '').toLowerCase();
+
+            document.getElementById('typing-q').textContent = word.jp;
+            document.getElementById('typing-hint').textContent = isK
+                ? 'Ketik Furigana (Hiragana)!'
+                : 'Ketik Romaji (huruf kecil)!';
+
+            const input = document.getElementById('typing-input');
+            input.placeholder = isK ? 'Ketik furigana (hiragana)...' : 'Ketik romaji (huruf kecil)...';
+            input.value = '';
+            input.focus();
+
+            typingState.deadline = performance.now() + typingState.durationSec * 1000;
+            if (typingState.raf) cancelAnimationFrame(typingState.raf);
+            typingState.raf = requestAnimationFrame(typingTimerLoop);
+        }
+
+        function typingTimerLoop(now) {
+            if (session.locked || currentGame !== 'typing') return;
+            const remMs = Math.max(0, typingState.deadline - now);
+            const remSec = remMs / 1000;
+            const pct = Math.max(0, (remSec / typingState.durationSec) * 100);
+
+            document.getElementById('typing-timer-text').textContent = `${remSec.toFixed(1)}s`;
+            const bar = document.getElementById('typing-timer-bar');
+            bar.style.width = `${pct}%`;
+
+            if (pct > 50) bar.style.background = 'linear-gradient(90deg, #34d399, #10b981)';
+            else if (pct > 25) bar.style.background = 'linear-gradient(90deg, #fbbf24, #f59e0b)';
+            else bar.style.background = 'linear-gradient(90deg, #fb7185, #e11d48)';
+
+            if (remMs <= 0) {
+                handleTypingTimeout();
+                return;
+            }
+            typingState.raf = requestAnimationFrame(typingTimerLoop);
+        }
+
+        function handleTypingTimeout() {
+            if (session.locked) return;
+            session.locked = true;
+            const word = session.words[session.index];
+            const card = document.getElementById('typing-card');
+            card.classList.remove('animate-shake');
+            void card.offsetWidth;
+            card.classList.add('animate-shake');
+            recordMiss(word, 'Waktu Habis!');
+            session.index++;
+            roundTimeout = setTimeout(renderTypingRound, 820);
+        }
+
+        function checkTypingMatch(rawInput, word) {
+            if (typingState.mode === 'furigana') {
+                const hasKana = /[\u3040-\u309F\u30A0-\u30FF]/.test(rawInput);
+                const hasLatin = /[a-zA-Z]/.test(rawInput);
+                if (!hasKana || hasLatin) return false;
+                return normalizeFurigana(rawInput) === normalizeFurigana(typingState.expected);
+            }
+            const normUser = normalizeRomaji(rawInput, false);
+            const normExp = normalizeRomaji(typingState.expected, false);
+            if (normUser === normExp) return true;
+            const hasLongMark = /[ー]/.test(word.jp || '') || /[āīūēō]/i.test(typingState.expected);
+            if (hasLongMark) return normalizeRomaji(rawInput, true) === normalizeRomaji(typingState.expected, true);
+            return false;
+        }
+
+        function submitTyping() {
+            if (currentGame !== 'typing' || session.locked) return;
+            const input = document.getElementById('typing-input');
+            const raw = input.value.trim();
+            if (!raw) {
+                input.focus();
+                return;
+            }
+
+            session.locked = true;
+            if (typingState.raf) cancelAnimationFrame(typingState.raf);
+            const remSec = Math.max(0, (typingState.deadline - performance.now()) / 1000);
+            const word = session.words[session.index];
+
+            if (checkTypingMatch(raw, word)) {
+                const speedBonus = Math.round(remSec * 15);
+                const rect = document.getElementById('typing-card').getBoundingClientRect();
+                awardCorrect(100 + speedBonus, 5, word, rect.left + rect.width / 2, rect.top);
+            } else {
+                const card = document.getElementById('typing-card');
+                card.classList.remove('animate-shake');
+                void card.offsetWidth;
+                card.classList.add('animate-shake');
+                recordMiss(word, 'Salah Ketik!');
+            }
+
+            session.index++;
+            roundTimeout = setTimeout(renderTypingRound, 820);
+        }
+
+        /* =========================================================
+           9. GLOBAL KEYBOARD SHORTCUTS & BOOTSTRAP
+        ========================================================= */
+        document.addEventListener('keydown', (e) => {
+            if (currentGame === 'tetris' && !session.locked) {
+                if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') { e.preventDefault(); tetrisStep(-1); }
+                else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') { e.preventDefault(); tetrisStep(1); }
+                else if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); tetrisHardDrop(); }
+            } else if (currentGame === 'puzzle' && !session.locked) {
+                if (e.key === 'Backspace' && puzzleState.placed.length > 0) {
+                    e.preventDefault();
+                    removePuzzleTile(puzzleState.placed.length - 1);
+                }
+            }
+        });
+
+        const typingInputEl = document.getElementById('typing-input');
+        typingInputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                submitTyping();
+            }
+        });
+        typingInputEl.addEventListener('focus', () => {
+            if (window.innerWidth < 640) {
+                setTimeout(() => {
+                    document.getElementById('typing-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 150);
+            }
+        });
+
+        initDatabases();
+    </script>
+</body>
+</html>
